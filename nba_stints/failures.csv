@@ -1,0 +1,2 @@
+game_id,season,season_type,game_date,http_status,error_type,error
+0022100003,2021-22,Regular Season,2021-10-20,500,JSONDecodeError,Expecting value: line 1 column 1 (char 0)
