@@ -1,66 +1,27 @@
-#!/usr/bin/env python3
-"""
-Collect exact NBA 5-vs-5 lineup stints for multiple seasons.
-
-Default seasons:
-    2021-22, 2022-23, 2023-24, 2024-25, 2025-26
-
-Data sources (via nba_api):
-    - LeagueGameFinder: game IDs / dates / home-away teams
-    - GameRotation: player in/out intervals (tenths of elapsed seconds)
-    - PlayByPlayV3: score changes
-
-Outputs:
-    <output_dir>/nba_5v5_stints.parquet
-    <output_dir>/nba_games.parquet
-    <output_dir>/failures.csv
-    <output_dir>/raw/<season>/<game_id>_rotation_{home,away}.parquet
-    <output_dir>/raw/<season>/<game_id>_pbp.parquet
-
-Important:
-- This script stores RAW API responses per game so interrupted runs are resumable.
-- Only valid intervals with exactly 5 home and 5 away players are retained.
-- Lineup player IDs are sorted so lineup ordering is permutation-invariant.
-- Scoring events exactly on a rotation boundary are assigned to the stint ending
-  at that boundary. This is usually appropriate because substitutions commonly
-  occur at the dead-ball clock after a scoring event, but a small number of
-  edge cases (e.g. substitutions between free throws at the same clock) can be
-  ambiguous in clock-only rotation data.
-- This produces stint-level points and duration. It intentionally does NOT
-  invent possession counts. Exact possession reconstruction is a separate step.
-
-Example:
-    python collect_nba_stints.py
-
-    python collect_nba_stints.py \
-        --seasons 2021-22 2022-23 2023-24 2024-25 2025-26 \
-        --output-dir nba_stints \
-        --request-delay 0.8
-
-    # Include playoffs too:
-    python collect_nba_stints.py --include-playoffs
-"""
-
+"""Download exact 5-vs-5 stints from NBA rotation and play-by-play data."""
 from __future__ import annotations
 
 import argparse
-import json
 import logging
 import math
 import random
 import re
 import time
 from dataclasses import dataclass
+from datetime import timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
-from typing import Iterable
 
 import numpy as np
 import pandas as pd
 from nba_api.stats.endpoints import gamerotation, leaguegamefinder, playbyplayv3
 from nba_api.stats.library.http import NBAStatsHTTP
 
+ROOT = Path(__file__).resolve().parents[1]
+STINTS_OUTPUT = ROOT / "data/raw/stints"
 
-DEFAULT_SEASONS = ["2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]
+
+DEFAULT_SEASONS = ["2023-24", "2024-25", "2025-26"]
 
 LOG = logging.getLogger("nba_stints")
 
@@ -81,6 +42,8 @@ def _make_session() -> "requests.Session":
         _last_response["status"] = response.status_code
         _last_response["retry_after"] = response.headers.get("Retry-After")
         _last_response["body"] = response.text[:300]
+        # Fail on HTTP errors even when the response contains valid JSON.
+        response.raise_for_status()
 
     session.hooks["response"].append(_capture)
     return session
@@ -98,25 +61,50 @@ class GameMeta:
     away_team_abbr: str
 
 
-def retry_call(fn, *, attempts: int = 6, base_sleep: float = 2.0):
-    """Retry NBA Stats requests with exponential backoff + jitter."""
-    last_exc = None
-    for attempt in range(attempts):
+def _retry_after_seconds(value: str | None) -> float | None:
+    """Parse Retry-After seconds or an HTTP date; ignore invalid values."""
+    if value is None:
+        return None
+    try:
+        seconds = float(value)
+    except (TypeError, ValueError):
         try:
-            return fn()
+            retry_at = parsedate_to_datetime(str(value))
+            if retry_at.tzinfo is None:
+                retry_at = retry_at.replace(tzinfo=timezone.utc)
+            return max(0.0, retry_at.timestamp() - time.time())
+        except (TypeError, ValueError, OverflowError, OSError):
+            return None
+    return seconds if math.isfinite(seconds) and seconds >= 0 else None
+
+
+def retry_call(fn, *, attempts: int = 6, base_sleep: float = 2.0):
+    """Retry transient failures with fresh sessions and bounded backoff."""
+    if attempts < 1:
+        raise ValueError("attempts must be at least 1")
+    if not math.isfinite(base_sleep) or base_sleep < 0:
+        raise ValueError("base_sleep must be finite and nonnegative")
+
+    retryable_http_statuses = {408, 425, 429, 500, 502, 503, 504}
+    backoff = min(base_sleep, 60.0)
+    for attempt in range(attempts):
+        # This also installs response tracking for game discovery. A timeout
+        # must not inherit status or Retry-After from the previous attempt.
+        _last_response.clear()
+        try:
+            with _make_session() as session:
+                NBAStatsHTTP.set_session(session)
+                return fn()
         except Exception as exc:
-            last_exc = exc
-            # _last_response is populated by the session hook before any exception.
             status = _last_response.get("status")
             body = _last_response.get("body") or getattr(exc, "doc", None)
 
-            # 500 = missing/broken data; 4xx except 429 = client error — neither improves on retry.
-            # 503 (overloaded) and 429 (rate-limited) are the only status codes worth retrying.
+            # Retry temporary server/gateway errors and rate limiting, while
+            # failing promptly for permanent client errors such as 403 or 404.
             no_retry = (
                 status is not None
-                and status != 429
-                and status != 503
-                and (400 <= status < 600)
+                and 400 <= status < 600
+                and status not in retryable_http_statuses
             )
             if no_retry:
                 LOG.warning("Request failed HTTP %d (not retrying): %s", status, body or exc)
@@ -125,23 +113,22 @@ def retry_call(fn, *, attempts: int = 6, base_sleep: float = 2.0):
             if attempt == attempts - 1:
                 raise
 
-            # Honour Retry-After header if the server sent one.
-            retry_after = _last_response.get("retry_after")
+            sleep_s = min(60.0, backoff + random.uniform(0.0, 0.8))
+            # The server's valid wait is a minimum, even if it exceeds the
+            # local backoff cap. Invalid headers must not break collection.
+            retry_after = _retry_after_seconds(_last_response.get("retry_after"))
             if retry_after is not None:
-                try:
-                    sleep_s = float(retry_after)
-                except ValueError:
-                    sleep_s = base_sleep * (2 ** attempt) + random.uniform(0.0, 0.8)
-            else:
-                sleep_s = base_sleep * (2 ** attempt) + random.uniform(0.0, 0.8)
+                sleep_s = max(sleep_s, retry_after)
             LOG.warning(
-                "Request failed (%s)%s. Retrying after %.1fs",
+                "Request attempt %d/%d failed (%s)%s. Retrying after %.1fs",
+                attempt + 1,
+                attempts,
                 exc,
                 f" — HTTP {status}, body: {body!r}" if (status or body) else "",
                 sleep_s,
             )
             time.sleep(sleep_s)
-    raise last_exc  # pragma: no cover
+            backoff = min(60.0, backoff * 2)
 
 
 def safe_write_parquet(df: pd.DataFrame, path: Path) -> None:
@@ -152,14 +139,22 @@ def safe_write_parquet(df: pd.DataFrame, path: Path) -> None:
 
 
 def normalize_game_id(value) -> str:
-    # NBA IDs are 10 digits and may be read as integers by pandas.
-    return str(value).strip().zfill(10)
+    # NBA IDs are ten digits; pandas sometimes reads numeric IDs as floats.
+    if value is None or pd.isna(value):
+        raise ValueError("Missing game ID")
+    text = str(value).strip()
+    if text.endswith(".0") and text[:-2].isdigit():
+        text = text[:-2]
+    if not text.isdigit() or len(text) > 10:
+        raise ValueError(f"Invalid game ID: {value}")
+    return text.zfill(10)
 
 
 def get_games_for_season(
     season: str,
     season_type: str,
     request_delay: float,
+    timeout: int = 120,
 ) -> list[GameMeta]:
     LOG.info("Fetching game list: %s / %s", season, season_type)
 
@@ -169,7 +164,7 @@ def get_games_for_season(
             season_nullable=season,
             season_type_nullable=season_type,
             league_id_nullable="00",
-            timeout=60,
+            timeout=timeout,
         ).league_game_finder_results.get_data_frame()
 
     df = retry_call(_request)
@@ -236,19 +231,23 @@ def fetch_rotation(
     game: GameMeta,
     raw_dir: Path,
     request_delay: float,
+    timeout: int = 120,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     season_dir = raw_dir / game.season.replace("/", "-")
     home_path = season_dir / f"{game.game_id}_rotation_home.parquet"
     away_path = season_dir / f"{game.game_id}_rotation_away.parquet"
 
     if home_path.exists() and away_path.exists():
-        return pd.read_parquet(home_path), pd.read_parquet(away_path)
+        return orient_rotations(
+            pd.read_parquet(home_path), pd.read_parquet(away_path),
+            game.home_team_id, game.away_team_id,
+        )
 
     def _request():
         endpoint = gamerotation.GameRotation(
             game_id=game.game_id,
             league_id="00",
-            timeout=60,
+            timeout=timeout,
         )
         return (
             endpoint.home_team.get_data_frame(),
@@ -260,13 +259,33 @@ def fetch_rotation(
 
     safe_write_parquet(home_df, home_path)
     safe_write_parquet(away_df, away_path)
-    return home_df, away_df
+    return orient_rotations(home_df, away_df, game.home_team_id, game.away_team_id)
+
+
+def orient_rotations(home: pd.DataFrame, away: pd.DataFrame, home_team_id: int,
+                     away_team_id: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Match rotation frames to canonical teams, including neutral-site games.
+
+    A few NBA responses label the two result sets opposite to the game metadata.
+    TEAM_ID, rather than the endpoint's result-set name, determines orientation.
+    Cached response files retain their original content.
+    """
+    if home.empty or away.empty:
+        return home, away
+    home_ids = set(pd.to_numeric(home["TEAM_ID"], errors="raise").astype(int))
+    away_ids = set(pd.to_numeric(away["TEAM_ID"], errors="raise").astype(int))
+    if home_ids == {int(home_team_id)} and away_ids == {int(away_team_id)}:
+        return home, away
+    if home_ids == {int(away_team_id)} and away_ids == {int(home_team_id)}:
+        return away, home
+    raise ValueError("Rotation team IDs do not match the game's home and away teams")
 
 
 def fetch_pbp(
     game: GameMeta,
     raw_dir: Path,
     request_delay: float,
+    timeout: int = 120,
 ) -> pd.DataFrame:
     season_dir = raw_dir / game.season.replace("/", "-")
     path = season_dir / f"{game.game_id}_pbp.parquet"
@@ -279,7 +298,7 @@ def fetch_pbp(
             game_id=game.game_id,
             start_period=0,
             end_period=0,
-            timeout=60,
+            timeout=timeout,
         )
         return endpoint.play_by_play.get_data_frame()
 
@@ -410,9 +429,16 @@ def build_lineup_intervals(
     return pd.DataFrame(merged)
 
 
-def scoring_events(pbp: pd.DataFrame) -> tuple[pd.DataFrame, int, int]:
+def scoring_events(pbp: pd.DataFrame, *, home_team_id: int | None = None,
+                   away_team_id: int | None = None) -> tuple[pd.DataFrame, int, int]:
     """
-    Convert PBP cumulative score snapshots into score increments.
+    Reconstruct scoring from the latest made-shot and free-throw records.
+
+    Cumulative snapshots can be stale at period boundaries or temporarily out
+    of order after a replay/and-one edit. Counting explicit plays avoids turning
+    a scoreboard recovery into points. NBA edits to shotValue (e.g. 3 to 2)
+    are applied at the original scoring play, not at the later correction time.
+    Snapshot-only inputs retain a correction-aware fallback for older sources.
 
     Returns columns:
       elapsed_tenths, action_number, home_delta, away_delta
@@ -421,7 +447,7 @@ def scoring_events(pbp: pd.DataFrame) -> tuple[pd.DataFrame, int, int]:
     if pbp.empty:
         return pd.DataFrame(), 0, 0
 
-    required = {"clock", "period", "scoreHome", "scoreAway"}
+    required = {"clock", "period"}
     missing = required - set(pbp.columns)
     if missing:
         raise ValueError(f"PlayByPlayV3 missing columns: {sorted(missing)}")
@@ -438,11 +464,57 @@ def scoring_events(pbp: pd.DataFrame) -> tuple[pd.DataFrame, int, int]:
         x["actionNumber"] = np.arange(len(x))
     x["actionNumber"] = pd.to_numeric(x["actionNumber"], errors="coerce").fillna(0).astype(int)
 
+    x = x.sort_values(["elapsed_tenths", "actionNumber"], kind="stable").reset_index(drop=True)
+
+    action = x.get("actionType", pd.Series("", index=x.index)).fillna("").astype(str).str.lower()
+    scoring_plays = action.isin(["made shot", "free throw"])
+    if scoring_plays.any():
+        events = []
+        for index, row in x.loc[scoring_plays].iterrows():
+            kind = action.loc[index]
+            description = str(row.get("description", "")).strip().upper()
+            result = str(row.get("shotResult", "")).strip().lower()
+            if kind == "free throw":
+                if description.startswith("MISS ") or result in {"missed", "miss"}:
+                    continue
+                points = 1
+            else:
+                value = pd.to_numeric(row.get("shotValue"), errors="coerce")
+                if pd.isna(value):
+                    # Older response variants omit shotValue but retain the
+                    # shot description; modern NBA responses provide it.
+                    points = 3 if "3PT" in description else 2
+                elif value in (2, 3):
+                    points = int(value)
+                else:
+                    raise ValueError(f"Invalid made-shot value {value!r}")
+            if home_team_id is not None and away_team_id is not None:
+                team_id = pd.to_numeric(row.get("teamId"), errors="coerce")
+                if team_id == int(home_team_id):
+                    home = True
+                elif team_id == int(away_team_id):
+                    home = False
+                else:
+                    raise ValueError("Scoring play team ID is absent or does not match the game")
+            else:
+                location = str(row.get("location", "")).lower()
+                if location not in {"h", "v"}:
+                    raise ValueError("Scoring play requires canonical team IDs or an h/v location")
+                home = location == "h"
+            events.append({
+                "elapsed_tenths": int(row.elapsed_tenths),
+                "action_number": int(row.actionNumber),
+                "home_delta": points if home else 0,
+                "away_delta": 0 if home else points,
+            })
+        out = pd.DataFrame(events, columns=["elapsed_tenths", "action_number", "home_delta", "away_delta"])
+        out.attrs["scoring_method"] = "explicit_made_shots_and_free_throws"
+        return out, int(out.home_delta.sum()), int(out.away_delta.sum())
+
+    if not {"scoreHome", "scoreAway"} <= set(x):
+        raise ValueError("PBP has neither scoring plays nor cumulative score snapshots")
     x["scoreHome_num"] = pd.to_numeric(x["scoreHome"], errors="coerce")
     x["scoreAway_num"] = pd.to_numeric(x["scoreAway"], errors="coerce")
-
-    # Preserve action order. Missing score snapshots mean "score unchanged".
-    x = x.sort_values(["elapsed_tenths", "actionNumber"], kind="stable").reset_index(drop=True)
 
     last_h = 0
     last_a = 0
@@ -452,32 +524,52 @@ def scoring_events(pbp: pd.DataFrame) -> tuple[pd.DataFrame, int, int]:
         h = row.scoreHome_num
         a = row.scoreAway_num
 
-        # Some actions omit the score. Only update from explicit snapshots.
+        if str(getattr(row, "actionType", "")).lower() == "period":
+            # Administrative period snapshots can repeat an old quarter's
+            # score. They do not create or remove scoring events.
+            continue
         new_h = last_h if pd.isna(h) else int(h)
         new_a = last_a if pd.isna(a) else int(a)
 
         dh = new_h - last_h
         da = new_a - last_a
 
-        # Ignore impossible negative deltas caused by malformed/retroactively
-        # corrected PBP rows; the final validation will expose discrepancies.
-        if dh >= 0 and da >= 0 and (dh > 0 or da > 0):
-            events.append({
-                "elapsed_tenths": int(row.elapsed_tenths),
-                "action_number": int(row.actionNumber),
-                "home_delta": int(dh),
-                "away_delta": int(da),
-            })
+        for field, delta in (("home_delta", dh), ("away_delta", da)):
+            if delta > 0:
+                events.append({"elapsed_tenths": int(row.elapsed_tenths),
+                               "action_number": int(row.actionNumber),
+                               "home_delta": 0, "away_delta": 0, field: int(delta)})
+            elif delta < 0:
+                # Attribute a correction to earlier scoring instead of
+                # manufacturing a negative basket in a later lineup. Prefer
+                # a 3-point make for a one-point 3-to-2 correction.
+                amount = int(-delta)
+                candidates = list(reversed(range(len(events))))
+                if amount == 1:
+                    candidates.sort(key=lambda i: events[i][field] != 3)
+                for i in candidates:
+                    taken = min(amount, events[i][field])
+                    events[i][field] -= taken
+                    amount -= taken
+                    if not amount:
+                        break
+                if amount:
+                    raise ValueError("Score correction exceeds previously recorded points")
 
         if not pd.isna(h):
             last_h = new_h
         if not pd.isna(a):
             last_a = new_a
 
-    return pd.DataFrame(events), int(last_h), int(last_a)
+    out = pd.DataFrame(events, columns=["elapsed_tenths", "action_number", "home_delta", "away_delta"])
+    out = out.loc[out.home_delta.gt(0) | out.away_delta.gt(0)].reset_index(drop=True)
+    out.attrs["scoring_method"] = "corrected_score_snapshot_fallback"
+    return out, int(last_h), int(last_a)
 
 
-def attach_scores(intervals: pd.DataFrame, pbp: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+def attach_scores(intervals: pd.DataFrame, pbp: pd.DataFrame, *,
+                  home_team_id: int | None = None,
+                  away_team_id: int | None = None) -> tuple[pd.DataFrame, dict]:
     if intervals.empty:
         return intervals, {
             "pbp_final_home": 0,
@@ -486,7 +578,7 @@ def attach_scores(intervals: pd.DataFrame, pbp: pd.DataFrame) -> tuple[pd.DataFr
             "stint_away_points": 0,
         }
 
-    events, final_h, final_a = scoring_events(pbp)
+    events, final_h, final_a = scoring_events(pbp, home_team_id=home_team_id, away_team_id=away_team_id)
     out = intervals.copy()
     out["home_points"] = 0
     out["away_points"] = 0
@@ -522,6 +614,7 @@ def attach_scores(intervals: pd.DataFrame, pbp: pd.DataFrame) -> tuple[pd.DataFr
         "pbp_final_away": final_a,
         "stint_home_points": int(out["home_points"].sum()),
         "stint_away_points": int(out["away_points"].sum()),
+        "scoring_method": events.attrs.get("scoring_method", "unknown"),
     }
     validation["score_matches"] = (
         validation["pbp_final_home"] == validation["stint_home_points"]
@@ -547,13 +640,62 @@ def expand_lineup_columns(
     return out.drop(columns=["home_lineup", "away_lineup"])
 
 
+def start_score_context(stints: pd.DataFrame, pbp: pd.DataFrame, *,
+                        home_team_id: int, away_team_id: int) -> pd.DataFrame:
+    """Reconstruct clock and cleaned score at each source interval's start.
+
+    All cached scoring plays contribute, including those in rotation gaps.
+    This never sums only the retained/model stints or reads their targets.
+
+    ``attach_scores`` assigns plays exactly at a shared interval boundary to
+    the ending interval. Such plays therefore enter the next interval's start
+    score. At a first interval or gap start, tied plays belong to that new
+    interval and are excluded from its start context. This follows the existing
+    retrospective timestamp convention; action-order information at a shared
+    clock is not inferred.
+
+    NBA's final edited shot values/corrections reconstruct cleaned history,
+    as for the target repair. This is not a replay of the live scoreboard as
+    known before a later correction, and no future comeback condition is used.
+    """
+    required = {"start_tenths", "end_tenths"}
+    if not required <= set(stints):
+        raise ValueError("Start-score context requires interval start/end tenths")
+    starts = pd.to_numeric(stints.start_tenths, errors="coerce").to_numpy(dtype=float)
+    ends = pd.to_numeric(stints.end_tenths, errors="coerce").to_numpy(dtype=float)
+    if not (np.isfinite(starts) & (starts >= 0) & (starts == np.floor(starts))
+            & np.isfinite(ends) & (ends > starts) & (ends == np.floor(ends))).all():
+        raise ValueError("Start-score context requires valid nonnegative integer intervals")
+    starts, ends = starts.astype(np.int64), ends.astype(np.int64)
+    events, _, _ = scoring_events(pbp, home_team_id=home_team_id, away_team_id=away_team_id)
+    home = np.zeros(len(stints), dtype=np.int64)
+    away = np.zeros(len(stints), dtype=np.int64)
+    if not events.empty:
+        ordered = events.sort_values(["elapsed_tenths", "action_number"], kind="stable")
+        times = ordered.elapsed_tenths.to_numpy(dtype=np.int64)
+        include_tied_plays = np.isin(starts, ends)
+        cutoffs = np.where(include_tied_plays, np.searchsorted(times, starts, side="right"),
+                           np.searchsorted(times, starts, side="left"))
+        home = np.concatenate(([0], ordered.home_delta.to_numpy(dtype=np.int64).cumsum()))[cutoffs]
+        away = np.concatenate(([0], ordered.away_delta.to_numpy(dtype=np.int64).cumsum()))[cutoffs]
+    regulation = starts < 28800
+    period = np.where(regulation, starts // 7200 + 1, (starts - 28800) // 3000 + 5)
+    period_end = np.where(regulation, period * 7200, 28800 + (period - 4) * 3000)
+    return pd.DataFrame({
+        "start_home_points": home, "start_away_points": away,
+        "start_period": period, "start_seconds_remaining": (period_end - starts) / 10.0,
+    }, index=stints.index)
+
+
+
 def process_game(
     game: GameMeta,
     raw_dir: Path,
     request_delay: float,
+    timeout: int = 120,
 ) -> tuple[pd.DataFrame, dict]:
-    home_rot, away_rot = fetch_rotation(game, raw_dir, request_delay)
-    pbp = fetch_pbp(game, raw_dir, request_delay)
+    home_rot, away_rot = fetch_rotation(game, raw_dir, request_delay, timeout)
+    pbp = fetch_pbp(game, raw_dir, request_delay, timeout)
 
     clean_home = clean_rotation(home_rot)
     clean_away = clean_rotation(away_rot)
@@ -563,7 +705,10 @@ def process_game(
     if intervals.empty:
         raise ValueError("No valid exact 5-vs-5 intervals reconstructed")
 
-    stints, validation = attach_scores(intervals, pbp)
+    stints, validation = attach_scores(intervals, pbp, home_team_id=game.home_team_id,
+                                      away_team_id=game.away_team_id)
+    context = start_score_context(stints, pbp, home_team_id=game.home_team_id, away_team_id=game.away_team_id)
+    stints = pd.concat([stints, context], axis=1)
     stints = expand_lineup_columns(stints, names)
 
     stints.insert(0, "game_id", game.game_id)
@@ -626,186 +771,44 @@ def save_master_incrementally(
         safe_write_parquet(combined, games_path)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--seasons",
-        nargs="+",
-        default=DEFAULT_SEASONS,
-        help="NBA seasons, e.g. 2021-22 2022-23 ...",
-    )
-    parser.add_argument(
-        "--output-dir",
-        default="nba_stints",
-        help="Directory for raw cache and final datasets.",
-    )
-    parser.add_argument(
-        "--request-delay",
-        type=float,
-        default=0.8,
-        help="Sleep after each successful NBA Stats API request.",
-    )
-    parser.add_argument(
-        "--include-playoffs",
-        action="store_true",
-        help="Also collect playoff games.",
-    )
-    parser.add_argument(
-        "--checkpoint-every",
-        type=int,
-        default=25,
-        help="Write master parquet files after this many processed games.",
-    )
-    parser.add_argument(
-        "--limit-games",
-        type=int,
-        default=None,
-        help="Useful for testing, e.g. --limit-games 3",
-    )
-    parser.add_argument(
-        "--log-level",
-        default="INFO",
-        choices=["DEBUG", "INFO", "WARNING", "ERROR"],
-    )
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seasons", nargs="+", default=DEFAULT_SEASONS)
+    parser.add_argument("--include-playoffs", action="store_true")
+    parser.add_argument("--output-dir", type=Path, default=STINTS_OUTPUT)
+    parser.add_argument("--cache-dir", type=Path)
+    parser.add_argument("--request-delay", type=float, default=.8)
+    parser.add_argument("--timeout", type=int, default=120)
     args = parser.parse_args()
-
-    logging.basicConfig(
-        level=getattr(logging, args.log_level),
-        format="%(asctime)s | %(levelname)s | %(message)s",
-    )
-
-    output_dir = Path(args.output_dir)
-    raw_dir = output_dir / "raw"
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    stints_path = output_dir / "nba_5v5_stints.parquet"
-    games_path = output_dir / "nba_games.parquet"
-    failures_path = output_dir / "failures.csv"
-
-    existing_games = load_existing(games_path)
-    done_game_ids = (
-        set(existing_games["game_id"].astype(str))
-        if not existing_games.empty and "game_id" in existing_games
-        else set()
-    )
-
-    season_types = ["Regular Season"]
-    if args.include_playoffs:
-        season_types.append("Playoffs")
-
-    all_games: list[GameMeta] = []
+    if args.request_delay < 0 or not math.isfinite(args.request_delay) or args.timeout < 1:
+        parser.error("Require nonnegative request delay and positive timeout")
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    output, cache = args.output_dir, args.cache_dir or args.output_dir / "cache"
+    output.mkdir(parents=True, exist_ok=True)
+    sp, gp = output / "nba_5v5_stints.parquet", output / "nba_games.parquet"
+    old = load_existing(gp)
+    done = set(old.game_id.astype(str)) if len(old) else set()
+    games = {}
     for season in args.seasons:
-        for season_type in season_types:
-            all_games.extend(
-                get_games_for_season(season, season_type, args.request_delay)
-            )
-
-    # Unique and chronologically sorted.
-    dedup = {}
-    for g in all_games:
-        dedup[g.game_id] = g
-    all_games = sorted(dedup.values(), key=lambda g: (g.game_date, g.game_id))
-
-    if args.limit_games is not None:
-        all_games = all_games[: args.limit_games]
-
-    LOG.info("Games discovered: %d", len(all_games))
-    LOG.info("Already completed: %d", len(done_game_ids))
-
-    batch_stints: list[pd.DataFrame] = []
-    batch_games: list[dict] = []
-    failures: list[dict] = []
-
-    processed_since_checkpoint = 0
-
-    for idx, game in enumerate(all_games, start=1):
-        if game.game_id in done_game_ids:
+        for phase in (["Regular Season", "Playoffs"] if args.include_playoffs else ["Regular Season"]):
+            for game in get_games_for_season(season, phase, args.request_delay, args.timeout):
+                games[game.game_id] = game
+    ordered = sorted(games.values(), key=lambda g: (g.game_date, g.game_id))
+    failures = []
+    for index, game in enumerate(ordered):
+        if game.game_id in done:
             continue
-
-        LOG.info(
-            "[%d/%d] %s %s @ %s (%s)",
-            idx,
-            len(all_games),
-            game.game_id,
-            game.away_team_abbr,
-            game.home_team_abbr,
-            game.game_date,
-        )
-
-        # Fresh session per game prevents stale cookies from causing empty responses.
-        _last_response.clear()
-        NBAStatsHTTP.set_session(_make_session())
-
         try:
-            stints, summary = process_game(game, raw_dir, args.request_delay)
-            batch_stints.append(stints)
-            batch_games.append(summary)
-            done_game_ids.add(game.game_id)
-
-            if not summary["score_matches"]:
-                LOG.warning(
-                    "%s score validation mismatch: PBP %d-%d, stints %d-%d",
-                    game.game_id,
-                    summary["pbp_final_home"],
-                    summary["pbp_final_away"],
-                    summary["stint_home_points"],
-                    summary["stint_away_points"],
-                )
-
-        except Exception as exc:
-            LOG.exception("Failed game %s", game.game_id)
-            failures.append({
-                "game_id": game.game_id,
-                "season": game.season,
-                "season_type": game.season_type,
-                "game_date": game.game_date,
-                "http_status": _last_response.get("status", ""),
-                "error_type": type(exc).__name__,
-                "error": str(exc),
-            })
-
-        processed_since_checkpoint += 1
-        if processed_since_checkpoint >= args.checkpoint_every:
-            save_master_incrementally(
-                batch_stints, batch_games, stints_path, games_path
-            )
-            batch_stints.clear()
-            batch_games.clear()
-            processed_since_checkpoint = 0
-
-            if failures:
-                old_failures = (
-                    pd.read_csv(failures_path)
-                    if failures_path.exists()
-                    else pd.DataFrame()
-                )
-                merged_failures = pd.concat(
-                    [old_failures, pd.DataFrame(failures)], ignore_index=True
-                ).drop_duplicates(subset=["game_id"], keep="last")
-                merged_failures.to_csv(failures_path, index=False)
-                failures.clear()
-
-    save_master_incrementally(batch_stints, batch_games, stints_path, games_path)
-
+            stints, summary = process_game(game, cache, args.request_delay, args.timeout)
+            save_master_incrementally([stints], [summary], sp, gp)
+            done.add(game.game_id)
+            LOG.info("%d/%d %s: %d stints, score match=%s", index+1, len(ordered), game.game_id, len(stints), summary["score_matches"])
+        except Exception as error:
+            LOG.error("%s: %s", game.game_id, error)
+            failures.append(dict(game_id=game.game_id, error=str(error)))
+    pd.DataFrame(failures, columns=["game_id", "error"]).to_csv(output / "failures.csv", index=False)
     if failures:
-        old_failures = (
-            pd.read_csv(failures_path)
-            if failures_path.exists()
-            else pd.DataFrame()
-        )
-        merged_failures = pd.concat(
-            [old_failures, pd.DataFrame(failures)], ignore_index=True
-        ).drop_duplicates(subset=["game_id"], keep="last")
-        merged_failures.to_csv(failures_path, index=False)
-
-    final_stints = load_existing(stints_path)
-    final_games = load_existing(games_path)
-
-    LOG.info("Done.")
-    LOG.info("Games stored: %d", len(final_games))
-    LOG.info("5-vs-5 stints stored: %d", len(final_stints))
-    LOG.info("Stints file: %s", stints_path.resolve())
-    LOG.info("Games file: %s", games_path.resolve())
+        raise SystemExit(f"{len(failures)} games failed; rerun to retry them")
 
 
 if __name__ == "__main__":

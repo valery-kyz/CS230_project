@@ -1,0 +1,17 @@
+# Keep only the milestone project and its root setup files.
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/project/
+
+# Generated data artifacts, at any directory depth.
+*.parquet
+*.csv
+
+# Cached raw API responses, at any directory depth.
+raw_api_cache/
+
+# Python runtime caches.
+__pycache__/
+*.py[cod]

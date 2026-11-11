@@ -1,0 +1,34 @@
+{
+  "model_config": {
+    "feature_count": 507,
+    "dropout": 0.1,
+    "encoder_hidden_dim": 64,
+    "embedding_dim": 32,
+    "head_hidden_dims": [
+      64,
+      32
+    ]
+  },
+  "epochs": 100,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "weight_decay": 0.001,
+  "patience": 12,
+  "min_delta": 0.0001,
+  "seed": 42,
+  "threads": 4,
+  "device": "cpu",
+  "model": "stints",
+  "parameter_count": 45090,
+  "data_dir": "data/processed/stints",
+  "checkpoint_metric": "dev_bce",
+  "test_used_during_training": false,
+  "origin": "stint_season_bce/models/outputs/regularization_check/decay_1e3_seed42",
+  "original_checkpoint_sha256": "9955d7663e393dfa42561df3202a1da02af560df307fc8b1eea1ccbdccfcb343",
+  "input_sha256": {
+    "train.npz": "95f145b23e22f9854a75d8d9d6cf6d9ffad8a68422a174721c97ed327ac55cf4",
+    "dev.npz": "bb84e402be394ea1e0f6fa96c4b5de4db418b22c418c51bc018ec11e49acd984",
+    "preprocessing.json": "653d975f90e5d25980a994603fc04521f1ada866a7ebdc1f899d3342da030536"
+  },
+  "note": "Migrated existing seed-42 weights; not a new training run"
+}

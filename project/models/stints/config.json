@@ -1,0 +1,12 @@
+{
+  "model_config": {"encoder_hidden_dim": 64, "embedding_dim": 32, "head_hidden_dims": [64, 32], "dropout": 0.1},
+  "epochs": 100,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "weight_decay": 0.001,
+  "patience": 12,
+  "min_delta": 0.0001,
+  "seed": 42,
+  "threads": 4,
+  "device": "cpu"
+}

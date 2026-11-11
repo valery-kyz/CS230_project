@@ -1,0 +1,43 @@
+{
+  "best_epoch": 15,
+  "test_evaluated": true,
+  "train": {
+    "model": {
+      "examples": 42346,
+      "bce": 0.6804806300254475,
+      "accuracy": 0.5644452840882256
+    },
+    "constant_baseline": {
+      "examples": 42346,
+      "bce": 0.6927834916309938,
+      "accuracy": 0.513484154347518
+    }
+  },
+  "dev": {
+    "model": {
+      "examples": 9360,
+      "bce": 0.6841823557502047,
+      "accuracy": 0.5601495726495727
+    },
+    "constant_baseline": {
+      "examples": 9360,
+      "bce": 0.6931478354176726,
+      "accuracy": 0.5067307692307692
+    }
+  },
+  "test": {
+    "model": {
+      "examples": 9330,
+      "bce": 0.6816101685602259,
+      "accuracy": 0.5571275455519829
+    },
+    "constant_baseline": {
+      "examples": 9330,
+      "bce": 0.6931408854164455,
+      "accuracy": 0.5068595927116828
+    },
+    "games": 591,
+    "checkpoint_sha256": "e87460580c2ac42cfe4456e199c6df8637e30c9c4d4c59b223102e8f909b255b",
+    "data_sha256": "2858cb98d89b36bbc5c975b0d5042de7482b10632ff2c0e1b1bc51153a11ff86"
+  }
+}

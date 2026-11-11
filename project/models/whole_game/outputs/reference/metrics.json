@@ -1,0 +1,36 @@
+{
+  "best_epoch": 8,
+  "test_evaluated": true,
+  "train": {
+    "model": {
+      "examples": 2743,
+      "bce": 0.5310643884230125,
+      "accuracy": 0.7313160772876413
+    },
+    "constant_baseline": {
+      "examples": 2743,
+      "bce": 0.6884731912215178,
+      "accuracy": 0.5483047757929275
+    }
+  },
+  "dev": {
+    "model": {
+      "examples": 582,
+      "bce": 0.5903665593592428,
+      "accuracy": 0.7027491408934707
+    },
+    "constant_baseline": {
+      "examples": 582,
+      "bce": 0.6901761021558785,
+      "accuracy": 0.5395189003436426
+    }
+  },
+  "test": {
+    "model": {
+      "examples": 589,
+      "accuracy": 0.765704584040747,
+      "bce": 0.5045192800030478
+    },
+    "provenance": "Copied previously reported test metrics; test was not re-evaluated during migration"
+  }
+}

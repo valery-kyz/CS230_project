@@ -1,0 +1,34 @@
+{
+  "model_config": {
+    "encoder_hidden_dim": 32,
+    "embedding_dim": 8,
+    "head_hidden_dims": [
+      16,
+      8
+    ],
+    "feature_count": 507,
+    "dropout": 0.25
+  },
+  "epochs": 150,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "patience": 20,
+  "min_delta": 0.0001,
+  "seed": 42,
+  "threads": 4,
+  "device": "cpu",
+  "model": "whole_game",
+  "parameter_count": 17194,
+  "data_dir": "data/processed/whole_game",
+  "checkpoint_metric": "dev_bce",
+  "test_used_during_training": false,
+  "origin": "whole_game/models/outputs/probability_check/mean_pool_bce_seed42",
+  "original_checkpoint_sha256": "de5b4220c6dc0972ca1c141d0ca32386e1fc07614d80d00fa8ac6fc41b07702b",
+  "input_sha256": {
+    "train.npz": "91b54588617a333c67724e544c755f0060d41dc30532d2f51bfd0c4baea3913d",
+    "dev.npz": "e326aa85be0024c78345fd0acff2acb57fb8a65481721e05cb6b62810031e4b8",
+    "preprocessing.json": "c3eff7a54a154efa0406b08f5cf5f098f2f9218d04a55838ae0f60e1ae607658"
+  },
+  "note": "Migrated existing seed-42 weights; not a new training run"
+}

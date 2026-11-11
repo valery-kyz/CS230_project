@@ -1,86 +1,50 @@
-# NBA 5-vs-5 Stint Collector
+Two small models using the same 507 season-end player features:
 
-Collects exact five-player-vs-five-player NBA lineup stints for the five completed seasons:
+- **Whole game:** actual minutes weight each player's contribution; predict the game winner.
+- **Stints:** mean-pool five players per side, add starting margin/time, and predict which side outscores the other during a non-tied stint.
 
-- 2021-22
-- 2022-23
-- 2023-24
-- 2024-25
-- 2025-26
-
-## Install
+Install from the repository root, then run the remaining commands from `project/`.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+cd project
 ```
 
-## Test on 3 games first
+## Train
 
 ```bash
-python collect_nba_stints.py --limit-games 3 --log-level INFO
+python -m models.train --model whole_game --data-dir data/processed/whole_game --output-dir models/whole_game/outputs/run1
+python -m models.train --model stints --data-dir data/processed/stints --output-dir models/stints/outputs/run1
 ```
 
-Inspect:
-
-```python
-import pandas as pd
-
-stints = pd.read_parquet("nba_stints/nba_5v5_stints.parquet")
-games = pd.read_parquet("nba_stints/nba_games.parquet")
-
-print(stints.head())
-print(stints.shape)
-print(games[["game_id", "score_matches"]].value_counts())
-```
-
-## Full 5-season collection
+Defaults are in each model's `config.json`. Training reads only train/dev and saves `best.pt`, `config.json`, `metrics.json`, `history.csv`, and `loss.png`. Use a new output directory for each run.
 
 ```bash
-python collect_nba_stints.py
+python -m models.evaluate --checkpoint models/whole_game/outputs/reference/best.pt --data-dir data/processed/whole_game --split dev
 ```
 
-To also include playoff games:
+Use `--split test` only for a final evaluation. Model `forward()` returns logits; `torch.sigmoid(logits)` gives probabilities. `models.train.load_model(path)` restores a checkpoint.
+
+## Download and prepare
+
+The collectors resume from local caches; rerun to retry failures. No download is needed to use the included local data.
+
+Optional collection modes and migration tools are archived in the Git-ignored `debug/` folder.
 
 ```bash
-python collect_nba_stints.py --include-playoffs
+python -m download.profiles
+python -m download.stints --include-playoffs
+python -m download.boxscores
+python -m data_pipeline.prepare --model whole_game --output-dir data/processed/whole_game_rebuilt
+python -m data_pipeline.prepare --model stints --output-dir data/processed/stints_rebuilt
 ```
 
-The collector caches raw per-game API responses in `nba_stints/raw/`, so rerunning the script does not redownload already cached games.
+See [data layout](project/data/README.md), [method](project/docs/method.md), and [reference results](project/docs/results.md).
 
-## Main stint columns
+## Model diagrams
 
-Each row is one exact 5-vs-5 interval.
+![Whole-game MLP](project/models/whole_game/diagram.png)
 
-- `game_id`
-- `season`
-- `season_type`
-- `game_date`
-- `home_team_id`, `home_team_abbr`
-- `away_team_id`, `away_team_abbr`
-- `stint_id`
-- `start_tenths`, `end_tenths`
-- `duration_seconds`, `duration_minutes`
-- `home_points`, `away_points`, `point_diff_home`
-- `home_player_1_id` ... `home_player_5_id`
-- `away_player_1_id` ... `away_player_5_id`
-- matching player-name columns
-
-Player IDs within each lineup are sorted. This intentionally treats a lineup as a set rather than assigning basketball positions to the five slots.
-
-## Validation
-
-`nba_games.parquet` contains:
-
-- final score recovered from PlayByPlayV3
-- total score assigned to valid reconstructed stints
-- `score_matches`
-
-A `False` value is worth inspecting. It can indicate missing/invalid rotation intervals or a score event that fell outside a valid 5-vs-5 interval.
-
-## Why possession count is not included yet
-
-This script does not guess possession boundaries. A robust possession dataset needs additional play-by-play logic for turnovers, rebounds, free throws, end-of-period events, technicals, etc.
-
-For the CS230 project, keep this file as the raw **lineup-matchup layer**. We can add exact possessions as a separate preprocessing step later.
+![Stint MLP](project/models/stints/diagram.png)

@@ -1,0 +1,23 @@
+{
+  "train_end": "2025-11-07",
+  "dev_end": "2026-01-30",
+  "whole_game_exclusions": {
+    "0022300126": "unknown_home_roster_ids",
+    "0022300007": "unknown_away_roster_ids",
+    "0022300162": "unknown_away_roster_ids",
+    "0022300238": "unknown_away_roster_ids",
+    "0022300324": "incomplete_clock_coverage",
+    "0022300380": "incomplete_clock_coverage",
+    "0022300410": "unknown_home_roster_ids",
+    "0022300948": "unknown_home_roster_ids",
+    "0022400942": "unknown_home_roster_ids",
+    "0022500147": "unknown_home_roster_ids;unknown_away_roster_ids",
+    "0022501229": "unknown_home_roster_ids;unknown_away_roster_ids",
+    "0022500564": "unknown_away_roster_ids",
+    "0022500578": "unknown_home_roster_ids;unknown_away_roster_ids",
+    "0022500620": "incomplete_clock_coverage",
+    "0022500753": "incomplete_clock_coverage",
+    "0022501105": "incomplete_clock_coverage"
+  },
+  "note": "Frozen chronological boundaries and whole-game cohort exclusions used by the saved MLP reference."
+}
