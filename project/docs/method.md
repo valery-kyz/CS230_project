@@ -24,6 +24,8 @@ Source: NBA Stats API game rotations, play-by-play, traditional box scores, and 
 
 Each scorer sees `[H, A, H−A, H×A]`, plus context for stints. The logit is the forward score minus the reversed score, plus the venue bias. Swapping teams, signed context, and venue negates the logit in evaluation mode. Player order does not matter. Neither model uses attention, recurrent memory, or player-pair interaction minutes.
 
+Architecture diagrams with pooling and scorer formulas: [whole game](../models/whole_game/diagram.svg) · [stints](../models/stints/diagram.svg).
+
 Stints require duration **≥60 seconds** and a nonzero point margin. A start-only garbage-time heuristic excludes Q4 intervals with at most two combined starting players and absolute leads ≥25 points with >9 minutes remaining, ≥20 with >6–9 minutes, or ≥10 with ≤6 minutes. These are heuristic exclusions, not official garbage-time labels. Whole games keep all positive-minute participants, including garbage time and overtime.
 
 ## Preprocessing and optimization
