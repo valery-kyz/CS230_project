@@ -51,8 +51,4 @@ See [data layout](project/data/README.md), [method](project/docs/method.md), and
 
 ![Whole-game MLP](project/models/whole_game/diagram.png)
 
-[Whole-game vector diagram](project/models/whole_game/diagram.svg)
-
 ![Stint MLP](project/models/stints/diagram.png)
-
-[Stint vector diagram](project/models/stints/diagram.svg)
