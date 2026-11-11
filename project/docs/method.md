@@ -10,8 +10,6 @@ Source: NBA Stats API game rotations, play-by-play, traditional box scores, and 
 
 ![Player input features grouped by capability, including synergy and off-ball support](diagrams/player_input_features.png)
 
-[Vector diagram](diagrams/player_input_features.svg) · [Complete field mapping](diagrams/player_feature_groups.json) · [Render source](diagrams/render_player_features.py)
-
 The diagram assigns all 507 existing player inputs to explanatory groups and lists representative properties. The synergy group contains 10 individual teamwork indicators. The models receive flat feature vectors; starting score/clock context and actual whole-game pooling weights enter separately.
 
 ## Inputs and labels
