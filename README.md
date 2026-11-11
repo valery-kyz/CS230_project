@@ -43,6 +43,10 @@ python -m data_pipeline.prepare --model stints --output-dir data/processed/stint
 
 See [data layout](project/data/README.md), [method](project/docs/method.md), and [reference results](project/docs/results.md).
 
+## Player input features
+
+![Player capability groups, including synergy features](project/docs/diagrams/player_input_features.png)
+
 ## Model diagrams
 
 ![Whole-game MLP](project/models/whole_game/diagram.png)

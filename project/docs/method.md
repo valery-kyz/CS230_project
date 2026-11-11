@@ -6,6 +6,14 @@ Data cover the 2023–24, 2024–25, and 2025–26 NBA seasons, with regular-sea
 
 Source: NBA Stats API game rotations, play-by-play, traditional box scores, and season aggregates (traditional/advanced statistics, tracking, shooting, hustle, defense, and biography). Explicit made-shot/free-throw events reconstruct stint scoring; box-score totals verify final game scores.
 
+## Player input feature groups
+
+![Player input features grouped by capability, including synergy and off-ball support](diagrams/player_input_features.png)
+
+[Vector diagram](diagrams/player_input_features.svg) · [Complete field mapping](diagrams/player_feature_groups.json) · [Render source](diagrams/render_player_features.py)
+
+The diagram assigns all 507 existing player inputs to explanatory groups and lists representative properties. The synergy group contains 10 individual teamwork indicators. The models receive flat feature vectors; starting score/clock context and actual whole-game pooling weights enter separately.
+
 ## Inputs and labels
 
 | | Whole game | Stints |
@@ -29,5 +37,3 @@ Invalid values and unstable rate statistics with <30 source minutes are treated 
 Train through 2025-11-07; dev through 2026-01-30; later games form test. All stints from a game stay together. Both models use equal-example BCE with logits and Adam. Individual minutes weight **whole-game pooling**, not loss. Stint duration does not weight BCE. Whole-game dropout is 0.25; stint dropout is 0.1 with matrix-only L2=0.001. Biases are exempt from L2.
 
 Epoch zero records the untrained model. Save the minimum-dev-BCE checkpoint; early stopping uses patience 20/12 for whole games/stints. Accuracy and BCE compare the selected model with a constant training-prior baseline. Training never reads test arrays.
-
-**Scope:** same-season final statistics contain information from later games; actual whole-game minutes are also retrospective. Results measure retrospective association. Prior experiments have already inspected whole-game test results, so that test set is not a fresh benchmark for new model selection.

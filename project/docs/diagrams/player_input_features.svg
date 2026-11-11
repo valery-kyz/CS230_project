@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1224pt" height="727.2pt" viewBox="0 0 1224 727.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>NBA player input feature groups</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>NBA player input feature groups</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 727.2 
+L 1224 727.2 
+L 1224 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 46.08 108 
+L 1177.92 108 
+" clip-path="url(#p72fbb73862)" style="fill: none; stroke: #d5d9de; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 46.08 141.12 
+L 1177.92 141.12 
+" clip-path="url(#p72fbb73862)" style="fill: none; stroke: #d5d9de; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 46.08 205.92 
+L 1177.92 205.92 
+" clip-path="url(#p72fbb73862)" style="fill: none; stroke: #d5d9de; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 46.08 270.72 
+L 1177.92 270.72 
+" clip-path="url(#p72fbb73862)" style="fill: none; stroke: #d5d9de; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 46.08 335.52 
+L 1177.92 335.52 
+" clip-path="url(#p72fbb73862)" style="fill: none; stroke: #d5d9de; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 46.08 400.32 
+L 1177.92 400.32 
+" clip-path="url(#p72fbb73862)" style="fill: none; stroke: #d5d9de; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 46.08 465.12 
+L 1177.92 465.12 
+" clip-path="url(#p72fbb73862)" style="fill: none; stroke: #d5d9de; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 46.08 529.92 
+L 1177.92 529.92 
+" clip-path="url(#p72fbb73862)" style="fill: none; stroke: #d5d9de; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 46.08 594.72 
+L 1177.92 594.72 
+" clip-path="url(#p72fbb73862)" style="fill: none; stroke: #d5d9de; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 46.08 659.52 
+L 1177.92 659.52 
+" clip-path="url(#p72fbb73862)" style="fill: none; stroke: #d5d9de; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 25px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="46.08" y="51.135117" transform="rotate(-0 46.08 51.135117)">Player input feature groups</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5c6470" x="46.08" y="80.955598" transform="rotate(-0 46.08 80.955598)">507 existing player inputs · Whole-game and stint models</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="46.08" y="128.267305" transform="rotate(-0 46.08 128.267305)">Group</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #20252b" x="388.8" y="128.267305" transform="rotate(-0 388.8 128.267305)">Inputs</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="128.267754" transform="rotate(-0 439.2 128.267754)">Existing features and properties</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="46.08" y="177.027363" transform="rotate(-0 46.08 177.027363)">Scoring &amp; finishing</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #20252b" x="388.8" y="176.896953" transform="rotate(-0 388.8 176.896953)">77</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="159.895793" transform="rotate(-0 439.2 159.895793)">Points per 100 possessions</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="176.455793" transform="rotate(-0 439.2 176.455793)">True shooting efficiency</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="193.015793" transform="rotate(-0 439.2 193.015793)">Drive scoring &amp; finishing</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="159.895793" transform="rotate(-0 810 159.895793)">Paint, post &amp; elbow scoring</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="176.455793" transform="rotate(-0 810 176.455793)">Free throws: attempts &amp; accuracy</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="193.015793" transform="rotate(-0 810 193.015793)">Scoring off turnovers / fast breaks</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="46.08" y="241.827363" transform="rotate(-0 46.08 241.827363)">Shooting &amp; spacing</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #20252b" x="388.8" y="241.696953" transform="rotate(-0 388.8 241.696953)">160</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="224.695793" transform="rotate(-0 439.2 224.695793)">Three-point attempts &amp; accuracy</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="241.255793" transform="rotate(-0 439.2 241.255793)">Catch-and-shoot production</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="257.815793" transform="rotate(-0 439.2 257.815793)">Pull-up shooting efficiency</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="224.695793" transform="rotate(-0 810 224.695793)">Accuracy by shot location</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="241.255793" transform="rotate(-0 810 241.255793)">Open / contested shooting</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="257.815793" transform="rotate(-0 810 257.815793)">Shooting after different dribble counts</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="46.08" y="306.627363" transform="rotate(-0 46.08 306.627363)">Playmaking &amp; ball control</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #20252b" x="388.8" y="306.496953" transform="rotate(-0 388.8 306.496953)">45</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="289.495793" transform="rotate(-0 439.2 289.495793)">Assists &amp; assist percentage</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="306.055793" transform="rotate(-0 439.2 306.055793)">Assist-to-turnover ratio</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="322.615793" transform="rotate(-0 439.2 322.615793)">Potential assists / points created</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="289.495793" transform="rotate(-0 810 289.495793)">Touches &amp; time on the ball</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="306.055793" transform="rotate(-0 810 306.055793)">Drive passes &amp; assists</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="322.615793" transform="rotate(-0 810 322.615793)">Turnovers &amp; drive turnover rate</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="46.08" y="371.427363" transform="rotate(-0 46.08 371.427363)">Rebounding</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #20252b" x="388.8" y="371.296953" transform="rotate(-0 388.8 371.296953)">45</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="354.295793" transform="rotate(-0 439.2 354.295793)">Offensive / defensive rebounds</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="370.855793" transform="rotate(-0 439.2 370.855793)">Offensive / defensive rebound rates</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="387.415793" transform="rotate(-0 439.2 387.415793)">Contested rebounds</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="354.295793" transform="rotate(-0 810 354.295793)">Rebound chances</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="370.855793" transform="rotate(-0 810 370.855793)">Rebound chance conversion</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="387.415793" transform="rotate(-0 810 387.415793)">Box-outs &amp; own rebounds after box-outs</text>
+   </g>
+   <g id="text_38">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="46.08" y="436.227363" transform="rotate(-0 46.08 436.227363)">Defense &amp; disruption</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #20252b" x="388.8" y="436.096953" transform="rotate(-0 388.8 436.096953)">57</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="419.095793" transform="rotate(-0 439.2 419.095793)">Steals &amp; blocks</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="435.655793" transform="rotate(-0 439.2 435.655793)">Opponent FG% at the rim</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="452.215793" transform="rotate(-0 439.2 452.215793)">Opponent shooting vs. usual accuracy</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="419.095793" transform="rotate(-0 810 419.095793)">Contested shots</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="435.655793" transform="rotate(-0 810 435.655793)">Deflections &amp; charges drawn</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="452.215793" transform="rotate(-0 810 452.215793)">Opponent scoring by situation</text>
+   </g>
+   <g id="text_46">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="46.08" y="501.027363" transform="rotate(-0 46.08 501.027363)">Movement &amp; hustle</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #20252b" x="388.8" y="500.896953" transform="rotate(-0 388.8 500.896953)">12</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="483.895793" transform="rotate(-0 439.2 483.895793)">Average offensive speed</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="500.455793" transform="rotate(-0 439.2 500.455793)">Average defensive speed</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="517.015793" transform="rotate(-0 439.2 517.015793)">Distance covered on offense</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="483.895793" transform="rotate(-0 810 483.895793)">Distance covered on defense</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="500.455793" transform="rotate(-0 810 500.455793)">Offensive / defensive loose-ball recoveries</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="517.015793" transform="rotate(-0 810 517.015793)">Loose-ball recovery shares</text>
+   </g>
+   <g id="text_54">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="46.08" y="565.827363" transform="rotate(-0 46.08 565.827363)">Synergy &amp; off-ball support</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #20252b" x="388.8" y="565.696953" transform="rotate(-0 388.8 565.696953)">10</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="548.695793" transform="rotate(-0 439.2 548.695793)">Secondary assists</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="565.255793" transform="rotate(-0 439.2 565.255793)">Screen assists &amp; points</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="581.815793" transform="rotate(-0 439.2 581.815793)">Assisted scoring share</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="548.695793" transform="rotate(-0 810 548.695793)">Passes made / received</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="565.255793" transform="rotate(-0 810 565.255793)">Box-outs leading to team rebounds</text>
+   </g>
+   <g id="text_61">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="46.08" y="630.627363" transform="rotate(-0 46.08 630.627363)">Profile &amp; data quality</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #20252b" x="388.8" y="630.496953" transform="rotate(-0 388.8 630.496953)">101</text>
+   </g>
+   <g id="text_63">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="613.495793" transform="rotate(-0 439.2 613.495793)">Age, height &amp; weight</text>
+   </g>
+   <g id="text_64">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="630.055793" transform="rotate(-0 439.2 630.055793)">Position &amp; usage</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="439.2" y="646.615793" transform="rotate(-0 439.2 646.615793)">Games &amp; minutes</text>
+   </g>
+   <g id="text_66">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="613.495793" transform="rotate(-0 810 613.495793)">Pace &amp; possessions</text>
+   </g>
+   <g id="text_67">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="630.055793" transform="rotate(-0 810 630.055793)">Ratings &amp; plus-minus</text>
+   </g>
+   <g id="text_68">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20252b" x="810" y="646.615793" transform="rotate(-0 810 646.615793)">Profile availability &amp; missingness</text>
+   </g>
+   <g id="text_69">
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5c6470" x="46.08" y="690.866086" transform="rotate(-0 46.08 690.866086)">Counts refer to selected columns; every input belongs to one group. Properties list representative existing features.</text>
+   </g>
+   <g id="text_70">
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5c6470" x="46.08" y="711.026086" transform="rotate(-0 46.08 711.026086)">Source: data/feature_plan.json · One player, season and phase per profile</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p72fbb73862">
+   <rect x="0" y="0" width="1224" height="727.2"/>
+  </clipPath>
+ </defs>
+</svg>
