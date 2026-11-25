@@ -1,0 +1,220 @@
+{
+  "status": "passed",
+  "stage": "profiles",
+  "ready_for_six_season_training": false,
+  "expected_seasons": [
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+  ],
+  "queries_verified": 468,
+  "profiles": 4743,
+  "source_feature_count": 609,
+  "model_feature_count": 507,
+  "source_row_exclusions": [
+    {
+      "season": "2022-23",
+      "season_type": "Regular Season",
+      "family": "ptdef_overall",
+      "query_hash": "0da8e2ddfd152178f40a647cca80089a3e34f8437cf45b0ed5878147592c4b1f",
+      "player_id": 1628969,
+      "player_name": "Mikal Bridges",
+      "raw_row_count": 2,
+      "team_values": {
+        "PLAYER_LAST_TEAM_ID": [
+          "1610612751"
+        ],
+        "PLAYER_LAST_TEAM_ABBREVIATION": [
+          "BKN"
+        ]
+      },
+      "reason": "ambiguous_multi_team_rows_no_unique_aggregate",
+      "action": "omit_optional_defense_player_metrics"
+    },
+    {
+      "season": "2022-23",
+      "season_type": "Regular Season",
+      "family": "ptdef_3_pointers",
+      "query_hash": "5b7732b4dc8151488d1d9baf4cc2e4d65aca9a305de4dfdb6f540da3c83de4e1",
+      "player_id": 1628969,
+      "player_name": "Mikal Bridges",
+      "raw_row_count": 2,
+      "team_values": {
+        "PLAYER_LAST_TEAM_ID": [
+          "1610612751"
+        ],
+        "PLAYER_LAST_TEAM_ABBREVIATION": [
+          "BKN"
+        ]
+      },
+      "reason": "ambiguous_multi_team_rows_no_unique_aggregate",
+      "action": "omit_optional_defense_player_metrics"
+    },
+    {
+      "season": "2022-23",
+      "season_type": "Regular Season",
+      "family": "ptdef_2_pointers",
+      "query_hash": "4fad9c13d7fc7543c1328b3e23ed570a4ebdda54dbeb2da02b3db8cca9a54a50",
+      "player_id": 1628969,
+      "player_name": "Mikal Bridges",
+      "raw_row_count": 2,
+      "team_values": {
+        "PLAYER_LAST_TEAM_ID": [
+          "1610612751"
+        ],
+        "PLAYER_LAST_TEAM_ABBREVIATION": [
+          "BKN"
+        ]
+      },
+      "reason": "ambiguous_multi_team_rows_no_unique_aggregate",
+      "action": "omit_optional_defense_player_metrics"
+    },
+    {
+      "season": "2022-23",
+      "season_type": "Regular Season",
+      "family": "ptdef_less_than_6ft",
+      "query_hash": "6d0008d156279fef3d63aae19c4e667725b57e20f1b7c5de085672d3b0e56a6a",
+      "player_id": 1628969,
+      "player_name": "Mikal Bridges",
+      "raw_row_count": 2,
+      "team_values": {
+        "PLAYER_LAST_TEAM_ID": [
+          "1610612751"
+        ],
+        "PLAYER_LAST_TEAM_ABBREVIATION": [
+          "BKN"
+        ]
+      },
+      "reason": "ambiguous_multi_team_rows_no_unique_aggregate",
+      "action": "omit_optional_defense_player_metrics"
+    },
+    {
+      "season": "2022-23",
+      "season_type": "Regular Season",
+      "family": "ptdef_less_than_10ft",
+      "query_hash": "f950ff8da6cef3c69ff869c1089ac7df5aebc463814ff0019bc9531a9f7056d6",
+      "player_id": 1628969,
+      "player_name": "Mikal Bridges",
+      "raw_row_count": 2,
+      "team_values": {
+        "PLAYER_LAST_TEAM_ID": [
+          "1610612751"
+        ],
+        "PLAYER_LAST_TEAM_ABBREVIATION": [
+          "BKN"
+        ]
+      },
+      "reason": "ambiguous_multi_team_rows_no_unique_aggregate",
+      "action": "omit_optional_defense_player_metrics"
+    },
+    {
+      "season": "2022-23",
+      "season_type": "Regular Season",
+      "family": "ptdef_greater_than_15ft",
+      "query_hash": "3daedd44ea5c362bf0a2c8e61ead32c5d652812a4b40582aac88ba13918044ea",
+      "player_id": 1628969,
+      "player_name": "Mikal Bridges",
+      "raw_row_count": 2,
+      "team_values": {
+        "PLAYER_LAST_TEAM_ID": [
+          "1610612751"
+        ],
+        "PLAYER_LAST_TEAM_ABBREVIATION": [
+          "BKN"
+        ]
+      },
+      "reason": "ambiguous_multi_team_rows_no_unique_aggregate",
+      "action": "omit_optional_defense_player_metrics"
+    }
+  ],
+  "profile_sha256": {
+    "collection_report.json": "74c8c156e79d4b89fce3bb56716b9d56ee4b46f858a6302e80ff08dfa410aca3",
+    "failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "feature_manifest.json": "d17522a2da970275a6c6d675b42bc49e09fc02cf9b2b19d2ea9801aa8a97a9e1",
+    "profiles.parquet": "9a51aaad73ca31c9b13984556fed1e766e0a8ba8273a776f5b6ced994fcbdd6e",
+    "query_catalog.json": "aafc84ac41f5548c329ed99cbb59789e3026c52b91ef3220341eeac5c1ce8cda",
+    "source_row_exclusions.json": "d85fc9a2bfa3eda6118d6d9c9d2aae9899952beee526e2a4facec6688d0f0e42"
+  },
+  "counts": [
+    {
+      "season": "2020-21",
+      "season_type": "Playoffs",
+      "profiles": 239
+    },
+    {
+      "season": "2020-21",
+      "season_type": "Regular Season",
+      "profiles": 540
+    },
+    {
+      "season": "2021-22",
+      "season_type": "Playoffs",
+      "profiles": 217
+    },
+    {
+      "season": "2021-22",
+      "season_type": "Regular Season",
+      "profiles": 605
+    },
+    {
+      "season": "2022-23",
+      "season_type": "Playoffs",
+      "profiles": 217
+    },
+    {
+      "season": "2022-23",
+      "season_type": "Regular Season",
+      "profiles": 539
+    },
+    {
+      "season": "2023-24",
+      "season_type": "Playoffs",
+      "profiles": 214
+    },
+    {
+      "season": "2023-24",
+      "season_type": "Regular Season",
+      "profiles": 572
+    },
+    {
+      "season": "2024-25",
+      "season_type": "Playoffs",
+      "profiles": 219
+    },
+    {
+      "season": "2024-25",
+      "season_type": "Regular Season",
+      "profiles": 569
+    },
+    {
+      "season": "2025-26",
+      "season_type": "Playoffs",
+      "profiles": 230
+    },
+    {
+      "season": "2025-26",
+      "season_type": "Regular Season",
+      "profiles": 582
+    }
+  ],
+  "checks": [
+    "all 468 cache checksums and exact NBA query metadata",
+    "all twelve season/phase combinations",
+    "unique non-null player/season/phase keys",
+    "all profile values rebuilt exactly from source caches",
+    "all model source columns and feature metadata present",
+    "six ambiguous defense exclusions remain missing and audited",
+    "original data/raw source hashes unchanged"
+  ],
+  "remaining_stages": [
+    "stints",
+    "boxscores",
+    "verify-raw",
+    "prepare-stints",
+    "prepare-whole-game",
+    "verify-prepared"
+  ]
+}

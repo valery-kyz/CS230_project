@@ -1,0 +1,21 @@
+{
+  "seasons": [
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+  ],
+  "raw_dir": "/Users/valery/Documents/cs230/project_data_scraper/project/data/raw_6seasons",
+  "original_raw_sha256": {
+    "boxscores/player_game_games.parquet": "9b599fdc9410e579f0fff5a26b2a0b2be0e66e49dca5f965586d41afd5c3010b",
+    "boxscores/player_game_stats.parquet": "5d1a301d124ae7234752fd9b2f276fef5a7d2f8794f4fb6f501b9363cd0cfa80",
+    "profiles/feature_manifest.json": "d7a81ba57fcbd8391fd835c743eefe994e639d9aa41c9f91cb17535aea77da84",
+    "profiles/profiles.parquet": "51f5603095844ead952d44d2c6772067be5f34e0d4be773ee5ae39f9f4a687ab",
+    "provenance.json": "cbaba26657b79346b7d6c9770d9b1c78ccacdd95fae8b96b68b5c6ef4e03eabd",
+    "stints/nba_5v5_stints.parquet": "808e9c12456f54857e65890f96fb0e1aced8cc0d658582d7038c8add35c79490",
+    "stints/nba_games.parquet": "c58000204bc6a9b1f3a89319cd560537466a306675d345f558c9fc8eb5b4c1d8"
+  },
+  "created_utc": "2026-11-14T21:10:49.307435+00:00"
+}

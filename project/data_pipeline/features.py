@@ -8,6 +8,19 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+try:
+    from project.download.catalog import correct_feature_descriptor
+except ModuleNotFoundError:
+    if not __package__:
+        # Preserve prepare.py's direct-file entry point as well as module runs.
+        import sys
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from download.catalog import correct_feature_descriptor
+
+CLEANING_VERSION = 2
+CLEANING_POLICY = "profiles_v2"
+
 
 def fit_preprocessor(values, feature_names, binary_features=(), *, fixed_ranges=None,
                      clip_percentiles=(0.5, 99.5)) -> dict:
@@ -100,13 +113,13 @@ def clean_profiles(frame, names, metadata, minimum_minutes=30.0):
     """
     numeric = frame[names].apply(pd.to_numeric, errors="coerce").astype(float)
     for name in names:
-        info = metadata.get(name, {})
+        info = correct_feature_descriptor(metadata.get(name, {}))
         values = numeric[name].to_numpy(copy=True)
         initial = np.isfinite(values)
         values[~initial] = np.nan
         values[np.abs(values) > np.finfo(np.float32).max] = np.nan
         kind, unit = info.get("kind"), info.get("unit")
-        metric = info.get("metric", name.rsplit("_", 1)[-1])
+        metric = info.get("metric", name.rsplit("_", 1)[-1]).upper()
         if kind in {"count", "rate", "percentage", "signed_delta"}:
             games_column = info.get("exposure_games_column")
             if games_column in frame:
@@ -129,12 +142,14 @@ def clean_profiles(frame, names, metadata, minimum_minutes=30.0):
                     values[:] = np.nan
         if kind in {"count", "exposure"}:
             values[values < 0] = np.nan
+        if unit in {"points_per_drive", "points_per_touch"}:
+            values[values < 0] = np.nan
         if kind == "physical":
             values[values <= 0] = np.nan
         if kind == "position" or name.startswith("POSITION_"):
             values[~np.isin(values, [0, 1])] = np.nan
         if kind == "percentage" and unit in {"fraction", "percent"}:
-            maximum = 100.0 if unit == "percent" else 1.5 if metric.endswith(("EFG_PCT", "TS_PCT")) else 1.0
+            maximum = 100.0 if unit == "percent" else 1.5 if metric.endswith(("EFG_PCT", "EFF_FG_PCT", "TS_PCT")) else 1.0
             values[(values < 0) | (values > maximum)] = np.nan
         if "AVG_SPEED" in metric or name.startswith("track_speeddistance_AVG_SPEED"):
             values[(values < 0) | (values > 15)] = np.nan

@@ -1,0 +1,9 @@
+{
+  "files": {
+    "discovered_games.parquet": "ce2320c224d97cfa3e1b6d96b223357eed006dce048e69a3ce4480a9c093c193",
+    "failures.csv": "fe529a480023e2b00569bea4a21c1832383a0c6fe2e06d7ed55968fc4e59b844",
+    "nba_5v5_stints.parquet": "e707ad3a1e24ff6d2735470c925e72afe2d328adc16a06822818b60066314aa7",
+    "nba_games.parquet": "6b5042337cf47e36abb06a7cf420d49a8c3188ede6f137b5fff9ae5f58df2f59",
+    "source_game_exclusions.json": "6af5145254306e7a5fca496e077448507c5afe5cdee70276e2b0c80f61450128"
+  }
+}

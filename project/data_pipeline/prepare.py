@@ -9,9 +9,9 @@ import numpy as np
 import pandas as pd
 
 if __package__:
-    from .features import clean_profiles, fit_preprocessor, transform
+    from .features import CLEANING_POLICY, CLEANING_VERSION, clean_profiles, fit_preprocessor, transform
 else:
-    from features import clean_profiles, fit_preprocessor, transform
+    from features import CLEANING_POLICY, CLEANING_VERSION, clean_profiles, fit_preprocessor, transform
 
 ROOT = Path(__file__).resolve().parents[1]
 KEYS = ["season", "season_type", "player_id"]
@@ -73,14 +73,26 @@ def roster(players, game):
     return result
 
 
-def select_stints(raw, games, minimum):
+def select_stints(raw, games, minimum=60., *, keep_all=True):
+    """Retain every source row by default; filtering requires keep_all=False.
+
+    In all-stints mode malformed data raise rather than silently dropping rows.
+    """
     rows = pd.read_parquet(raw / "stints/nba_5v5_stints.parquet")
+    source_count = len(rows)
+    if rows[["game_id", "stint_id"]].isna().any().any():
+        raise ValueError("Missing source stint identifiers")
     rows["game_id"] = rows.game_id.astype(str)
-    rows = rows.loc[rows.game_id.isin(games.game_id)].copy()
+    if keep_all and not set(rows.game_id) <= set(games.game_id):
+        raise ValueError("Every source stint must have game metadata; no rows may be dropped")
+    if not keep_all:
+        rows = rows.loc[rows.game_id.isin(games.game_id)].copy()
     # Canonical game metadata takes precedence over downloaded stint metadata.
     rows = rows.drop(columns=[c for c in ("season", "season_type", "game_date", "split") if c in rows])
     rows = rows.merge(games[["game_id", "season", "season_type", "game_date", "split"]],
                       on="game_id", how="inner", validate="many_to_one")
+    if keep_all and len(rows) != source_count:
+        raise ValueError("Joining game metadata changed the source stint count")
     columns = [f"{s}_player_{i}_id" for s in SIDES for i in range(1, 6)]
     ids = rows[columns].to_numpy(float)
     points = rows[["home_points", "away_points"]].to_numpy(float)
@@ -95,14 +107,19 @@ def select_stints(raw, games, minimum):
              & (np.diff(np.sort(ids, axis=1), axis=1) > 0).all(axis=1)
              & np.isfinite(points).all(axis=1) & (points >= 0).all(axis=1)
              & (points == np.floor(points)).all(axis=1)
-             & np.isfinite(seconds) & (seconds >= minimum)
+             & np.isfinite(seconds) & (seconds > 0)
              & np.isclose((rows.end_tenths - rows.start_tenths) / 10., seconds, atol=.100001))
+    if keep_all and not valid.all():
+        raise ValueError("Malformed source stints; refusing to silently remove rows: "
+                         + ", ".join(rows.loc[~valid, "stint_id"].astype(str).head(5)))
     margin = rows.home_points - rows.away_points
     start_margin = rows.start_home_points - rows.start_away_points
     remaining = rows.start_seconds_remaining
     threshold = np.where(remaining > 540, 25, np.where(remaining > 360, 20, 10))
     candidate = rows.start_period.eq(4) & start_margin.abs().ge(threshold)
-    if "starters_on_court" not in rows:
+    # Existing enriched rows and freshly downloaded rows can share one table.
+    # New rows then have null annotations even though the column already exists.
+    if "starters_on_court" not in rows or rows.starters_on_court.isna().any():
         roles = pd.read_parquet(raw / "boxscores/player_game_stats.parquet",
                                 columns=["game_id", "player_id", "is_starter"])
         roles["game_id"] = roles.game_id.astype(str)
@@ -119,14 +136,16 @@ def select_stints(raw, games, minimum):
     if not (np.isfinite(known) & (known >= 0) & (known <= 10) & (known == np.floor(known))).all():
         raise ValueError("Missing starter roles for a possible garbage-time stint")
     garbage = candidate & starters.le(2)
-    rows = rows.loc[valid & margin.ne(0) & ~garbage].copy()
+    rows["garbage_time"] = garbage
+    if not keep_all:
+        rows = rows.loc[valid & rows.duration_seconds.ge(minimum) & margin.ne(0) & ~garbage].copy()
     if rows.duplicated(["game_id", "stint_id"]).any():
         raise ValueError("Duplicate game/stint keys")
     rows["margin"] = rows.home_points - rows.away_points
-    rows["target"] = (rows.margin > 0).astype(np.float32)
+    # Match the existing unfiltered experiment: win=1, draw=0.5, loss=0.
+    rows["target"] = np.where(rows.margin > 0, 1., np.where(rows.margin < 0, 0., .5)).astype(np.float32)
     rows["score_margin_at_start"] = rows.start_home_points - rows.start_away_points
     rows["elapsed_game_minutes"] = rows.start_tenths / 600.
-    rows["garbage_time"] = False
     return rows.sort_values(["game_date", "game_id", "start_tenths", "end_tenths"]).reset_index(drop=True)
 
 
@@ -166,11 +185,14 @@ def profile_vectors(raw, requests, training_keys, plan):
     return {key: normalized[i] for key, i in lookup.items()}, state
 
 
-def prepare(model, raw_dir=None, output_dir=None, min_seconds=60.):
-    if not np.isfinite(min_seconds) or min_seconds < 60:
-        raise ValueError("Use a minimum duration of at least 60 seconds")
+def prepare(model, raw_dir=None, output_dir=None, min_seconds=60., stint_policy="all"):
+    if stint_policy not in ("all", "filtered"):
+        raise ValueError("Use stint policy all or filtered")
+    if not np.isfinite(min_seconds) or min_seconds < 0 or (stint_policy == "filtered" and min_seconds < 60):
+        raise ValueError("Filtered mode requires a minimum duration of at least 60 seconds")
     raw = Path(raw_dir or ROOT / "data/raw").resolve()
-    output = Path(output_dir or ROOT / "data/processed" / model).resolve()
+    name = "stints_unfiltered" if model == "stints" and stint_policy == "all" else model
+    output = Path(output_dir or ROOT / "data/processed" / name).resolve()
     if output.exists():
         raise ValueError("Choose a fresh --output-dir to preserve existing data")
     if output == raw or output.is_relative_to(raw) or raw.is_relative_to(output):
@@ -194,7 +216,7 @@ def prepare(model, raw_dir=None, output_dir=None, min_seconds=60.):
         rows["margin"] = rows.pbp_final_home - rows.pbp_final_away
         rows = rows.loc[rows.margin.ne(0)].reset_index(drop=True)
     else:
-        rows = select_stints(raw, games, min_seconds)
+        rows = select_stints(raw, games, min_seconds, keep_all=stint_policy == "all")
     for _, row in rows.iterrows():
         for side in SIDES:
             ids = rosters[row.game_id][side].player_id if model == "whole_game" else [
@@ -234,12 +256,24 @@ def prepare(model, raw_dir=None, output_dir=None, min_seconds=60.):
         selected.to_parquet(output / f"{split}_audit.parquet", index=False)
         counts[split] = {"examples": len(selected), "games": int(selected.game_id.nunique())}
     write_json(output / "preprocessing.json", state)
+    target = ("expected stint outcome score: home win=1, tie=0.5, away win=0" if model == "stints" and stint_policy == "all"
+              else "home outscored away; tied intervals excluded")
     write_json(output / "feature_manifest.json", dict(analysis_mode="retrospective_same_season_end",
                feature_timing="same_season_final", feature_names=plan["feature_names"],
                feature_count=len(plan["feature_names"]), sample_unit=model,
-               target="home outscored away; tied intervals excluded"))
-    write_json(output / "summary.json", dict(model=model, counts=counts, min_stint_seconds=min_seconds,
-               splits=settings, training_unique_profiles=state["training_unique_profiles"]))
+               cleaning_version=CLEANING_POLICY, cleaning_policy_version=CLEANING_VERSION,
+               target=target))
+    summary = dict(model=model, counts=counts, min_stint_seconds=0. if model == "stints" and stint_policy == "all" else min_seconds,
+                   splits=settings, training_unique_profiles=state["training_unique_profiles"],
+                   cleaning_version=CLEANING_POLICY, cleaning_policy_version=CLEANING_VERSION)
+    if model == "stints":
+        source_count = len(pd.read_parquet(raw / "stints/nba_5v5_stints.parquet", columns=["stint_id"]))
+        summary.update(stint_policy=stint_policy, source_stints=source_count, retained_stints=len(rows),
+                       excluded_stints=source_count-len(rows), ties=int(rows.margin.eq(0).sum()),
+                       short_stints_under_60=int(rows.duration_seconds.lt(60).sum()),
+                       garbage_time_stints=int(rows.garbage_time.sum()),
+                       targets={"home_win": 1., "tie": .5, "away_win": 0.})
+    write_json(output / "summary.json", summary)
     print(json.dumps(counts, indent=2))
 
 
@@ -248,9 +282,12 @@ def main():
     parser.add_argument("--model", choices=["whole_game", "stints"], required=True)
     parser.add_argument("--raw-dir", type=Path)
     parser.add_argument("--output-dir", type=Path)
-    parser.add_argument("--min-seconds", type=float, default=60.)
+    parser.add_argument("--min-seconds", type=float, default=60.,
+                        help="Minimum duration for --stint-policy filtered only; ignored by all")
+    parser.add_argument("--stint-policy", choices=["all", "filtered"], default="all",
+                        help="Default all retains short, tied and garbage-time stints; filtered reproduces the previous cohort")
     args = parser.parse_args()
-    prepare(args.model, args.raw_dir, args.output_dir, args.min_seconds)
+    prepare(args.model, args.raw_dir, args.output_dir, args.min_seconds, args.stint_policy)
 
 
 if __name__ == "__main__":

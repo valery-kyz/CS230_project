@@ -1,0 +1,18 @@
+{
+  "seeds": [42, 43, 44],
+  "dropouts": [0.0, 0.1, 0.3],
+  "l2_coefficients": [0.0001, 0.001, 0.01],
+  "model_config": {
+    "feature_count": 507,
+    "encoder_hidden_dim": 64,
+    "embedding_dim": 32,
+    "head_hidden_dims": [64, 32]
+  },
+  "epochs": 100,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "patience": 12,
+  "min_delta": 0.0001,
+  "threads": 4,
+  "device": "cpu"
+}

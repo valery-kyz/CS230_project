@@ -1,0 +1,25 @@
+{
+  "seeds": [42, 43, 44],
+  "model_config": {
+    "feature_count": 507,
+    "encoder_hidden_dim": 64,
+    "embedding_dim": 32,
+    "attention_heads": 4,
+    "ffn_hidden_dim": 64,
+    "head_hidden_dims": [64, 32],
+    "query_count": 4,
+    "pooling": "pma"
+  },
+  "dropout": 0.0,
+  "l2": 0.001,
+  "epochs": 400,
+  "batch_size": 1024,
+  "balanced_batches": true,
+  "selection_interval": 4,
+  "learning_rate": 0.001,
+  "patience": 12,
+  "min_delta": 0.0001,
+  "threads": 4,
+  "device": "cpu",
+  "workers": 3
+}

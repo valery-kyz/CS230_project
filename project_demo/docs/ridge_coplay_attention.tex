@@ -1,0 +1,62 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{ink}{HTML}{172D44}
+\definecolor{blue}{HTML}{24577A}
+\definecolor{pale}{HTML}{EEF5F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+
+\begin{document}
+{\large\textsf{\textcolor{blue}{NBA lineup models}}}\par
+{\huge\bfseries\textcolor{ink}{Ridge plus co-play attention}}\par
+Learn a lineup-based correction to a fixed calibrated ridge logit.
+
+\medskip
+\begin{center}
+\begin{tikzpicture}[>=Stealth, font=\small\sffamily,
+  stagebox/.style={draw=blue, rounded corners=3pt, fill=pale, align=center,
+               text width=1.52in, minimum height=.65in, inner sep=4pt},
+  node distance=9mm and 6mm]
+\node[stagebox] (folds) {Training only\\five ridge folds};
+\node[stagebox,right=of folds] (oof) {Out-of-fold margins\\fit positive scale $s$};
+\node[stagebox,right=of oof] (offset) {Training offset\\$s\widehat m_{\mathrm{OOF}}$};
+\node[stagebox,below=of folds] (inputs) {Game input\\profiles, shares,\\overlap seconds};
+\node[stagebox,right=of inputs] (ridge) {Full-training ridge\\$s\widehat m$ for export};
+\node[stagebox,right=of ridge] (sum) {Add logits\\$b_{\mathrm{ridge}}+r$\\$[B,1]$};
+\node[stagebox,below=of ridge] (attention) {Shared co-play\\backbone and scorer\\correction $r:[B,1]$};
+\draw[->,thick,blue] (folds) -- (oof);
+\draw[->,thick,blue] (oof) -- (offset);
+\draw[->,thick,blue,dashed] (offset) -- (sum);
+\draw[->,thick,blue] (inputs) -- (ridge);
+\draw[->,thick,blue] (ridge) -- (sum);
+\draw[->,thick,blue] (inputs) |- (attention);
+\draw[->,thick,blue] (attention) -| (sum);
+\end{tikzpicture}
+\end{center}
+
+\section*{\textcolor{ink}{Input and tensor shapes}}
+The exported graph consumes seven tensors. Home and away profiles have
+shape $[B,P,507]$, minute shares have shape $[B,P]$, and the two teammate
+and one home-by-away opponent overlap matrices have shape $[B,P,P]$.
+Here $B$ is the game count and $P$ is the padded roster width.
+Ridge uses profiles and shares to get $d:[B,507]$ and $\widehat m:[B,1]$.
+The co-play branch projects to $[B,P,32]$, applies teammate then opponent
+attention, and minute-pools to two $[B,32]$ vectors for the shared scorer.
+
+\section*{\textcolor{ink}{Training and export}}
+Each held-out fold gets margins from ridge fitted on the other four folds.
+Fit a positive scale $s$ to the out-of-fold margins by win log loss at zero
+calibration intercept. Train the correction $r$ using binary cross-entropy on
+$s\widehat m_{\mathrm{OOF}}+r$. The final correction layer and home bias start
+at zero. Validation, test, and export use $\widehat m$ from the frozen
+full-training ridge. The export returns base, correction, and total logits.
+The home-win probability is the sigmoid of the total logit.
+
+\textbf{Example.} A frozen ridge margin of $+5$ and $s=0.08$ give a logit of
+$0.40$. A correction of $-0.15$ makes the total $0.25$ and the home-win
+probability about $0.562$. At initialization the prediction equals ridge.
+\end{document}

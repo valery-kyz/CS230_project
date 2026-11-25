@@ -1,0 +1,67 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{ink}{HTML}{172D44}
+\definecolor{blue}{HTML}{24577A}
+\definecolor{pale}{HTML}{EEF5F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+
+\begin{document}
+{\large\textsf{\textcolor{blue}{NBA lineup models}}}\par
+{\huge\bfseries\textcolor{ink}{Co-play attention}}\par
+Score a completed game with prior-season profiles and observed lineup overlap.
+
+\medskip
+\begin{center}
+\begin{tikzpicture}[>=Stealth, font=\small\sffamily,
+  stagebox/.style={draw=blue, rounded corners=3pt, fill=pale, align=center,
+               text width=1.06in, minimum height=.73in, inner sep=4pt},
+  node distance=4mm]
+\node[stagebox] (projection) {Shared linear\\$507\to32$\\$[B,P,32]$};
+\node[stagebox,right=of projection] (team) {Teammate\\attention\\$[B,P,32]$};
+\node[stagebox,right=of team] (cross) {Opponent\\attention\\$[B,P,32]$};
+\node[stagebox,right=of cross] (pool) {Minute pooling\\$h,a\in\mathbb R^{B\times32}$};
+\node[stagebox,right=of pool] (out) {Shared scorer\\home-win logit\\$[B,1]$};
+\draw[->,thick,blue] (projection) -- (team);
+\draw[->,thick,blue] (team) -- (cross);
+\draw[->,thick,blue] (cross) -- (pool);
+\draw[->,thick,blue] (pool) -- (out);
+\end{tikzpicture}
+\end{center}
+
+\section*{\textcolor{ink}{Seven inputs}}
+Each side has profiles $X_H,X_A:[B,P,507]$ and minute shares $w_H,w_A:[B,P]$.
+Teammate matrices $T_H,T_A:[B,P,P]$ are symmetric in seconds, with exposure
+on the diagonal. Opponent matrix $T_{HA}:[B,P,P]$ indexes home by away.
+Here $B$ counts games and $P$ is the padded roster width.
+
+\section*{\textcolor{ink}{Weighted attention}}
+Both teams use the same teammate block, with $(T_H,T_A)$. The opponent block
+reads the resulting teammate states in both directions with
+$(T_{HA},T_{HA}^{\top})$. For each block, four heads project queries, keys,
+and values to $[B,4,P,8]$. The score and attention arrays are $[B,4,P,P]$:
+\[
+z_{ij}=\frac{q_i^\top k_j}{\sqrt{8}},\qquad
+a_{ij}=\operatorname{softmax}_{j}\!\left(z_{ij}+
+                     \log\frac{T_{ij}}{\sum_k T_{ik}}\right).
+\]
+Only positive-overlap, active pairs contribute. Padded queries produce zero
+output. Each block returns $[B,P,32]$ after merging heads, residual connections,
+layer normalization ($\epsilon=10^{-5}$), and a ReLU $32\to64\to32$ feed-forward
+stage. Attention and feed-forward dropout use rate $0.10$.
+
+\section*{\textcolor{ink}{Pooling and scoring}}
+Pool the two teams with official minute shares. A shared
+$128\to64\to32\to1$ scorer $g$ reads $[h,a,h-a,h\odot a]$, with ReLU and
+dropout $0.25$ after each hidden layer. The logit is
+$g(h,a)-g(a,h)+b_{\mathrm{home}}$. Initialize the home bias from training
+home-win log odds and apply sigmoid to get the probability.
+
+\textbf{Example.} For equal learned scores and overlaps of 30 and 90 seconds,
+the prior assigns weights $0.25$ and $0.75$. Other pairs with zero overlap get
+weight zero. These are routing weights for a head and query.
+\end{document}

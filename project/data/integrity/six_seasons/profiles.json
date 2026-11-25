@@ -1,0 +1,10 @@
+{
+  "files": {
+    "collection_report.json": "74c8c156e79d4b89fce3bb56716b9d56ee4b46f858a6302e80ff08dfa410aca3",
+    "failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "feature_manifest.json": "d17522a2da970275a6c6d675b42bc49e09fc02cf9b2b19d2ea9801aa8a97a9e1",
+    "profiles.parquet": "9a51aaad73ca31c9b13984556fed1e766e0a8ba8273a776f5b6ced994fcbdd6e",
+    "query_catalog.json": "aafc84ac41f5548c329ed99cbb59789e3026c52b91ef3220341eeac5c1ce8cda",
+    "source_row_exclusions.json": "d85fc9a2bfa3eda6118d6d9c9d2aae9899952beee526e2a4facec6688d0f0e42"
+  }
+}

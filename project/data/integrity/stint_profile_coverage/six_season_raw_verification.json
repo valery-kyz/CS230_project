@@ -1,0 +1,699 @@
+{
+  "status": "passed",
+  "raw_dir": "/Users/valery/Documents/cs230/project_data_scraper/project/data/raw_6seasons",
+  "seasons": [
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+  ],
+  "counts": {
+    "games": 7718,
+    "stints": 232656,
+    "player_rows": 183378,
+    "profiles": 4743
+  },
+  "feature_count": 507,
+  "phase_counts": [
+    {
+      "season": "2020-21",
+      "season_type": "Regular Season",
+      "games": 1076,
+      "stints": 31680,
+      "profiles": 540
+    },
+    {
+      "season": "2020-21",
+      "season_type": "Playoffs",
+      "games": 85,
+      "stints": 2574,
+      "profiles": 239
+    },
+    {
+      "season": "2021-22",
+      "season_type": "Regular Season",
+      "games": 1226,
+      "stints": 36499,
+      "profiles": 605
+    },
+    {
+      "season": "2021-22",
+      "season_type": "Playoffs",
+      "games": 87,
+      "stints": 2691,
+      "profiles": 217
+    },
+    {
+      "season": "2022-23",
+      "season_type": "Regular Season",
+      "games": 1230,
+      "stints": 36643,
+      "profiles": 539
+    },
+    {
+      "season": "2022-23",
+      "season_type": "Playoffs",
+      "games": 84,
+      "stints": 2483,
+      "profiles": 217
+    },
+    {
+      "season": "2023-24",
+      "season_type": "Regular Season",
+      "games": 1226,
+      "stints": 35847,
+      "profiles": 572
+    },
+    {
+      "season": "2023-24",
+      "season_type": "Playoffs",
+      "games": 82,
+      "stints": 2500,
+      "profiles": 214
+    },
+    {
+      "season": "2024-25",
+      "season_type": "Regular Season",
+      "games": 1229,
+      "stints": 36947,
+      "profiles": 569
+    },
+    {
+      "season": "2024-25",
+      "season_type": "Playoffs",
+      "games": 84,
+      "stints": 2713,
+      "profiles": 219
+    },
+    {
+      "season": "2025-26",
+      "season_type": "Regular Season",
+      "games": 1225,
+      "stints": 39176,
+      "profiles": 582
+    },
+    {
+      "season": "2025-26",
+      "season_type": "Playoffs",
+      "games": 84,
+      "stints": 2903,
+      "profiles": 230
+    }
+  ],
+  "source_quality": {
+    "games_with_incomplete_rotation_score_coverage": [
+      "0042000104",
+      "0022100194",
+      "0022100334",
+      "0022200106",
+      "0022200984",
+      "0022201040",
+      "0022300324",
+      "0022300380",
+      "0022500620",
+      "0022500753",
+      "0022501105"
+    ],
+    "unused_boxscore_games": [
+      "0022500314",
+      "0022500498",
+      "0022500576",
+      "0022500581",
+      "0022500595",
+      "0042500162"
+    ],
+    "excluded_game_count": 19,
+    "excluded_games": [
+      {
+        "game_id": "0022000447",
+        "season": "2020-21",
+        "season_type": "Regular Season",
+        "game_date": "2021-02-18",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 13,
+            "nonpositive_or_missing_intervals": 4
+          },
+          "away": {
+            "rotation_rows": 11,
+            "nonpositive_or_missing_intervals": 6
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2020-21/0022000447_rotation_home.parquet": "9e27e822ffa12e7f7c03c6583eb3080e35e8da509ee765095b3ad5bb9e9414bd",
+          "stints/cache/2020-21/0022000447_rotation_away.parquet": "c996dffc8af13cd75370dd295549360d5b4cfda0fe25cb1747e7b25e515b5e0b",
+          "stints/cache/2020-21/0022000447_pbp.parquet": "1a88bce493d4e2944a253c0a84b3675f1f95a1e0856823354b290ad1fdb5e15e"
+        }
+      },
+      {
+        "game_id": "0022000451",
+        "season": "2020-21",
+        "season_type": "Regular Season",
+        "game_date": "2021-02-19",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 26,
+            "nonpositive_or_missing_intervals": 3
+          },
+          "away": {
+            "rotation_rows": 26,
+            "nonpositive_or_missing_intervals": 6
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2020-21/0022000451_rotation_home.parquet": "15f63429c0ba21de87de3e534f794a5412cebea866916988e88d8b11828c8058",
+          "stints/cache/2020-21/0022000451_rotation_away.parquet": "8b1a644f4c29884c2b7f3c6fe6a38a91bfbb08d69fbe547d643160db2446e60e",
+          "stints/cache/2020-21/0022000451_pbp.parquet": "796843bd23f7b597e52b25470994f35476199172c404d5d632333fa7b9d7bf1a"
+        }
+      },
+      {
+        "game_id": "0022000586",
+        "season": "2020-21",
+        "season_type": "Regular Season",
+        "game_date": "2021-03-13",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 14,
+            "nonpositive_or_missing_intervals": 11
+          },
+          "away": {
+            "rotation_rows": 16,
+            "nonpositive_or_missing_intervals": 4
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2020-21/0022000586_rotation_home.parquet": "0c7b819718b272f9f91fbf266c6a125ee4924ae9774d7e540fdce02e7a07e32b",
+          "stints/cache/2020-21/0022000586_rotation_away.parquet": "ccb7914e6aba749526b6822bbdd187cd9502b1deed328ed0d18ae3fdaf5ac549",
+          "stints/cache/2020-21/0022000586_pbp.parquet": "dc957381d40fe40106f3595a655fcc668b2a54026dd10daf8cc8f9df2f41e9c3"
+        }
+      },
+      {
+        "game_id": "0022000637",
+        "season": "2020-21",
+        "season_type": "Regular Season",
+        "game_date": "2021-03-19",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 15,
+            "nonpositive_or_missing_intervals": 7
+          },
+          "away": {
+            "rotation_rows": 22,
+            "nonpositive_or_missing_intervals": 10
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2020-21/0022000637_rotation_home.parquet": "3042515aa970740e0c130976065a7914cb24f40757521c98e73810888f96e2ec",
+          "stints/cache/2020-21/0022000637_rotation_away.parquet": "5d91e947b44199cf4017dac028b1bb4bbcf132cf0028af873a489eb4cfd07555",
+          "stints/cache/2020-21/0022000637_pbp.parquet": "e8bc839286ba0c6ebecc29d2f8ca8b35cb11e648b455f84b3837297bd9ef1360"
+        }
+      },
+      {
+        "game_id": "0022100329",
+        "season": "2021-22",
+        "season_type": "Regular Season",
+        "game_date": "2021-12-02",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 25,
+            "nonpositive_or_missing_intervals": 9
+          },
+          "away": {
+            "rotation_rows": 39,
+            "nonpositive_or_missing_intervals": 4
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2021-22/0022100329_rotation_home.parquet": "ab46d3a1b790d4de3b25c9a33c728211f2fad8874c2a1a298866e7f30c1fdb66",
+          "stints/cache/2021-22/0022100329_rotation_away.parquet": "bfdc4660c609d4067d5c721f6e120c7e247f8b1f318de0af28c13d340e7d32e2",
+          "stints/cache/2021-22/0022100329_pbp.parquet": "6fe8d1d90d9612d826f3e807e98580229567297ab2029d52ee58e25910e6bedc"
+        }
+      },
+      {
+        "game_id": "0022100449",
+        "season": "2021-22",
+        "season_type": "Regular Season",
+        "game_date": "2021-12-19",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 17,
+            "nonpositive_or_missing_intervals": 5
+          },
+          "away": {
+            "rotation_rows": 31,
+            "nonpositive_or_missing_intervals": 9
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2021-22/0022100449_rotation_home.parquet": "dbb7a8f9699d7a03060f79eacba1428f4535ce2c1858525293adc582030f72ea",
+          "stints/cache/2021-22/0022100449_rotation_away.parquet": "7335b014d15396c12b0f7b6ca68f1da0dc7f7de661737600a8c2fa32fd02440a",
+          "stints/cache/2021-22/0022100449_pbp.parquet": "0b9e3e0d6c6e49e06364172a1cdc242127a3328b51bed2e1b7643b638a496454"
+        }
+      },
+      {
+        "game_id": "0022100531",
+        "season": "2021-22",
+        "season_type": "Regular Season",
+        "game_date": "2021-12-31",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 26,
+            "nonpositive_or_missing_intervals": 19
+          },
+          "away": {
+            "rotation_rows": 33,
+            "nonpositive_or_missing_intervals": 18
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2021-22/0022100531_rotation_home.parquet": "8436523e8eed59cf40825e34cf606f05b351419bc761c8ea3cc2a039bb630b47",
+          "stints/cache/2021-22/0022100531_rotation_away.parquet": "90aa3680c4f0b053c3db7db95123547f932788acbd2d77a479ea74d78022091a",
+          "stints/cache/2021-22/0022100531_pbp.parquet": "2aa3a817aaee272e2c95521194cf89f136b5c5ed2eb8b94fb911387663918bbf"
+        }
+      },
+      {
+        "game_id": "0022101022",
+        "season": "2021-22",
+        "season_type": "Regular Season",
+        "game_date": "2022-03-14",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 36,
+            "nonpositive_or_missing_intervals": 17
+          },
+          "away": {
+            "rotation_rows": 22,
+            "nonpositive_or_missing_intervals": 7
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2021-22/0022101022_rotation_home.parquet": "6c47fa8f7b7a02c56961b7ed5ff0ac05bc76cf98b5ac4c58e79e7b272fd26692",
+          "stints/cache/2021-22/0022101022_rotation_away.parquet": "e4185501cd71eeb8ec946a2349bd2127261f62b5a09142fc1611751edc96fee5",
+          "stints/cache/2021-22/0022101022_pbp.parquet": "ec651a8573ed8e35c9322843b372fa66dce0d7c534e576bfef623053006a6191"
+        }
+      },
+      {
+        "game_id": "0022300452",
+        "season": "2023-24",
+        "season_type": "Regular Season",
+        "game_date": "2024-01-01",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 31,
+            "nonpositive_or_missing_intervals": 25
+          },
+          "away": {
+            "rotation_rows": 34,
+            "nonpositive_or_missing_intervals": 28
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2023-24/0022300452_rotation_home.parquet": "5cfeb0a2ee65e1ab318c4bc923f5ccda50f85c5aec054ec46c3a24b2521c918d",
+          "stints/cache/2023-24/0022300452_rotation_away.parquet": "9613cc07dbdb8e1ec8e96b251a19f70716d53bb3e879143cf45e1b0fac935c38",
+          "stints/cache/2023-24/0022300452_pbp.parquet": "c5d58a4ff5f117e8ff28c116bde14427a15067be1098ba77f1f168b7b158b924"
+        }
+      },
+      {
+        "game_id": "0022300501",
+        "season": "2023-24",
+        "season_type": "Regular Season",
+        "game_date": "2024-01-07",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 30,
+            "nonpositive_or_missing_intervals": 18
+          },
+          "away": {
+            "rotation_rows": 34,
+            "nonpositive_or_missing_intervals": 19
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2023-24/0022300501_rotation_home.parquet": "58c7a4ba1146402e3d54d939632dc46629c676b332b908f66793bd2f272f1442",
+          "stints/cache/2023-24/0022300501_rotation_away.parquet": "24f0acb3d796c06fc35142341b0af6039a14cf25cfead2de549cd51a839c8a77",
+          "stints/cache/2023-24/0022300501_pbp.parquet": "385bde534c3d7b1ade7fe529691c5759befee3254d3a0243176b774cc3ea1df0"
+        }
+      },
+      {
+        "game_id": "0022300503",
+        "season": "2023-24",
+        "season_type": "Regular Season",
+        "game_date": "2024-01-07",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 36,
+            "nonpositive_or_missing_intervals": 12
+          },
+          "away": {
+            "rotation_rows": 25,
+            "nonpositive_or_missing_intervals": 14
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2023-24/0022300503_rotation_home.parquet": "adc5629266989f8ac3389ecc214cdb6ac186c8e09828b48f39a4122c6832c7ea",
+          "stints/cache/2023-24/0022300503_rotation_away.parquet": "b7a7c49aeafb196b91b0b7582011469161fffc2738b1236ddaa416d53afd988b",
+          "stints/cache/2023-24/0022300503_pbp.parquet": "0d85b03d83105f6094f6862bd997fcb42c2a5ec0a9eee7d5dcd39f916804f2d0"
+        }
+      },
+      {
+        "game_id": "0022300820",
+        "season": "2023-24",
+        "season_type": "Regular Season",
+        "game_date": "2024-02-25",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 11,
+            "nonpositive_or_missing_intervals": 7
+          },
+          "away": {
+            "rotation_rows": 17,
+            "nonpositive_or_missing_intervals": 17
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2023-24/0022300820_rotation_home.parquet": "cf38171650dde409e8c7cec0f61a14b74e921dfe6c241602d625e6c3acdd2473",
+          "stints/cache/2023-24/0022300820_rotation_away.parquet": "54803b2aaaf8d38d652a6a46fffdcac33ba3edf09b27aded20e4114548284a9e",
+          "stints/cache/2023-24/0022300820_pbp.parquet": "d1abe2e191cc910da6f2ab5013231a5f8e9470beefd159f907a9c7936851688d"
+        }
+      },
+      {
+        "game_id": "0022400236",
+        "season": "2024-25",
+        "season_type": "Regular Season",
+        "game_date": "2024-11-17",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 28,
+            "nonpositive_or_missing_intervals": 7
+          },
+          "away": {
+            "rotation_rows": 36,
+            "nonpositive_or_missing_intervals": 15
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2024-25/0022400236_rotation_home.parquet": "d918e4211b130c66c663688cb84714450da170bbb0bb10c0c39a14abe072479b",
+          "stints/cache/2024-25/0022400236_rotation_away.parquet": "5feea7e368b16af4d2f47545e740c583b72d76898d378569210dd2caa7548fe4",
+          "stints/cache/2024-25/0022400236_pbp.parquet": "eb39461e093a3e4e23dc8cc375ccc4aa014eca144ed78ac9f3dfab8215645c70"
+        }
+      },
+      {
+        "game_id": "0022500314",
+        "season": "2025-26",
+        "season_type": "Regular Season",
+        "game_date": "2025-12-01",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 17,
+            "nonpositive_or_missing_intervals": 5
+          },
+          "away": {
+            "rotation_rows": 28,
+            "nonpositive_or_missing_intervals": 20
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2025-26/0022500314_rotation_home.parquet": "ae425d3e969d6ccf76ec769ac21ffcc00eb78cadeb2d71c23cb10639e5fe0b73",
+          "stints/cache/2025-26/0022500314_rotation_away.parquet": "ad6acb02ad8b861e263639fbc9b6d0622d2d9b3297affb3b5271a844b615dc44",
+          "stints/cache/2025-26/0022500314_pbp.parquet": "73556e056128a16be6f84430bf22a01156426b4158703b01936563027c7cef4b"
+        }
+      },
+      {
+        "game_id": "0022500498",
+        "season": "2025-26",
+        "season_type": "Regular Season",
+        "game_date": "2026-01-04",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 16,
+            "nonpositive_or_missing_intervals": 9
+          },
+          "away": {
+            "rotation_rows": 25,
+            "nonpositive_or_missing_intervals": 7
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2025-26/0022500498_rotation_home.parquet": "14fca335fc8a86f3fee4805b2ef08e230fe982fcc835bcbc03e4e21fe4075e6e",
+          "stints/cache/2025-26/0022500498_rotation_away.parquet": "628c54869fdadc72e98627b113cf444cd694812a627d98d91dea4a76029a911f",
+          "stints/cache/2025-26/0022500498_pbp.parquet": "8ef02a36ed7ba53410990f339a70150d31546246923daa7c548e7f22a55db9dc"
+        }
+      },
+      {
+        "game_id": "0022500576",
+        "season": "2025-26",
+        "season_type": "Regular Season",
+        "game_date": "2026-01-14",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 13,
+            "nonpositive_or_missing_intervals": 1
+          },
+          "away": {
+            "rotation_rows": 26,
+            "nonpositive_or_missing_intervals": 12
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2025-26/0022500576_rotation_home.parquet": "aa76b13b111fd53ced9c03d240e99c699b89ff1d657f5ba14df2d3fb34fe61b6",
+          "stints/cache/2025-26/0022500576_rotation_away.parquet": "2b006b57e2f469190cd3063b8d8bf9ae64de0699ff71c46b369da8952b5c6b7f",
+          "stints/cache/2025-26/0022500576_pbp.parquet": "96cd31d04fc50a2aec86462a65dadb6933ea71ab178c3b63fabf4a2716a9d328"
+        }
+      },
+      {
+        "game_id": "0022500581",
+        "season": "2025-26",
+        "season_type": "Regular Season",
+        "game_date": "2026-01-15",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 18,
+            "nonpositive_or_missing_intervals": 11
+          },
+          "away": {
+            "rotation_rows": 18,
+            "nonpositive_or_missing_intervals": 18
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2025-26/0022500581_rotation_home.parquet": "47a17add2ea6956ace95525aa31d72b078a7f510b9da79c65b183eeef50390d7",
+          "stints/cache/2025-26/0022500581_rotation_away.parquet": "5e63f427b207c04857aa1ae0ecd34ebf9410fb86f133f9be2e24b06c841f8fcd",
+          "stints/cache/2025-26/0022500581_pbp.parquet": "7711b9a1eaeb6a8029a504f59e4b133d20a45e8cddee540a08b623f0306a7617"
+        }
+      },
+      {
+        "game_id": "0022500595",
+        "season": "2025-26",
+        "season_type": "Regular Season",
+        "game_date": "2026-01-17",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 10,
+            "nonpositive_or_missing_intervals": 5
+          },
+          "away": {
+            "rotation_rows": 14,
+            "nonpositive_or_missing_intervals": 14
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2025-26/0022500595_rotation_home.parquet": "76aa5336ce1ed674a10bd3be8a6d3021f69e5eed163386f84d712c1e11449181",
+          "stints/cache/2025-26/0022500595_rotation_away.parquet": "d1224e9b17a478b6c40a496094aa6c4090db6f0361d1663e65c6bc9f42352756",
+          "stints/cache/2025-26/0022500595_pbp.parquet": "4035d8ebae8bec355ffcffb61a3835435eb0aac0c3ee6853f9ec3fb072890645"
+        }
+      },
+      {
+        "game_id": "0042500162",
+        "season": "2025-26",
+        "season_type": "Playoffs",
+        "game_date": "2026-04-20",
+        "reason": "no_valid_exact_5v5_intervals_in_cached_rotations",
+        "scope": "shared_whole_game_and_stint_cohort",
+        "rotation_quality": {
+          "home": {
+            "rotation_rows": 28,
+            "nonpositive_or_missing_intervals": 25
+          },
+          "away": {
+            "rotation_rows": 24,
+            "nonpositive_or_missing_intervals": 17
+          }
+        },
+        "cache_sha256": {
+          "stints/cache/2025-26/0042500162_rotation_home.parquet": "1f19c61d755bab736c3f7be886bd7e9e0351cd45812e73a5510384fd5f2ea5fc",
+          "stints/cache/2025-26/0042500162_rotation_away.parquet": "af8aa9e8e58074b5df5d43fe47d8970f9c60f3ed77e3a8b8b7d72c8d815e76b8",
+          "stints/cache/2025-26/0042500162_pbp.parquet": "6e551121db02ed7a2eac0b7bdd02ded099889e1cdff93b22953e7f74c976a8b3"
+        }
+      }
+    ],
+    "source_row_exclusion_count": 6,
+    "source_row_exclusions": [
+      {
+        "season": "2022-23",
+        "season_type": "Regular Season",
+        "family": "ptdef_overall",
+        "query_hash": "0da8e2ddfd152178f40a647cca80089a3e34f8437cf45b0ed5878147592c4b1f",
+        "player_id": 1628969,
+        "player_name": "Mikal Bridges",
+        "raw_row_count": 2,
+        "team_values": {
+          "PLAYER_LAST_TEAM_ID": [
+            "1610612751"
+          ],
+          "PLAYER_LAST_TEAM_ABBREVIATION": [
+            "BKN"
+          ]
+        },
+        "reason": "ambiguous_multi_team_rows_no_unique_aggregate",
+        "action": "omit_optional_defense_player_metrics"
+      },
+      {
+        "season": "2022-23",
+        "season_type": "Regular Season",
+        "family": "ptdef_3_pointers",
+        "query_hash": "5b7732b4dc8151488d1d9baf4cc2e4d65aca9a305de4dfdb6f540da3c83de4e1",
+        "player_id": 1628969,
+        "player_name": "Mikal Bridges",
+        "raw_row_count": 2,
+        "team_values": {
+          "PLAYER_LAST_TEAM_ID": [
+            "1610612751"
+          ],
+          "PLAYER_LAST_TEAM_ABBREVIATION": [
+            "BKN"
+          ]
+        },
+        "reason": "ambiguous_multi_team_rows_no_unique_aggregate",
+        "action": "omit_optional_defense_player_metrics"
+      },
+      {
+        "season": "2022-23",
+        "season_type": "Regular Season",
+        "family": "ptdef_2_pointers",
+        "query_hash": "4fad9c13d7fc7543c1328b3e23ed570a4ebdda54dbeb2da02b3db8cca9a54a50",
+        "player_id": 1628969,
+        "player_name": "Mikal Bridges",
+        "raw_row_count": 2,
+        "team_values": {
+          "PLAYER_LAST_TEAM_ID": [
+            "1610612751"
+          ],
+          "PLAYER_LAST_TEAM_ABBREVIATION": [
+            "BKN"
+          ]
+        },
+        "reason": "ambiguous_multi_team_rows_no_unique_aggregate",
+        "action": "omit_optional_defense_player_metrics"
+      },
+      {
+        "season": "2022-23",
+        "season_type": "Regular Season",
+        "family": "ptdef_less_than_6ft",
+        "query_hash": "6d0008d156279fef3d63aae19c4e667725b57e20f1b7c5de085672d3b0e56a6a",
+        "player_id": 1628969,
+        "player_name": "Mikal Bridges",
+        "raw_row_count": 2,
+        "team_values": {
+          "PLAYER_LAST_TEAM_ID": [
+            "1610612751"
+          ],
+          "PLAYER_LAST_TEAM_ABBREVIATION": [
+            "BKN"
+          ]
+        },
+        "reason": "ambiguous_multi_team_rows_no_unique_aggregate",
+        "action": "omit_optional_defense_player_metrics"
+      },
+      {
+        "season": "2022-23",
+        "season_type": "Regular Season",
+        "family": "ptdef_less_than_10ft",
+        "query_hash": "f950ff8da6cef3c69ff869c1089ac7df5aebc463814ff0019bc9531a9f7056d6",
+        "player_id": 1628969,
+        "player_name": "Mikal Bridges",
+        "raw_row_count": 2,
+        "team_values": {
+          "PLAYER_LAST_TEAM_ID": [
+            "1610612751"
+          ],
+          "PLAYER_LAST_TEAM_ABBREVIATION": [
+            "BKN"
+          ]
+        },
+        "reason": "ambiguous_multi_team_rows_no_unique_aggregate",
+        "action": "omit_optional_defense_player_metrics"
+      },
+      {
+        "season": "2022-23",
+        "season_type": "Regular Season",
+        "family": "ptdef_greater_than_15ft",
+        "query_hash": "3daedd44ea5c362bf0a2c8e61ead32c5d652812a4b40582aac88ba13918044ea",
+        "player_id": 1628969,
+        "player_name": "Mikal Bridges",
+        "raw_row_count": 2,
+        "team_values": {
+          "PLAYER_LAST_TEAM_ID": [
+            "1610612751"
+          ],
+          "PLAYER_LAST_TEAM_ABBREVIATION": [
+            "BKN"
+          ]
+        },
+        "reason": "ambiguous_multi_team_rows_no_unique_aggregate",
+        "action": "omit_optional_defense_player_metrics"
+      }
+    ]
+  },
+  "discovery_verified": true,
+  "strict_collection": true,
+  "sha256": {
+    "games": "6b5042337cf47e36abb06a7cf420d49a8c3188ede6f137b5fff9ae5f58df2f59",
+    "stints": "e707ad3a1e24ff6d2735470c925e72afe2d328adc16a06822818b60066314aa7",
+    "boxscore_games": "4ccc170b4c8077a26e3c37031a8763cbf7e01256ec9a3b24add695b2e8ea0b71",
+    "players": "1da0f4737e80e260b54c718966e5e70c83a95f1ccc1c31f423715e7e94d0e34b",
+    "profiles": "9a51aaad73ca31c9b13984556fed1e766e0a8ba8273a776f5b6ced994fcbdd6e",
+    "profile_manifest": "d17522a2da970275a6c6d675b42bc49e09fc02cf9b2b19d2ea9801aa8a97a9e1",
+    "source_game_exclusions": "6af5145254306e7a5fca496e077448507c5afe5cdee70276e2b0c80f61450128",
+    "discovery": "ce2320c224d97cfa3e1b6d96b223357eed006dce048e69a3ce4480a9c093c193",
+    "profile_collection": "74c8c156e79d4b89fce3bb56716b9d56ee4b46f858a6302e80ff08dfa410aca3",
+    "source_row_exclusions": "d85fc9a2bfa3eda6118d6d9c9d2aae9899952beee526e2a4facec6688d0f0e42"
+  }
+}

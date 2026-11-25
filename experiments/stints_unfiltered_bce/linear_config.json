@@ -1,0 +1,10 @@
+{
+  "seeds": [42, 43, 44],
+  "l2": 0.001,
+  "max_iterations": 500,
+  "gradient_tolerance": 0.0000001,
+  "change_tolerance": 0.000000000001,
+  "history_size": 20,
+  "pool_batch_size": 1024,
+  "threads": 4
+}

@@ -1,0 +1,31 @@
+{
+  "seeds": [42, 43, 44],
+  "variants": ["mean", "pma"],
+  "model_config": {
+    "feature_count": 507,
+    "encoder_hidden_dim": 64,
+    "embedding_dim": 32,
+    "attention_heads": 4,
+    "ffn_hidden_dim": 64,
+    "head_hidden_dims": [64, 32],
+    "query_count": 4
+  },
+  "dropout": 0.0,
+  "l2": 0.001,
+  "epochs": 100,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "patience": 12,
+  "min_delta": 0.0001,
+  "threads": 4,
+  "device": "cpu",
+  "memorization": {
+    "data_seed": 42,
+    "sample_seed": 42,
+    "sample_size": 64,
+    "max_updates": 5000,
+    "evaluate_every": 10,
+    "max_probability_error": 0.02,
+    "max_bce_excess": 0.001
+  }
+}

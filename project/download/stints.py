@@ -7,7 +7,7 @@ import math
 import random
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -131,7 +131,23 @@ def retry_call(fn, *, attempts: int = 6, base_sleep: float = 2.0):
             backoff = min(60.0, backoff * 2)
 
 
+def normalize_game_dates(df: pd.DataFrame) -> pd.DataFrame:
+    """Use one calendar-date dtype for old timestamp and new string metadata."""
+    if "game_date" not in df:
+        return df
+    result = df.copy()
+    dates = pd.to_datetime(result["game_date"], format="mixed", errors="raise")
+    if dates.isna().any():
+        raise ValueError("Missing game_date in downloaded game metadata")
+    result["game_date"] = dates.dt.normalize()
+    return result
+
+
 def safe_write_parquet(df: pd.DataFrame, path: Path) -> None:
+    # Also covers box-score appends: baseline dates may be strings, while new
+    # rows inherit timestamps from the canonical games master. Do not mutate
+    # caller-owned frames or raw endpoint cache schemas without game_date.
+    df = normalize_game_dates(df)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     df.to_parquet(tmp, index=False)
@@ -755,7 +771,7 @@ def save_master_incrementally(
 ) -> None:
     if new_stints:
         old = load_existing(stints_path)
-        combined = pd.concat([old, *new_stints], ignore_index=True)
+        combined = normalize_game_dates(pd.concat([old, *new_stints], ignore_index=True))
         combined = combined.drop_duplicates(subset=["stint_id"], keep="last")
         combined = combined.sort_values(
             ["game_date", "game_id", "start_tenths"]
@@ -765,7 +781,7 @@ def save_master_incrementally(
     if new_games:
         old = load_existing(games_path)
         current = pd.DataFrame(new_games)
-        combined = pd.concat([old, current], ignore_index=True)
+        combined = normalize_game_dates(pd.concat([old, current], ignore_index=True))
         combined = combined.drop_duplicates(subset=["game_id"], keep="last")
         combined = combined.sort_values(["game_date", "game_id"]).reset_index(drop=True)
         safe_write_parquet(combined, games_path)
@@ -794,6 +810,10 @@ def main():
             for game in get_games_for_season(season, phase, args.request_delay, args.timeout):
                 games[game.game_id] = game
     ordered = sorted(games.values(), key=lambda g: (g.game_date, g.game_id))
+    # Keep the complete discovery result even if collection is interrupted.
+    # This makes missing games auditable against the requested season/phase set.
+    safe_write_parquet(pd.DataFrame([asdict(game) for game in ordered], columns=list(GameMeta.__annotations__)),
+                       output / "discovered_games.parquet")
     failures = []
     for index, game in enumerate(ordered):
         if game.game_id in done:

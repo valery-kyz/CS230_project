@@ -4,10 +4,18 @@
 !/README.md
 !/requirements.txt
 !/project/
+!/experiments/
+!/project_demo
+*/project_requirements
 
 # Generated data artifacts, at any directory depth.
 *.parquet
 *.csv
+/project/data/raw_*/
+
+# Local workflow logs and locks.
+*.log
+/project/data/integrity/six_seasons/workflow.lock
 
 # Cached raw API responses, at any directory depth.
 raw_api_cache/

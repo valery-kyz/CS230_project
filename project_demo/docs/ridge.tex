@@ -1,0 +1,63 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{ink}{HTML}{172D44}
+\definecolor{blue}{HTML}{24577A}
+\definecolor{pale}{HTML}{EEF5F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+
+\begin{document}
+{\large\textsf{\textcolor{blue}{NBA lineup models}}}\par
+{\huge\bfseries\textcolor{ink}{Ridge baseline}}\par
+Estimate the final home-minus-away margin from prior-season player profiles
+and each player's official minutes in a completed game.
+
+\medskip
+\begin{center}
+\begin{tikzpicture}[>=Stealth, font=\small\sffamily,
+  stagebox/.style={draw=blue, rounded corners=3pt, fill=pale, align=center,
+               text width=1.37in, minimum height=.73in, inner sep=4pt},
+  node distance=6mm]
+\node[stagebox] (profiles) {Home and away\\profiles + shares\\$[B,P,507], [B,P]$};
+\node[stagebox,right=of profiles] (pool) {Minute-weighted\\team profiles\\$[B,507]$ each};
+\node[stagebox,right=of pool] (diff) {Home minus away\\$D\in\mathbb R^{B\times507}$};
+\node[stagebox,right=of diff] (out) {Frozen ridge\\margin and logit\\$[B,1]$ each};
+\draw[->,thick,blue] (profiles) -- (pool);
+\draw[->,thick,blue] (pool) -- (diff);
+\draw[->,thick,blue] (diff) -- (out);
+\end{tikzpicture}
+\end{center}
+
+\section*{\textcolor{ink}{Inputs and minute pooling}}
+$B$ is the number of games and $P$ is the padded roster width for each side.
+The inputs are \texttt{home}, \texttt{away}, \texttt{home\_weights}, and
+\texttt{away\_weights}. Let $x_{H,i}$ be a home player's 507 normalized features.
+The share $w_{H,i}$ is the player's minutes divided by total home minutes.
+Away shares use the away total. Padding has zero features and weight.
+\[
+d=\sum_{i=1}^{P} w_{H,i}x_{H,i}-\sum_{j=1}^{P} w_{A,j}x_{A,j}
+\qquad [507]\text{ per game}.
+\]
+
+\section*{\textcolor{ink}{Fit the margin and calibrate the win score}}
+For training margins $y$ and centered training design $D_c$, solve in float64:
+\[
+\left(D_c^\top D_c/n+0.1I\right)\beta=D_c^\top(y-\bar y)/n,
+\qquad b=\bar y-\bar d^\top\beta.
+\]
+This minimizes mean squared margin error plus $0.1\|\beta\|_2^2$ with an
+unpenalized intercept. The fitted margin is $\widehat m=d^\top\beta+b$.
+Fit a positive scale $s$ by binary log loss on five-fold out-of-fold training
+margins with zero calibration intercept. The exported Keras layer freezes
+$\beta$, $b$, and $s$ and returns the margin and logit $s\widehat m$.
+The probability is $\sigma(s\widehat m)$. Home wins when it is strictly above $0.5$.
+
+\section*{\textcolor{ink}{Worked example}}
+If the fitted margin is $+5$ points and $s=0.08$, the home-win logit is $0.40$
+and the home-win probability is about $0.599$. This is a retrospective score
+based on played minutes.
+\end{document}

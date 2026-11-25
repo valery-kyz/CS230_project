@@ -1,0 +1,27 @@
+{
+  "model_config": {
+    "feature_count": 507,
+    "player_embedding_dim": 8,
+    "encoder_hidden_dim": 64,
+    "pooled_dim": 32,
+    "scorer_hidden_dim": 32,
+    "embedding_l2": 0.0001
+  },
+  "loss_name": "duration_huber",
+  "loss_config": {
+    "huber_delta": 1.5,
+    "duration_floor_minutes": 0.25,
+    "home_weight": 1.0,
+    "away_weight": 1.0,
+    "diff_weight": 1.0,
+    "nb_initial_concentration": 2.0
+  },
+  "epochs": 100,
+  "batch_size": 2024,
+  "learning_rate": 0.001,
+  "patience": 12,
+  "min_delta": 0.0001,
+  "seed": 42,
+  "shuffle_each_epoch": false,
+  "threads": 4
+}

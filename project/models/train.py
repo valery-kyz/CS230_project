@@ -44,8 +44,11 @@ def load_split(directory, split, kind):
         raise ValueError(f"{split}: unexpected archive fields or dtype")
     home, away = arrays["home"], arrays["away"]
     margin = arrays["score" if kind == "whole_game" else "margin"]
+    summary_path = Path(directory)/"summary.json"
+    summary = read(summary_path) if summary_path.exists() else {}
+    keep_all = kind == "stints" and summary.get("stint_policy", "filtered") == "all"
     if (home.ndim != 3 or home.shape != away.shape or len(home) == 0 or margin.shape != (len(home),)
-            or not np.isfinite(margin).all() or np.any(margin == 0)):
+            or not np.isfinite(margin).all() or (not keep_all and np.any(margin == 0))):
         raise ValueError(f"{split}: require matching teams and nonempty decisive margins")
     if kind == "whole_game":
         for key, players in (("home_weights", home), ("away_weights", away)):
@@ -55,13 +58,16 @@ def load_split(directory, split, kind):
                     or not np.isfinite(players[weights > 0]).all()):
                 raise ValueError(f"{split}: invalid active features or minute weights")
     else:
+        target = np.where(margin > 0, 1., np.where(margin < 0, 0., .5)).astype(np.float32)
         if (home.shape[1] != 5 or arrays["context"].shape != (len(home), 2)
                 or arrays["target"].shape != margin.shape or arrays["duration_seconds"].shape != margin.shape
                 or any(not np.isfinite(v).all() for v in arrays.values())
-                or np.any(arrays["duration_seconds"] < 60)
-                or not np.array_equal(arrays["target"], (margin > 0).astype(np.float32))):
+                or np.any(arrays["duration_seconds"] <= 0)
+                or (not keep_all and np.any(arrays["duration_seconds"] < summary.get("min_stint_seconds", 60)))
+                or not np.array_equal(arrays["target"], target)):
             raise ValueError(f"{split}: invalid stint features, context, duration, or labels")
-    arrays["target"] = (margin > 0).astype(np.float32)
+    if kind == "whole_game":
+        arrays["target"] = (margin > 0).astype(np.float32)
     return arrays
 
 
@@ -105,10 +111,12 @@ def predict_logits(model, data, kind, batch_size=256):
 
 def metrics(logits, target):
     z, y = np.asarray(logits, float), np.asarray(target, float)
-    if z.ndim != 1 or z.shape != y.shape or not len(z) or not np.isfinite(z).all() or not np.isin(y, [0, 1]).all():
-        raise ValueError("Require aligned finite logits and binary labels")
+    if z.ndim != 1 or z.shape != y.shape or not len(z) or not np.isfinite(z).all() or not np.isin(y, [0, .5, 1]).all():
+        raise ValueError("Require aligned finite logits and win/tie/loss targets")
+    decisive = y != .5
     return dict(examples=len(y), bce=float(np.mean(np.logaddexp(0., z)-y*z)),
-                accuracy=float(np.mean((z > 0) == y)))
+                accuracy=float(np.mean((z[decisive] > 0) == y[decisive])) if decisive.any() else None,
+                accuracy_examples=int(decisive.sum()), ties=int((~decisive).sum()))
 
 
 def load_model(checkpoint, device="cpu"):
@@ -175,6 +183,7 @@ def run(kind, directory, output, config):
     write(output/"config.json", dict(config, model=kind, model_config=model.config, device_used=device,
         data_dir=str(directory), input_sha256=provenance, parameter_count=sum(p.numel() for p in model.parameters()),
         loss="equal-example BCE; duration is not a loss weight", analysis="retrospective_same_season_end",
+        target=manifest["target"], accuracy_scope="non-tied examples; BCE includes every example",
         checkpoint_metric="dev_bce", test_used_during_training=False))
     best, patience_best, stale, rows = np.inf, np.inf, 0, []
     for epoch in range(config["epochs"]+1):
@@ -192,11 +201,13 @@ def run(kind, directory, output, config):
             row.update({f"{split}_{k}": measured[k] for k in ("bce", "accuracy")})
         rows.append(row)
         value = row["dev_bce"]
-        print(f"Epoch {epoch:03d} train BCE={row['train_bce']:.6f} dev BCE={value:.6f} dev accuracy={row['dev_accuracy']:.2%}", flush=True)
+        accuracy = f"{row['dev_accuracy']:.2%}" if row['dev_accuracy'] is not None else "n/a (all ties)"
+        print(f"Epoch {epoch:03d} train BCE={row['train_bce']:.6f} dev BCE={value:.6f} dev accuracy={accuracy}", flush=True)
         if value < best:
             best = value
             torch.save(dict(model=kind, model_config=model.config, state_dict=model.state_dict(), epoch=epoch,
                 train_prior=prior, feature_names=names, preprocessing=preprocessing,
+                target=manifest["target"],
                 checkpoint_metric="dev_bce"), output/"best.pt")
         if epoch == 0 or value < patience_best-config["min_delta"]:
             patience_best, stale = value, 0

@@ -1,0 +1,100 @@
+{
+  "status": "passed",
+  "source_rows": 120086,
+  "retained_rows": 120086,
+  "excluded_rows": 0,
+  "feature_count": 507,
+  "continuous_feature_count": 503,
+  "binary_features": [
+    "POSITION_G",
+    "POSITION_F",
+    "POSITION_C",
+    "has_season_profile"
+  ],
+  "fixed_ranges": {},
+  "derived_missing_fraction_clipped_and_standardized": true,
+  "profile_count": 2386,
+  "tie_stints": 24818,
+  "short_stints_under_60": 48479,
+  "source_garbage_time_stints": 3276,
+  "feature_timing": "same_season_final",
+  "model_test_metrics_computed": false,
+  "checks": [
+    "Source row identity and values preserved",
+    "All soft labels match raw stint score margins",
+    "Cleaned raw profile matrix independently rebuilt",
+    "Source SHA-256 provenance matches",
+    "Each seed reproduces its independent RNG shuffle",
+    "Every source row appears exactly once across train/dev/test",
+    "Saved lineup indices resolve to original players and season/phase keys",
+    "Assignment audit and NPZ array ordering agree",
+    "Training-only unique-profile indices reconstructed",
+    "All 503 continuous features including missing fraction receive training-only 3/97 clipping and z-score normalization",
+    "Imputation, centers, scales, and normalized values independently recomputed"
+  ],
+  "seeds": {
+    "42": {
+      "counts": {
+        "train": 84060,
+        "dev": 18012,
+        "test": 18014
+      },
+      "unique_training_profiles": 2381,
+      "all_rows_once": true,
+      "partitions_disjoint_by_stint": true,
+      "rng_reproduced": true,
+      "source_lineups_preserved": true,
+      "train_only_preprocessing_reproduced": true,
+      "continuous_feature_count": 503,
+      "missing_fraction_bounds": [
+        0.0,
+        0.5263513326644896
+      ],
+      "missing_fraction_center": 0.06624459335008415,
+      "missing_fraction_scale": 0.14622895521698687,
+      "training_assignment_sha256": "c4a056cdc1021a9c0807c07ab77ee93a33b25d77c0cd004ff0fd39029fb3dde6"
+    },
+    "43": {
+      "counts": {
+        "train": 84060,
+        "dev": 18012,
+        "test": 18014
+      },
+      "unique_training_profiles": 2382,
+      "all_rows_once": true,
+      "partitions_disjoint_by_stint": true,
+      "rng_reproduced": true,
+      "source_lineups_preserved": true,
+      "train_only_preprocessing_reproduced": true,
+      "continuous_feature_count": 503,
+      "missing_fraction_bounds": [
+        0.0,
+        0.5246114611625674
+      ],
+      "missing_fraction_center": 0.06635566209520134,
+      "missing_fraction_scale": 0.1462488477804861,
+      "training_assignment_sha256": "53bc0682734d50e5006c5cc149b09cd9447a310d5ebb8f109b33cc54a739a535"
+    },
+    "44": {
+      "counts": {
+        "train": 84060,
+        "dev": 18012,
+        "test": 18014
+      },
+      "unique_training_profiles": 2379,
+      "all_rows_once": true,
+      "partitions_disjoint_by_stint": true,
+      "rng_reproduced": true,
+      "source_lineups_preserved": true,
+      "train_only_preprocessing_reproduced": true,
+      "continuous_feature_count": 503,
+      "missing_fraction_bounds": [
+        0.0,
+        0.5213851571083067
+      ],
+      "missing_fraction_center": 0.06568703690868499,
+      "missing_fraction_scale": 0.14514649718393646,
+      "training_assignment_sha256": "d73b214ddcf52e60deaa3ca42a30c4e093ee88232510fed3facb84dec3b10230"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "data_dir": "/Users/valery/Documents/cs230/project_data_scraper/project/data/processed/stints_6seasons_unfiltered",
+  "report": {
+    "status": "passed",
+    "model": "stints",
+    "data_dir": "/Users/valery/Documents/cs230/project_data_scraper/project/data/processed/stints_6seasons_unfiltered",
+    "seasons": [
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25",
+      "2025-26"
+    ],
+    "feature_count": 507,
+    "counts": {
+      "train": {
+        "examples": 195081,
+        "games": 6541
+      },
+      "dev": {
+        "examples": 18882,
+        "games": 586
+      },
+      "test": {
+        "examples": 18693,
+        "games": 591
+      }
+    },
+    "training_unique_profiles": 4382,
+    "stint_policy": "all",
+    "all_source_stints_retained": true,
+    "raw_reconstruction_checked": true,
+    "checks": [
+      "all train/dev/test tensor and audit shapes, values, targets, and counts",
+      "chronological date boundaries and disjoint game groups",
+      "feature and preprocessing consistency",
+      "every eligible raw example",
+      "fresh train-only preprocessing fit",
+      "every player vector and minute weight"
+    ]
+  },
+  "files": {
+    "dev.npz": "6427d2b45e7d098a970ab0847f7f8546dee86d95bd1f346dd441e3b10eff3c9a",
+    "dev_audit.parquet": "a7e4b95722ff6d809a517fcdd2e5f24adbaee4044d7dc206b17599248d8dd5ec",
+    "feature_manifest.json": "8a3622f8d5414ed5cb9a74f50b2acd79dc71d97be0b23627a3a5041ffa2c4953",
+    "preprocessing.json": "57d2437dda0f95e93e2431c4497df413e6c32ff54e98baa656c726553442317d",
+    "summary.json": "7ac5581aa7fbecafa889e4aa0bece00754fbf8607332924d79a7cccad76d5087",
+    "test.npz": "ccf0a52c242c9c63b2bb20a9322f4f6566a8a5075b0a297ed122b5b6b381300b",
+    "test_audit.parquet": "c27705db4d43d26aeb0a9d1d17773b31a5dd2381e2cab155e0cf2d766c4d3ca0",
+    "train.npz": "ef424b70cfd3e76d393339a4a162d7e370d7042e480e2b8545f91696bbcf7c0f",
+    "train_audit.parquet": "b3627a4fe8decb5463a5297ddf4fbbf9a2fabc8653347e29297e3fb6a83624e5"
+  },
+  "raw_files": {
+    "baseline_provenance.json": "cbaba26657b79346b7d6c9770d9b1c78ccacdd95fae8b96b68b5c6ef4e03eabd",
+    "boxscores/failures.csv": "f6b33333953f6ed86504d6d02d67926bdadbde58235f4bb44769ba6b17d3bbec",
+    "boxscores/player_game_games.parquet": "4ccc170b4c8077a26e3c37031a8763cbf7e01256ec9a3b24add695b2e8ea0b71",
+    "boxscores/player_game_stats.parquet": "1da0f4737e80e260b54c718966e5e70c83a95f1ccc1c31f423715e7e94d0e34b",
+    "profiles/collection_report.json": "74c8c156e79d4b89fce3bb56716b9d56ee4b46f858a6302e80ff08dfa410aca3",
+    "profiles/failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "profiles/feature_manifest.json": "d17522a2da970275a6c6d675b42bc49e09fc02cf9b2b19d2ea9801aa8a97a9e1",
+    "profiles/profiles.parquet": "9a51aaad73ca31c9b13984556fed1e766e0a8ba8273a776f5b6ced994fcbdd6e",
+    "profiles/query_catalog.json": "aafc84ac41f5548c329ed99cbb59789e3026c52b91ef3220341eeac5c1ce8cda",
+    "profiles/source_row_exclusions.json": "d85fc9a2bfa3eda6118d6d9c9d2aae9899952beee526e2a4facec6688d0f0e42",
+    "stints/discovered_games.parquet": "ce2320c224d97cfa3e1b6d96b223357eed006dce048e69a3ce4480a9c093c193",
+    "stints/failures.csv": "fe529a480023e2b00569bea4a21c1832383a0c6fe2e06d7ed55968fc4e59b844",
+    "stints/nba_5v5_stints.parquet": "e707ad3a1e24ff6d2735470c925e72afe2d328adc16a06822818b60066314aa7",
+    "stints/nba_games.parquet": "6b5042337cf47e36abb06a7cf420d49a8c3188ede6f137b5fff9ae5f58df2f59",
+    "stints/source_game_exclusions.json": "6af5145254306e7a5fca496e077448507c5afe5cdee70276e2b0c80f61450128"
+  },
+  "configs": {
+    "data/feature_plan.json": "3a30eb8fbe5470eb5513258eb2484b699a7ec3c75e959507211fc82669a534cb",
+    "data/splits.json": "b591e7ec08b8f5e1fc050fc49ea1159269de8c7af8736059b1ef99032249f7ad"
+  }
+}

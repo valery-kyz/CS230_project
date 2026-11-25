@@ -1,0 +1,7 @@
+{
+  "files": {
+    "failures.csv": "f6b33333953f6ed86504d6d02d67926bdadbde58235f4bb44769ba6b17d3bbec",
+    "player_game_games.parquet": "4ccc170b4c8077a26e3c37031a8763cbf7e01256ec9a3b24add695b2e8ea0b71",
+    "player_game_stats.parquet": "1da0f4737e80e260b54c718966e5e70c83a95f1ccc1c31f423715e7e94d0e34b"
+  }
+}

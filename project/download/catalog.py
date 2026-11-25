@@ -149,11 +149,37 @@ def build_queries(seasons=DEFAULT_SEASONS, season_types=DEFAULT_SEASON_TYPES,
     return queries
 
 
+def correct_feature_descriptor(info: dict) -> dict:
+    """Apply audited unit corrections to a copy of current or legacy metadata.
+
+    Original NBA metric names and exposure columns remain unchanged, allowing
+    old raw manifests to be interpreted correctly without rewriting them.
+    """
+    corrected = dict(info)
+    family = str(info.get("family", "")).lower()
+    metric = str(info.get("metric", "")).upper()
+    if family == "advanced" and metric in {
+            "SP_WORK_OFF_RATING", "SP_WORK_DEF_RATING", "SP_WORK_NET_RATING"}:
+        corrected.update(kind="rate", unit="points_per_100_possessions")
+    elif family == "advanced" and metric == "SP_WORK_PACE":
+        corrected.update(kind="rate", unit="possessions_per_48_minutes")
+    elif family == "track_drives" and metric == "DRIVE_PTS_PCT":
+        corrected.update(kind="rate", unit="points_per_drive")
+    elif (family, metric) in {
+            ("track_elbowtouch", "ELBOW_TOUCH_PTS_PCT"),
+            ("track_posttouch", "POST_TOUCH_PTS_PCT"),
+            ("track_painttouch", "PAINT_TOUCH_PTS_PCT")}:
+        corrected.update(kind="rate", unit="points_per_touch")
+    return corrected
+
+
 def feature_descriptor(query: QuerySpec, metric: str, columns) -> dict:
     """Conservative source-unit metadata; never infer ratio bounds from values."""
+    source_metric = metric
+    metric = metric.upper()
     per_mode = query.parameters.get("PerMode", "source_api_scale")
     if query.group == "positions":
-        return {"family": query.family, "endpoint": query.endpoint, "metric": metric,
+        return {"family": query.family, "endpoint": query.endpoint, "metric": source_metric,
                 "per_mode": per_mode, "kind": "position", "unit": "binary",
                 "exposure_games_column": "base_pg_GP", "exposure_minutes_column": "base_pg_MIN",
                 "exposure_minutes_formula": "games_times_minutes"}
@@ -209,8 +235,8 @@ def feature_descriptor(query: QuerySpec, metric: str, columns) -> dict:
         kind, unit = "rate", "per_100_possessions"
     elif per_mode == "Totals":
         kind, unit = "count", "count"
-    return {"family": query.family, "endpoint": query.endpoint, "metric": metric,
+    return correct_feature_descriptor({"family": query.family, "endpoint": query.endpoint, "metric": source_metric,
             "per_mode": per_mode, "kind": kind, "unit": unit,
             "exposure_games_column": games, "exposure_minutes_column": minutes,
             "exposure_minutes_formula": formula,
-            "units_note": "Raw NBA aggregate; no percentage averaging, range clipping or imputation applied."}
+            "units_note": "Raw NBA aggregate; no percentage averaging, range clipping or imputation applied."})

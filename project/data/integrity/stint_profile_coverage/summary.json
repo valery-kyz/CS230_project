@@ -1,0 +1,74 @@
+{
+  "feature_timing": "same_season_final",
+  "intended_use": "retrospective_analysis",
+  "six_season_archive": {
+    "games": 7718,
+    "stints": 232656,
+    "player_rows": 183378,
+    "profiles": 4743
+  },
+  "stints": 120086,
+  "games": 3930,
+  "stint_slots": 1200860,
+  "reproduced_queries": 234,
+  "rebuilt_matches_archive": true,
+  "previous_regular_season": {
+    "required_profiles": 1723,
+    "missing_profiles": 362,
+    "missing_slots": 123155,
+    "missing_profiles_with_regular_season_boxscores": 0,
+    "missing_profiles_with_playoff_boxscores": 2
+  },
+  "same_season_same_phase": {
+    "required_profiles": 2386,
+    "matched_profiles": 2386,
+    "matched_stint_slots": 1200860,
+    "feature_coverage": {
+      "model_507": {
+        "source_features": 505,
+        "cells": 1204930,
+        "raw_missing": 40600,
+        "missing_after_cleaning": 91813,
+        "profiles_with_all_raw_values": 591
+      },
+      "curated_120": {
+        "source_features": 119,
+        "cells": 283934,
+        "raw_missing": 1513,
+        "missing_after_cleaning": 17623,
+        "profiles_with_all_raw_values": 2092
+      }
+    }
+  },
+  "same_season_regular": {
+    "required_profiles": 1723,
+    "matched_profiles": 1723,
+    "matched_stint_slots": 1200860,
+    "feature_coverage": {
+      "model_507": {
+        "source_features": 505,
+        "cells": 870115,
+        "raw_missing": 19489,
+        "missing_after_cleaning": 38946,
+        "profiles_with_all_raw_values": 531
+      },
+      "curated_120": {
+        "source_features": 119,
+        "cells": 205037,
+        "raw_missing": 596,
+        "missing_after_cleaning": 6585,
+        "profiles_with_all_raw_values": 1583
+      }
+    },
+    "curated_120_raw_gap_reasons": {
+      "source_player_row_missing": 363,
+      "source_value_missing": 233
+    },
+    "curated_120_proven_zero_counts": 102,
+    "curated_120_recovery_sources": {
+      "box_scores": 100,
+      "season_totals": 2
+    },
+    "curated_120_raw_gaps_after_recovery": 494
+  }
+}

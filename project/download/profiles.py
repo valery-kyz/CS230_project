@@ -217,8 +217,13 @@ def fetch_query(query: QuerySpec, timeout: float = 15.0, *, session=None) -> pd.
     return extract_table(response.json(), query)
 
 
-def normalize_table(raw: pd.DataFrame, query: QuerySpec) -> tuple[pd.DataFrame, dict, dict]:
-    """Select one proven aggregate row per player; never average percentages."""
+def normalize_table(raw: pd.DataFrame, query: QuerySpec, *, row_exclusions: list | None = None) -> tuple[pd.DataFrame, dict, dict]:
+    """Select proven player aggregates; audit unresolved optional defense rows.
+
+    Traded-player defense rates cannot be reconstructed by averaging team rows.
+    Only those ambiguous optional-defense rows are omitted, leaving their family
+    metrics missing in the joined player profile. Other query groups stay strict.
+    """
     if raw.empty or raw.columns.duplicated().any():
         raise SchemaError("Expected a nonempty table with distinct columns")
     lookup = {re.sub(r"[^A-Za-z0-9]", "", str(c)).upper(): c for c in raw}
@@ -243,9 +248,27 @@ def normalize_table(raw: pd.DataFrame, query: QuerySpec) -> tuple[pd.DataFrame, 
                 if column in group:
                     aggregate |= group[column].fillna("").astype(str).str.match(r"^(TOT|[2-9]TM)$")
             if aggregate.sum() != 1:
+                if query.group == "ptdef" and not query.required:
+                    if row_exclusions is not None:
+                        team_columns = [column for column in group if "TEAM" in str(column).upper()
+                                        and group[column].notna().any()]
+                        row_exclusions.append({
+                            "season": query.season, "season_type": query.season_type,
+                            "family": query.family, "query_hash": query.query_hash,
+                            "player_id": int(player),
+                            "player_name": str(group[name_column].iloc[0]) if name_column else "",
+                            "raw_row_count": len(group),
+                            "team_values": {str(column): sorted(group[column].dropna().astype(str).unique().tolist())
+                                            for column in team_columns},
+                            "reason": "ambiguous_multi_team_rows_no_unique_aggregate",
+                            "action": "omit_optional_defense_player_metrics",
+                        })
+                    continue
                 raise SchemaError(f"Ambiguous multi-team rows for player {player}; no unique all-team aggregate")
             group = group.loc[aggregate]
         pieces.append(group.iloc[[0]])
+    if not pieces:
+        raise SchemaError("Endpoint has no unambiguous player aggregates")
     frame = pd.concat(pieces, ignore_index=True)
     result = pd.DataFrame({"player_id": frame._player_key.to_numpy(dtype=np.int64)})
     result["player_name"] = frame[name_column].fillna("").astype(str) if name_column else ""
@@ -342,7 +365,7 @@ def collect(seasons=DEFAULT_SEASONS, season_types=DEFAULT_SEASON_TYPES, *,
                "season_completion": completed, "queries": [q.as_dict() for q in queries]}
     _json(output / "query_catalog.json", planned)
     breaker = CircuitBreaker(breaker_after)
-    tables, failures, states = [], [], []
+    tables, failures, states, row_exclusions = [], [], [], []
     network_requests = 0
     session = requests.Session() if fetcher is None else None
     operation = fetcher or (lambda query, timeout: fetch_query(query, timeout, session=session))
@@ -356,9 +379,11 @@ def collect(seasons=DEFAULT_SEASONS, season_types=DEFAULT_SEASON_TYPES, *,
                   "successful_queries": len(tables), "network_requests": network_requests,
                   "failure_count": len(failures), "required_failures": sum(f["required"] for f in failures),
                   "circuit_open": breaker.open, "queries": states, "failures": failures,
+                  "source_row_exclusion_count": len(row_exclusions), "source_row_exclusions": row_exclusions,
                   "output_dir": str(output), "cache_dir": str(cache)}
         _json(output / "collection_report.json", report)
         _json(output / "failures.json", failures)
+        _json(output / "source_row_exclusions.json", row_exclusions)
         return report
 
     try:
@@ -384,10 +409,14 @@ def collect(seasons=DEFAULT_SEASONS, season_types=DEFAULT_SEASON_TYPES, *,
                     origin = "network"
                     if delay:
                         sleep(delay)
-                normalize_table(raw, query)
+                query_exclusions = []
+                normalized, _, _ = normalize_table(raw, query, row_exclusions=query_exclusions)
                 tables.append((query, raw))
-                states.append({**label, "status": "passed", "origin": origin, "rows": len(raw)})
-                print(f"{query.season} / {query.season_type} / {query.family}: {len(raw)} rows ({origin})", flush=True)
+                row_exclusions.extend(query_exclusions)
+                states.append({**label, "status": "passed", "origin": origin, "rows": len(raw),
+                               "normalized_rows": len(normalized), "excluded_players": len(query_exclusions)})
+                note = f"; {len(query_exclusions)} ambiguous player(s) left missing (audited)" if query_exclusions else ""
+                print(f"{query.season} / {query.season_type} / {query.family}: {len(raw)} rows ({origin}){note}", flush=True)
             except Exception as error:
                 breaker.failure(error)
                 failure = {**label, "error_type": type(error).__name__, "error": str(error),
@@ -421,22 +450,28 @@ def collect(seasons=DEFAULT_SEASONS, season_types=DEFAULT_SEASON_TYPES, *,
     if not profiles.empty:
         profiles["meta_primary_complete"] = [primary_map[(s, p)] for s, p in zip(profiles.season, profiles.season_type)]
         profiles["meta_profile_complete"] = [complete_map[(s, p)] for s, p in zip(profiles.season, profiles.season_type)]
+        excluded_keys = {(row["season"], row["season_type"], row["player_id"]) for row in row_exclusions}
+        if excluded_keys:
+            affected = [(s, p, player) in excluded_keys for s, p, player in
+                        profiles[["season", "season_type", "player_id"]].itertuples(index=False, name=None)]
+            profiles.loc[affected, "meta_profile_complete"] = False
         profiles["meta_missing_feature_count"] = profiles[feature_names].replace([np.inf, -np.inf], np.nan).isna().sum(axis=1)
     _parquet(output / "profiles.parquet", profiles)
     manifest = {**{k: planned[k] for k in ("analysis_mode", "retrospective", "feature_timing", "intended_use")},
         "profile_keys": ["season", "season_type", "player_id"],
         "metadata_columns": ["season", "season_type", "player_id", "player_name", "meta_primary_complete", "meta_profile_complete", "meta_missing_feature_count"],
         "metadata_descriptions": {"meta_primary_complete": "All seven core statistical query families collected for this phase.",
-            "meta_profile_complete": "All requested endpoint families collected for this phase; individual player metrics may still be missing."},
+            "meta_profile_complete": "All requested endpoint families collected for this phase and no ambiguous defense rows omitted for this player; individual metrics may still be missing."},
         "feature_names": feature_names, "feature_count": len(feature_names), "features": descriptors,
         "families": {q.family: {"family": q.family, "prefix": q.prefix, "group": q.group,
             "endpoint": q.endpoint, "dataset": q.dataset, "required": q.required,
             "per_mode": q.parameters.get("PerMode")} for q in queries},
         "query_provenance": [q.as_dict() for q in queries], "phase_coverage": phase_report,
         "excluded_source_fields": excluded,
+        "source_row_exclusion_count": len(row_exclusions), "source_row_exclusions": row_exclusions,
         "source_policy": "Same season and phase final aggregates, including outcomes after any earlier analyzed stint. Intended retrospective leakage is explicit; no lag or pregame forecast claim.",
         "numeric_policy": "Source numeric values, per-game/per-100 modes and exposure are preserved. No imputation, clipping, ratio averaging or preprocessing fitting.",
-        "duplicate_player_policy": "Unique all-team totals row when available; exact repeated rows collapse; ambiguous multi-team rows are rejected.",
+        "duplicate_player_policy": "Unique all-team totals row when available; exact repeated rows collapse. Ambiguous optional defense player rows are omitted and audited; their metrics stay missing. All other ambiguous player rows reject the query. No team-rate averaging.",
         "season_completion": completed, "profiles_rows": len(profiles)}
     _json(output / "feature_manifest.json", manifest)
     status = "incomplete" if any(f["required"] for f in failures) else "partial_optional" if failures else "complete"
@@ -466,7 +501,7 @@ def main():
             breaker_after=args.circuit_breaker_after)
     except (ValueError, FileNotFoundError) as error:
         parser.error(str(error))
-    print(json.dumps({k: report[k] for k in ("status", "profiles_rows", "features", "network_requests", "output_dir", "cache_dir") if k in report}, indent=2))
+    print(json.dumps({k: report[k] for k in ("status", "profiles_rows", "features", "network_requests", "source_row_exclusion_count", "output_dir", "cache_dir") if k in report}, indent=2))
     if report["status"] == "incomplete":
         raise SystemExit(1)
 

@@ -1,0 +1,29 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Local inputs, results, and course reference files.
+/data/
+/artifacts/
+/project_requirements/
+
+# Data and model artifacts from custom output directories.
+*.parquet
+*.npz
+*.keras
+*.weights.h5
+events.out.tfevents.*
+
+# LaTeX build intermediates.
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
