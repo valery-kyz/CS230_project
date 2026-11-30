@@ -1,0 +1,286 @@
+{
+  "test": {
+    "0.0": {
+      "predictions": 1770,
+      "unique_games": 1525,
+      "accuracy": 0.7271186440677966,
+      "log_loss": 0.5074184792383041,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "mean_absolute_probability_change": 0.0,
+      "mean_top_weight": 0.9988215077009637,
+      "rows_over_99pct": 0.9920180484458283,
+      "no_incoming_weight": 9236,
+      "received_1pct_from_another_player": 24081,
+      "player_appearances": 37898
+    },
+    "0.05": {
+      "predictions": 1770,
+      "unique_games": 1525,
+      "accuracy": 0.7271186440677966,
+      "log_loss": 0.5084317701546545,
+      "correct_to_wrong": 3,
+      "wrong_to_correct": 3,
+      "mean_absolute_probability_change": 0.0036119353260499047,
+      "mean_top_weight": 0.9545509391377546,
+      "rows_over_99pct": 0.0,
+      "no_incoming_weight": 0,
+      "received_1pct_from_another_player": 28018,
+      "player_appearances": 37898,
+      "change_from_original": {
+        "accuracy": 0.0,
+        "log_loss": 0.0010132909163502945
+      },
+      "paired_bootstrap": {
+        "unit": "game_id",
+        "unique_games": 1525,
+        "draws": 4000,
+        "confidence_level": 0.95,
+        "intervals": {
+          "accuracy": [
+            -0.002810567734682406,
+            0.0028137310073157004
+          ],
+          "log_loss": [
+            -3.8402198685443866e-05,
+            0.002250247828197373
+          ]
+        }
+      }
+    },
+    "0.1": {
+      "predictions": 1770,
+      "unique_games": 1525,
+      "accuracy": 0.7248587570621469,
+      "log_loss": 0.5095624924229545,
+      "correct_to_wrong": 10,
+      "wrong_to_correct": 6,
+      "mean_absolute_probability_change": 0.007450874882584755,
+      "mean_top_weight": 0.910280394762097,
+      "rows_over_99pct": 0.0,
+      "no_incoming_weight": 0,
+      "received_1pct_from_another_player": 36577,
+      "player_appearances": 37898,
+      "change_from_original": {
+        "accuracy": -0.0022598870056497176,
+        "log_loss": 0.0021440131846504223
+      },
+      "paired_bootstrap": {
+        "unit": "game_id",
+        "unique_games": 1525,
+        "draws": 4000,
+        "confidence_level": 0.95,
+        "intervals": {
+          "accuracy": [
+            -0.006772104625181473,
+            0.002285812413116363
+          ],
+          "log_loss": [
+            5.209997493565543e-05,
+            0.004615771057958798
+          ]
+        }
+      }
+    },
+    "0.2": {
+      "predictions": 1770,
+      "unique_games": 1525,
+      "accuracy": 0.7237288135593221,
+      "log_loss": 0.5117874195549343,
+      "correct_to_wrong": 21,
+      "wrong_to_correct": 15,
+      "mean_absolute_probability_change": 0.015412961433549567,
+      "mean_top_weight": 0.821739510015692,
+      "rows_over_99pct": 0.0,
+      "no_incoming_weight": 0,
+      "received_1pct_from_another_player": 37541,
+      "player_appearances": 37898,
+      "change_from_original": {
+        "accuracy": -0.003389830508474576,
+        "log_loss": 0.004368940316630244
+      },
+      "paired_bootstrap": {
+        "unit": "game_id",
+        "unique_games": 1525,
+        "draws": 4000,
+        "confidence_level": 0.95,
+        "intervals": {
+          "accuracy": [
+            -0.010186757215619695,
+            0.003393665158371041
+          ],
+          "log_loss": [
+            0.00035381450388754994,
+            0.008980383280259012
+          ]
+        }
+      }
+    },
+    "10pct_when_winners_agree": {
+      "predictions": 1770,
+      "used_10pct": 1754,
+      "accuracy": 0.7271186440677966,
+      "log_loss": 0.5094642680181125,
+      "received_1pct_from_another_player": 36464,
+      "player_appearances": 37898,
+      "paired_bootstrap": {
+        "unit": "game_id",
+        "unique_games": 1525,
+        "draws": 4000,
+        "confidence_level": 0.95,
+        "intervals": {
+          "accuracy": [
+            0.0,
+            0.0
+          ],
+          "log_loss": [
+            -1.9351262549142398e-05,
+            0.004458324583761751
+          ]
+        }
+      }
+    }
+  },
+  "forward": {
+    "0.0": {
+      "predictions": 858,
+      "unique_games": 286,
+      "accuracy": 0.6573426573426573,
+      "log_loss": 0.5787578789862114,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "mean_absolute_probability_change": 0.0,
+      "mean_top_weight": 0.9916570429215777,
+      "rows_over_99pct": 0.9686306815210001,
+      "no_incoming_weight": 2664,
+      "received_1pct_from_another_player": 12137,
+      "player_appearances": 19119
+    },
+    "0.05": {
+      "predictions": 858,
+      "unique_games": 286,
+      "accuracy": 0.6596736596736597,
+      "log_loss": 0.5774510228315161,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 2,
+      "mean_absolute_probability_change": 0.0037881348037345905,
+      "mean_top_weight": 0.9475490074078466,
+      "rows_over_99pct": 0.0,
+      "no_incoming_weight": 0,
+      "received_1pct_from_another_player": 14002,
+      "player_appearances": 19119,
+      "change_from_original": {
+        "accuracy": 0.002331002331002331,
+        "log_loss": -0.0013068561546954213
+      },
+      "paired_bootstrap": {
+        "unit": "game_id",
+        "unique_games": 286,
+        "draws": 4000,
+        "confidence_level": 0.95,
+        "intervals": {
+          "accuracy": [
+            0.0,
+            0.005827505827505828
+          ],
+          "log_loss": [
+            -0.0026485516391236493,
+            0.00012667046979212722
+          ]
+        }
+      }
+    },
+    "0.1": {
+      "predictions": 858,
+      "unique_games": 286,
+      "accuracy": 0.6596736596736597,
+      "log_loss": 0.5759940741950227,
+      "correct_to_wrong": 3,
+      "wrong_to_correct": 5,
+      "mean_absolute_probability_change": 0.007880304426766346,
+      "mean_top_weight": 0.9034409751854804,
+      "rows_over_99pct": 0.0,
+      "no_incoming_weight": 0,
+      "received_1pct_from_another_player": 18386,
+      "player_appearances": 19119,
+      "change_from_original": {
+        "accuracy": 0.002331002331002331,
+        "log_loss": -0.002763804791188774
+      },
+      "paired_bootstrap": {
+        "unit": "game_id",
+        "unique_games": 286,
+        "draws": 4000,
+        "confidence_level": 0.95,
+        "intervals": {
+          "accuracy": [
+            -0.0034965034965034965,
+            0.009324009324009324
+          ],
+          "log_loss": [
+            -0.005599640009396782,
+            0.0003641147961880398
+          ]
+        }
+      }
+    },
+    "0.2": {
+      "predictions": 858,
+      "unique_games": 286,
+      "accuracy": 0.6608391608391608,
+      "log_loss": 0.5733046539045114,
+      "correct_to_wrong": 6,
+      "wrong_to_correct": 9,
+      "mean_absolute_probability_change": 0.016446254496311354,
+      "mean_top_weight": 0.8152250453659858,
+      "rows_over_99pct": 0.0,
+      "no_incoming_weight": 0,
+      "received_1pct_from_another_player": 18909,
+      "player_appearances": 19119,
+      "change_from_original": {
+        "accuracy": 0.0034965034965034965,
+        "log_loss": -0.005453225081700103
+      },
+      "paired_bootstrap": {
+        "unit": "game_id",
+        "unique_games": 286,
+        "draws": 4000,
+        "confidence_level": 0.95,
+        "intervals": {
+          "accuracy": [
+            -0.004662004662004662,
+            0.01282051282051282
+          ],
+          "log_loss": [
+            -0.01110596236112991,
+            0.0009331828896426671
+          ]
+        }
+      }
+    },
+    "10pct_when_winners_agree": {
+      "predictions": 858,
+      "used_10pct": 850,
+      "accuracy": 0.6573426573426573,
+      "log_loss": 0.5762374106570191,
+      "received_1pct_from_another_player": 18331,
+      "player_appearances": 19119,
+      "paired_bootstrap": {
+        "unit": "game_id",
+        "unique_games": 286,
+        "draws": 4000,
+        "confidence_level": 0.95,
+        "intervals": {
+          "accuracy": [
+            0.0,
+            0.0
+          ],
+          "log_loss": [
+            -0.005341436163831102,
+            0.0005410247135656459
+          ]
+        }
+      }
+    }
+  }
+}

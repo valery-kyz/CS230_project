@@ -1,0 +1,64 @@
+{
+  "training": {
+    "games": 10134,
+    "first_date": "2017-10-17",
+    "last_date": "2025-06-22"
+  },
+  "selected_epochs": {
+    "42": 30,
+    "142": 39
+  },
+  "validation": {
+    "games": 1305,
+    "first_date": "2025-10-21",
+    "last_date": "2026-06-13",
+    "models": {
+      "seed_42": {
+        "correct": 900,
+        "accuracy": 0.6896551724137931,
+        "log_loss": 0.5677617436250944
+      },
+      "seed_142": {
+        "correct": 923,
+        "accuracy": 0.70727969348659,
+        "log_loss": 0.548684476992991
+      },
+      "ensemble": {
+        "correct": 937,
+        "accuracy": 0.7180076628352491,
+        "log_loss": 0.5454253341835058
+      }
+    }
+  },
+  "test": {
+    "games": 286,
+    "first_date": "2026-10-20",
+    "last_date": "2026-11-28",
+    "models": {
+      "seed_42": {
+        "correct": 180,
+        "accuracy": 0.6293706293706294,
+        "log_loss": 0.5944587499161121
+      },
+      "seed_142": {
+        "correct": 188,
+        "accuracy": 0.6573426573426573,
+        "log_loss": 0.5830033466157638
+      },
+      "ensemble": {
+        "correct": 184,
+        "accuracy": 0.6433566433566433,
+        "log_loss": 0.5805053590264903
+      }
+    },
+    "always_home": {
+      "correct": 148,
+      "accuracy": 0.5174825174825175
+    },
+    "profile_minute_coverage": 0.9070032462181293,
+    "ensemble_accuracy_95pct_wilson_interval": [
+      0.5862783301813876,
+      0.6966349574264008
+    ]
+  }
+}

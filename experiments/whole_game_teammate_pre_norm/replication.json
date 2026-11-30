@@ -1,0 +1,720 @@
+{
+  "fresh_splits": [
+    45,
+    46,
+    47
+  ],
+  "fixed_split_for_training_repeats": 45,
+  "forward_games": 286,
+  "forward_minutes_with_prior_profile": 0.9070032462181293,
+  "means_fresh_splits": {
+    "original": {
+      "train": {
+        "winner_accuracy": 0.7234830037985781,
+        "win_log_loss": 0.5057401572402781
+      },
+      "recent_train": {
+        "winner_accuracy": 0.7421979356405587,
+        "win_log_loss": 0.4747346510760768
+      },
+      "validation": {
+        "winner_accuracy": 0.7428407789232532,
+        "win_log_loss": 0.47221647735716865
+      },
+      "test": {
+        "winner_accuracy": 0.7271186440677967,
+        "win_log_loss": 0.5074184792383041
+      },
+      "forward": {
+        "winner_accuracy": 0.6573426573426574,
+        "win_log_loss": 0.5787578789862114
+      },
+      "forward_ridge_only": {
+        "winner_accuracy": 0.6515151515151515,
+        "win_log_loss": 0.6142594121193433
+      }
+    },
+    "pre_norm": {
+      "train": {
+        "winner_accuracy": 0.7227362747962728,
+        "win_log_loss": 0.5130488628960596
+      },
+      "recent_train": {
+        "winner_accuracy": 0.746448087431694,
+        "win_log_loss": 0.4778985480563726
+      },
+      "validation": {
+        "winner_accuracy": 0.7411225658648339,
+        "win_log_loss": 0.48718681060495533
+      },
+      "test": {
+        "winner_accuracy": 0.7050847457627119,
+        "win_log_loss": 0.5341367764012754
+      },
+      "forward": {
+        "winner_accuracy": 0.6631701631701632,
+        "win_log_loss": 0.5816564113619586
+      },
+      "forward_ridge_only": {
+        "winner_accuracy": 0.6515151515151515,
+        "win_log_loss": 0.6142594121193433
+      }
+    }
+  },
+  "paired_fresh_splits": {
+    "validation": {
+      "pre_norm_minus_original": {
+        "winner_accuracy": -0.001718213058419244,
+        "win_log_loss": 0.01497033324778662
+      },
+      "unit": "game_id",
+      "unique_games": 1504,
+      "draws": 4000,
+      "confidence_level": 0.95,
+      "intervals": {
+        "accuracy": [
+          -0.015910224035224033,
+          0.012913807205841291
+        ],
+        "log_loss": [
+          0.0019204870383516214,
+          0.02856685410177305
+        ]
+      }
+    },
+    "test": {
+      "pre_norm_minus_original": {
+        "winner_accuracy": -0.022033898305084745,
+        "win_log_loss": 0.02671829716297135
+      },
+      "unit": "game_id",
+      "unique_games": 1525,
+      "draws": 4000,
+      "confidence_level": 0.95,
+      "intervals": {
+        "accuracy": [
+          -0.03626216667256176,
+          -0.007878225391399629
+        ],
+        "log_loss": [
+          0.013271986134085973,
+          0.04066241602140918
+        ]
+      }
+    },
+    "forward": {
+      "pre_norm_minus_original": {
+        "winner_accuracy": 0.005827505827505828,
+        "win_log_loss": 0.002898532375747133
+      },
+      "unit": "game_id",
+      "unique_games": 286,
+      "draws": 4000,
+      "confidence_level": 0.95,
+      "intervals": {
+        "accuracy": [
+          -0.02097902097902098,
+          0.03263403263403263
+        ],
+        "log_loss": [
+          -0.020950022631748378,
+          0.027373040497687743
+        ]
+      }
+    }
+  },
+  "fixed_split_head_agreement": {
+    "original": [
+      {
+        "seeds": [
+          45,
+          46
+        ],
+        "validation_games_for_alignment": 582,
+        "test_games": 590,
+        "test_player_rows": 12584,
+        "head_mapping": [
+          3,
+          4,
+          2,
+          1
+        ],
+        "matched_top_player_agreement": 0.4527972027972028
+      },
+      {
+        "seeds": [
+          45,
+          47
+        ],
+        "validation_games_for_alignment": 582,
+        "test_games": 590,
+        "test_player_rows": 12584,
+        "head_mapping": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "matched_top_player_agreement": 0.4542275905912269
+      },
+      {
+        "seeds": [
+          46,
+          47
+        ],
+        "validation_games_for_alignment": 582,
+        "test_games": 590,
+        "test_player_rows": 12584,
+        "head_mapping": [
+          3,
+          2,
+          1,
+          4
+        ],
+        "matched_top_player_agreement": 0.4877622377622378
+      }
+    ],
+    "pre_norm": [
+      {
+        "seeds": [
+          45,
+          46
+        ],
+        "validation_games_for_alignment": 582,
+        "test_games": 590,
+        "test_player_rows": 12584,
+        "head_mapping": [
+          2,
+          4,
+          1,
+          3
+        ],
+        "matched_top_player_agreement": 0.3031428798474253
+      },
+      {
+        "seeds": [
+          45,
+          47
+        ],
+        "validation_games_for_alignment": 582,
+        "test_games": 590,
+        "test_player_rows": 12584,
+        "head_mapping": [
+          1,
+          4,
+          2,
+          3
+        ],
+        "matched_top_player_agreement": 0.27797202797202797
+      },
+      {
+        "seeds": [
+          46,
+          47
+        ],
+        "validation_games_for_alignment": 582,
+        "test_games": 590,
+        "test_player_rows": 12584,
+        "head_mapping": [
+          4,
+          2,
+          3,
+          1
+        ],
+        "matched_top_player_agreement": 0.2559202161474889
+      }
+    ]
+  },
+  "per_split_and_training_seed": {
+    "45/45": {
+      "original": {
+        "split_seed": 45,
+        "training_seed": 45,
+        "arm": "original",
+        "selected_epoch": 76,
+        "train": {
+          "winner_accuracy": 0.722411610012662,
+          "win_log_loss": 0.5043180893303696
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590,
+          "recent_train": 2745
+        },
+        "validation": {
+          "winner_accuracy": 0.7319587628865979,
+          "win_log_loss": 0.4688688758888555
+        },
+        "test": {
+          "winner_accuracy": 0.7338983050847457,
+          "win_log_loss": 0.51755192581611
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50336,
+          "median_top_two_logit_gap": 872.614501953125,
+          "p90_top_two_logit_gap": 4230.69091796875,
+          "mean_top_weight": 0.9990845409204777,
+          "rows_over_99pct": 0.9945764462809917,
+          "player_appearances": 12584,
+          "no_incoming_weight": 3221
+        },
+        "recent_train": {
+          "winner_accuracy": 0.7435336976320582,
+          "win_log_loss": 0.47275821310213195
+        },
+        "last_epoch_train_loss_with_dropout": 0.519463300704956,
+        "last_epoch_validation_loss": 0.48182442784309387,
+        "epochs_run": 96,
+        "forward": {
+          "winner_accuracy": 0.6678321678321678,
+          "win_log_loss": 0.5839290737306553
+        },
+        "forward_ridge_only": {
+          "winner_accuracy": 0.6573426573426573,
+          "win_log_loss": 0.6146606162689501
+        }
+      },
+      "pre_norm": {
+        "split_seed": 45,
+        "training_seed": 45,
+        "arm": "pre_norm",
+        "selected_epoch": 14,
+        "train": {
+          "winner_accuracy": 0.7191974286549138,
+          "win_log_loss": 0.5198918101955181
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590,
+          "recent_train": 2745
+        },
+        "validation": {
+          "winner_accuracy": 0.7319587628865979,
+          "win_log_loss": 0.4813485813962833
+        },
+        "test": {
+          "winner_accuracy": 0.7050847457627119,
+          "win_log_loss": 0.537186687733776
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50336,
+          "median_top_two_logit_gap": 0.6961904168128967,
+          "p90_top_two_logit_gap": 2.3759751319885254,
+          "mean_top_weight": 0.5285402308271467,
+          "rows_over_99pct": 0.014383343928798474,
+          "player_appearances": 12584,
+          "no_incoming_weight": 0
+        },
+        "recent_train": {
+          "winner_accuracy": 0.7413479052823315,
+          "win_log_loss": 0.48489086525968483
+        },
+        "last_epoch_train_loss_with_dropout": 0.47894197702407837,
+        "last_epoch_validation_loss": 0.5024703741073608,
+        "epochs_run": 34,
+        "forward": {
+          "winner_accuracy": 0.6503496503496503,
+          "win_log_loss": 0.6032100960276909
+        },
+        "forward_ridge_only": {
+          "winner_accuracy": 0.6573426573426573,
+          "win_log_loss": 0.6146606162689501
+        }
+      }
+    },
+    "45/46": {
+      "original": {
+        "split_seed": 45,
+        "training_seed": 46,
+        "arm": "original",
+        "selected_epoch": 94,
+        "train": {
+          "winner_accuracy": 0.7397487094574852,
+          "win_log_loss": 0.489243324660724
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590,
+          "recent_train": 2745
+        },
+        "validation": {
+          "winner_accuracy": 0.7422680412371134,
+          "win_log_loss": 0.4680088751010332
+        },
+        "test": {
+          "winner_accuracy": 0.6983050847457627,
+          "win_log_loss": 0.5381704988312414
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50336,
+          "median_top_two_logit_gap": 1429.2979736328125,
+          "p90_top_two_logit_gap": 7550.7841796875,
+          "mean_top_weight": 0.9995208272825303,
+          "rows_over_99pct": 0.9963048315321043,
+          "player_appearances": 12584,
+          "no_incoming_weight": 3930
+        },
+        "recent_train": {
+          "winner_accuracy": 0.7581056466302368,
+          "win_log_loss": 0.4528537280766639
+        },
+        "last_epoch_train_loss_with_dropout": 0.5019777417182922,
+        "last_epoch_validation_loss": 0.493420273065567,
+        "epochs_run": 114,
+        "forward": {
+          "winner_accuracy": 0.6573426573426573,
+          "win_log_loss": 0.6151091385939276
+        },
+        "forward_ridge_only": {
+          "winner_accuracy": 0.6573426573426573,
+          "win_log_loss": 0.6146606162689501
+        }
+      },
+      "pre_norm": {
+        "split_seed": 45,
+        "training_seed": 46,
+        "arm": "pre_norm",
+        "selected_epoch": 26,
+        "train": {
+          "winner_accuracy": 0.76575435862472,
+          "win_log_loss": 0.4535747732481387
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590,
+          "recent_train": 2745
+        },
+        "validation": {
+          "winner_accuracy": 0.7474226804123711,
+          "win_log_loss": 0.489164633476032
+        },
+        "test": {
+          "winner_accuracy": 0.7101694915254237,
+          "win_log_loss": 0.5295833018151441
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50336,
+          "median_top_two_logit_gap": 0.6844197511672974,
+          "p90_top_two_logit_gap": 2.453937530517578,
+          "mean_top_weight": 0.5155470095572191,
+          "rows_over_99pct": 0.015257469802924348,
+          "player_appearances": 12584,
+          "no_incoming_weight": 0
+        },
+        "recent_train": {
+          "winner_accuracy": 0.7865209471766849,
+          "win_log_loss": 0.41170604687461565
+        },
+        "last_epoch_train_loss_with_dropout": 0.42266660928726196,
+        "last_epoch_validation_loss": 0.6485704779624939,
+        "epochs_run": 46,
+        "forward": {
+          "winner_accuracy": 0.6713286713286714,
+          "win_log_loss": 0.5858571034601023
+        },
+        "forward_ridge_only": {
+          "winner_accuracy": 0.6573426573426573,
+          "win_log_loss": 0.6146606162689501
+        }
+      }
+    },
+    "45/47": {
+      "original": {
+        "split_seed": 45,
+        "training_seed": 47,
+        "arm": "original",
+        "selected_epoch": 39,
+        "train": {
+          "winner_accuracy": 0.7141326580305835,
+          "win_log_loss": 0.5201861059910184
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590,
+          "recent_train": 2745
+        },
+        "validation": {
+          "winner_accuracy": 0.7233676975945017,
+          "win_log_loss": 0.48410032311042955
+        },
+        "test": {
+          "winner_accuracy": 0.7220338983050848,
+          "win_log_loss": 0.5341457234568252
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50336,
+          "median_top_two_logit_gap": 410.6250305175781,
+          "p90_top_two_logit_gap": 1882.547607421875,
+          "mean_top_weight": 0.9980253165638701,
+          "rows_over_99pct": 0.9870271773680864,
+          "player_appearances": 12584,
+          "no_incoming_weight": 2294
+        },
+        "recent_train": {
+          "winner_accuracy": 0.7384335154826958,
+          "win_log_loss": 0.48516100701491005
+        },
+        "last_epoch_train_loss_with_dropout": 0.5293195843696594,
+        "last_epoch_validation_loss": 0.498189777135849,
+        "epochs_run": 52,
+        "forward": {
+          "winner_accuracy": 0.6713286713286714,
+          "win_log_loss": 0.5850812919779999
+        },
+        "forward_ridge_only": {
+          "winner_accuracy": 0.6573426573426573,
+          "win_log_loss": 0.6146606162689501
+        }
+      },
+      "pre_norm": {
+        "split_seed": 45,
+        "training_seed": 47,
+        "arm": "pre_norm",
+        "selected_epoch": 29,
+        "train": {
+          "winner_accuracy": 0.746761468783481,
+          "win_log_loss": 0.475743525830952
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590,
+          "recent_train": 2745
+        },
+        "validation": {
+          "winner_accuracy": 0.7353951890034365,
+          "win_log_loss": 0.46004419263967217
+        },
+        "test": {
+          "winner_accuracy": 0.7203389830508474,
+          "win_log_loss": 0.5642405599759037
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50336,
+          "median_top_two_logit_gap": 0.7785844802856445,
+          "p90_top_two_logit_gap": 2.930602550506592,
+          "mean_top_weight": 0.5593351450416,
+          "rows_over_99pct": 0.02507151938970121,
+          "player_appearances": 12584,
+          "no_incoming_weight": 0
+        },
+        "recent_train": {
+          "winner_accuracy": 0.7715846994535519,
+          "win_log_loss": 0.43735494140648995
+        },
+        "last_epoch_train_loss_with_dropout": 0.44127151370048523,
+        "last_epoch_validation_loss": 0.5320900678634644,
+        "epochs_run": 49,
+        "forward": {
+          "winner_accuracy": 0.6818181818181818,
+          "win_log_loss": 0.5980589597870851
+        },
+        "forward_ridge_only": {
+          "winner_accuracy": 0.6573426573426573,
+          "win_log_loss": 0.6146606162689501
+        }
+      }
+    },
+    "46/46": {
+      "original": {
+        "split_seed": 46,
+        "training_seed": 46,
+        "arm": "original",
+        "selected_epoch": 129,
+        "train": {
+          "winner_accuracy": 0.7352683354436544,
+          "win_log_loss": 0.49211486051053266
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590,
+          "recent_train": 2745
+        },
+        "validation": {
+          "winner_accuracy": 0.7525773195876289,
+          "win_log_loss": 0.4569823405067948
+        },
+        "test": {
+          "winner_accuracy": 0.7322033898305085,
+          "win_log_loss": 0.47331269487780614
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50656,
+          "median_top_two_logit_gap": 2564.84375,
+          "p90_top_two_logit_gap": 11735.267578125,
+          "mean_top_weight": 0.9996779483936572,
+          "rows_over_99pct": 0.9973941882501579,
+          "player_appearances": 12664,
+          "no_incoming_weight": 4100
+        },
+        "recent_train": {
+          "winner_accuracy": 0.7468123861566485,
+          "win_log_loss": 0.4641998260179562
+        },
+        "last_epoch_train_loss_with_dropout": 0.5410261154174805,
+        "last_epoch_validation_loss": 0.5009936094284058,
+        "epochs_run": 149,
+        "forward": {
+          "winner_accuracy": 0.6678321678321678,
+          "win_log_loss": 0.5682961956775362
+        },
+        "forward_ridge_only": {
+          "winner_accuracy": 0.6468531468531469,
+          "win_log_loss": 0.614508300003674
+        }
+      },
+      "pre_norm": {
+        "split_seed": 46,
+        "training_seed": 46,
+        "arm": "pre_norm",
+        "selected_epoch": 14,
+        "train": {
+          "winner_accuracy": 0.7256257913704101,
+          "win_log_loss": 0.5079339257411553
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590,
+          "recent_train": 2745
+        },
+        "validation": {
+          "winner_accuracy": 0.7491408934707904,
+          "win_log_loss": 0.48262902928149926
+        },
+        "test": {
+          "winner_accuracy": 0.7067796610169491,
+          "win_log_loss": 0.5094230151014477
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50656,
+          "median_top_two_logit_gap": 0.5803011059761047,
+          "p90_top_two_logit_gap": 2.244478225708008,
+          "mean_top_weight": 0.47333380209934495,
+          "rows_over_99pct": 0.01812223626026532,
+          "player_appearances": 12664,
+          "no_incoming_weight": 0
+        },
+        "recent_train": {
+          "winner_accuracy": 0.7530054644808744,
+          "win_log_loss": 0.47083013013534974
+        },
+        "last_epoch_train_loss_with_dropout": 0.46219784021377563,
+        "last_epoch_validation_loss": 0.5383497476577759,
+        "epochs_run": 34,
+        "forward": {
+          "winner_accuracy": 0.6783216783216783,
+          "win_log_loss": 0.556404278172213
+        },
+        "forward_ridge_only": {
+          "winner_accuracy": 0.6468531468531469,
+          "win_log_loss": 0.614508300003674
+        }
+      }
+    },
+    "47/47": {
+      "original": {
+        "split_seed": 47,
+        "training_seed": 47,
+        "arm": "original",
+        "selected_epoch": 37,
+        "train": {
+          "winner_accuracy": 0.7127690659394176,
+          "win_log_loss": 0.5207875218799323
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590,
+          "recent_train": 2745
+        },
+        "validation": {
+          "winner_accuracy": 0.7439862542955327,
+          "win_log_loss": 0.49079821567585563
+        },
+        "test": {
+          "winner_accuracy": 0.7152542372881356,
+          "win_log_loss": 0.5313908170209962
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50600,
+          "median_top_two_logit_gap": 266.03253173828125,
+          "p90_top_two_logit_gap": 1343.857666015625,
+          "mean_top_weight": 0.9977024582964865,
+          "rows_over_99pct": 0.9840909090909091,
+          "player_appearances": 12650,
+          "no_incoming_weight": 1915
+        },
+        "recent_train": {
+          "winner_accuracy": 0.736247723132969,
+          "win_log_loss": 0.4872459141081424
+        },
+        "last_epoch_train_loss_with_dropout": 0.5277438759803772,
+        "last_epoch_validation_loss": 0.5058294534683228,
+        "epochs_run": 57,
+        "forward": {
+          "winner_accuracy": 0.6363636363636364,
+          "win_log_loss": 0.584048367550443
+        },
+        "forward_ridge_only": {
+          "winner_accuracy": 0.6503496503496503,
+          "win_log_loss": 0.6136093200854061
+        }
+      },
+      "pre_norm": {
+        "split_seed": 47,
+        "training_seed": 47,
+        "arm": "pre_norm",
+        "selected_epoch": 9,
+        "train": {
+          "winner_accuracy": 0.7233856043634946,
+          "win_log_loss": 0.5113208527515055
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590,
+          "recent_train": 2745
+        },
+        "validation": {
+          "winner_accuracy": 0.7422680412371134,
+          "win_log_loss": 0.4975828211370834
+        },
+        "test": {
+          "winner_accuracy": 0.7033898305084746,
+          "win_log_loss": 0.5558006263686027
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50600,
+          "median_top_two_logit_gap": 0.48498451709747314,
+          "p90_top_two_logit_gap": 1.8689966201782227,
+          "mean_top_weight": 0.4352532457389497,
+          "rows_over_99pct": 0.013577075098814229,
+          "player_appearances": 12650,
+          "no_incoming_weight": 0
+        },
+        "recent_train": {
+          "winner_accuracy": 0.7449908925318761,
+          "win_log_loss": 0.47797464877408313
+        },
+        "last_epoch_train_loss_with_dropout": 0.4589685797691345,
+        "last_epoch_validation_loss": 0.5536689758300781,
+        "epochs_run": 29,
+        "forward": {
+          "winner_accuracy": 0.6608391608391608,
+          "win_log_loss": 0.5853548598859718
+        },
+        "forward_ridge_only": {
+          "winner_accuracy": 0.6503496503496503,
+          "win_log_loss": 0.6136093200854061
+        }
+      }
+    }
+  }
+}

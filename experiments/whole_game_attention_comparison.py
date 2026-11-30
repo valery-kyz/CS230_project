@@ -58,7 +58,8 @@ def evaluate(model, data, path, input_names):
     return metrics(scores, data["home_win"])
 
 
-def run_seed(reference, output, seed, *, input_names, build_model, model_ids):
+def run_seed(reference, output, seed, *, input_names, build_model, model_ids,
+             hybrid_flags=(False, True), training_input_overrides=None):
     original = reference.resolve() / f"seed_{seed}"
     original_run = original / "run"
     data_dir = original / "data"
@@ -110,15 +111,18 @@ def run_seed(reference, output, seed, *, input_names, build_model, model_ids):
     home_bias = np.log(frequency / (1 - frequency))
     width = training["home_weights"].shape[1]
     output.mkdir(parents=True)
-    for model_id, hybrid in zip(model_ids, (False, True), strict=True):
+    for model_id, hybrid in zip(model_ids, hybrid_flags, strict=True):
         print(f"Seed {seed} · {model_id}", flush=True)
         keras.utils.set_random_seed(seed)
         directory = output / model_id
         directory.mkdir()
         fit, export = build_model(width, home_bias, frozen_ridge if hybrid else None)
         fit_train, fit_val = train_inputs, val_inputs
+        if training_input_overrides is not None:
+            overrides = training_input_overrides(model_id, data_dir, training)
+            fit_train = {**fit_train, **overrides}
         if hybrid:
-            fit_train = {**train_inputs, "ridge_offset": (scale * offsets)[:, None]}
+            fit_train = {**fit_train, "ridge_offset": (scale * offsets)[:, None]}
             fit_val = {**val_inputs, "ridge_offset": ridge_val[:, None]}
         selected = _fit_attention(
             fit, fit_train, fit_val, train_wins, validation_wins, directory, result["epochs"],

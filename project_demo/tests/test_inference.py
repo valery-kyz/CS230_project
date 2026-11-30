@@ -48,7 +48,8 @@ class TrainingOutputTest(unittest.TestCase):
                         output.mkdir()
                     result = train(data, output, model="ridge")
                     self.assertEqual(result["model_ids"], ["ridge"])
-                    self.assertTrue((output / "run.json").is_file())
+                    run = json.loads((output / "run.json").read_text())
+                    self.assertEqual(run["tensorflow_intra_op_threads"], 4)
                     self.assertTrue((output / "ridge" / "model.keras").is_file())
 
 

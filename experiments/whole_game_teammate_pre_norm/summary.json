@@ -1,0 +1,234 @@
+{
+  "summary": {
+    "original": {
+      "validation": {
+        "winner_accuracy": 0.7394043528064147,
+        "win_log_loss": 0.49141464917290856
+      },
+      "test": {
+        "winner_accuracy": 0.7299435028248588,
+        "win_log_loss": 0.513618865787541
+      },
+      "test_attention": {
+        "multi_key_head_rows": 151608,
+        "median_top_two_logit_gap": 447.9495544433594,
+        "p90_top_two_logit_gap": 2353.783203125,
+        "mean_top_weight": 0.9983666919792593,
+        "rows_over_99pct": 0.9896245580708142,
+        "player_appearances": 37902,
+        "no_incoming_weight": 7829
+      }
+    },
+    "pre_norm": {
+      "validation": {
+        "winner_accuracy": 0.7279495990836198,
+        "win_log_loss": 0.5106703555117243
+      },
+      "test": {
+        "winner_accuracy": 0.7107344632768363,
+        "win_log_loss": 0.5306060631152006
+      },
+      "test_attention": {
+        "multi_key_head_rows": 151608,
+        "median_top_two_logit_gap": 0.531162679195404,
+        "p90_top_two_logit_gap": 2.10304594039917,
+        "mean_top_weight": 0.4612170532928125,
+        "rows_over_99pct": 0.01194527993245739,
+        "player_appearances": 37902,
+        "no_incoming_weight": 0
+      }
+    }
+  },
+  "test_pre_norm_minus_original": {
+    "unit": "game_id",
+    "unique_games": 1521,
+    "draws": 4000,
+    "confidence_level": 0.95,
+    "intervals": {
+      "accuracy": [
+        -0.035959819020910055,
+        -0.0028360748723766306
+      ],
+      "log_loss": [
+        0.0002441837454661975,
+        0.03516701928320506
+      ]
+    }
+  },
+  "per_seed": {
+    "42": {
+      "original": {
+        "validation": {
+          "winner_accuracy": 0.7130584192439863,
+          "win_log_loss": 0.5063456640814602
+        },
+        "test": {
+          "winner_accuracy": 0.7237288135593221,
+          "win_log_loss": 0.5254740160987957
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50376,
+          "median_top_two_logit_gap": 310.353515625,
+          "p90_top_two_logit_gap": 1484.9031982421875,
+          "mean_top_weight": 0.9978355010677107,
+          "rows_over_99pct": 0.9867397173257106,
+          "player_appearances": 12594,
+          "no_incoming_weight": 2216
+        },
+        "example": {
+          "game_id": "0022301098",
+          "head_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "edwards_weight_on_alexander_walker": [
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "edwards_top_player_id": [
+            1629638,
+            1629638,
+            1629638,
+            1630162
+          ],
+          "edwards_top_weight": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "pre_norm": {
+        "validation": {
+          "winner_accuracy": 0.711340206185567,
+          "win_log_loss": 0.5274876448679509
+        },
+        "test": {
+          "winner_accuracy": 0.7288135593220338,
+          "win_log_loss": 0.5366449800635436
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50376,
+          "median_top_two_logit_gap": 0.5260011553764343,
+          "p90_top_two_logit_gap": 1.9516469240188599,
+          "mean_top_weight": 0.4494991789274515,
+          "rows_over_99pct": 0.008436557090678101,
+          "player_appearances": 12594,
+          "no_incoming_weight": 0
+        },
+        "example": {
+          "game_id": "0022301098",
+          "head_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "edwards_weight_on_alexander_walker": [
+            0.015152480453252792,
+            0.007783336564898491,
+            0.22967810928821564,
+            0.03409307822585106
+          ],
+          "edwards_top_player_id": [
+            1628420,
+            1629675,
+            1629638,
+            1629675
+          ],
+          "edwards_top_weight": [
+            0.25868698954582214,
+            0.9870703816413879,
+            0.22967810928821564,
+            0.3660725951194763
+          ]
+        }
+      }
+    },
+    "43": {
+      "original": {
+        "validation": {
+          "winner_accuracy": 0.7525773195876289,
+          "win_log_loss": 0.4765779903932412
+        },
+        "test": {
+          "winner_accuracy": 0.7271186440677966,
+          "win_log_loss": 0.517401097189278
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50752,
+          "median_top_two_logit_gap": 435.44189453125,
+          "p90_top_two_logit_gap": 2131.089111328125,
+          "mean_top_weight": 0.9983480234464811,
+          "rows_over_99pct": 0.9889462484237075,
+          "player_appearances": 12688,
+          "no_incoming_weight": 2812
+        }
+      },
+      "pre_norm": {
+        "validation": {
+          "winner_accuracy": 0.7371134020618557,
+          "win_log_loss": 0.48306584094991745
+        },
+        "test": {
+          "winner_accuracy": 0.7016949152542373,
+          "win_log_loss": 0.5503927780735308
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50752,
+          "median_top_two_logit_gap": 0.7333754897117615,
+          "p90_top_two_logit_gap": 2.7843244075775146,
+          "mean_top_weight": 0.5368452191370167,
+          "rows_over_99pct": 0.024235498108448928,
+          "player_appearances": 12688,
+          "no_incoming_weight": 0
+        }
+      }
+    },
+    "44": {
+      "original": {
+        "validation": {
+          "winner_accuracy": 0.7525773195876289,
+          "win_log_loss": 0.4913202930440243
+        },
+        "test": {
+          "winner_accuracy": 0.7389830508474576,
+          "win_log_loss": 0.49798148407454956
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50480,
+          "median_top_two_logit_gap": 697.0458984375,
+          "p90_top_two_logit_gap": 3472.924560546875,
+          "mean_top_weight": 0.9989155576435964,
+          "rows_over_99pct": 0.9931854199683042,
+          "player_appearances": 12620,
+          "no_incoming_weight": 2801
+        }
+      },
+      "pre_norm": {
+        "validation": {
+          "winner_accuracy": 0.7353951890034365,
+          "win_log_loss": 0.5214575807173045
+        },
+        "test": {
+          "winner_accuracy": 0.7016949152542373,
+          "win_log_loss": 0.5047804312085273
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50480,
+          "median_top_two_logit_gap": 0.39971208572387695,
+          "p90_top_two_logit_gap": 1.4715068340301514,
+          "mean_top_weight": 0.3968751152203951,
+          "rows_over_99pct": 0.0030903328050713155,
+          "player_appearances": 12620,
+          "no_incoming_weight": 0
+        }
+      }
+    }
+  }
+}

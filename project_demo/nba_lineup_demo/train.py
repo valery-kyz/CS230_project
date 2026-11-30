@@ -7,7 +7,7 @@ from pathlib import Path
 import keras
 import numpy as np
 
-from . import MODEL_IDS
+from . import MODEL_IDS, configure_demo_threads
 from .data.profiles import load_feature_plan
 from .models import coplay, ridge
 from .seasons import PROFILE_SEASON_BY_GAME
@@ -49,11 +49,17 @@ def _plot_loss(history, directory):
 
 
 def _fit_attention(model, train_inputs, validation_inputs, train_wins, val_wins,
-                   directory, epochs, debug, profile_batch, include_initial, *, learning_rate, batch_size):
+                   directory, epochs, debug, profile_batch, include_initial, *, learning_rate, batch_size,
+                   monitor_prediction_loss=False):
+    metrics = [keras.metrics.BinaryAccuracy(name="accuracy", threshold=0.0)]
+    loss_metric = "win_log_loss" if monitor_prediction_loss else "loss"
+    if monitor_prediction_loss:
+        metrics.append(keras.metrics.BinaryCrossentropy(name=loss_metric, from_logits=True))
+    monitor = "val_" + loss_metric
     model.compile(
         optimizer=keras.optimizers.Adam(learning_rate=learning_rate),
         loss=keras.losses.BinaryCrossentropy(from_logits=True),
-        metrics=[keras.metrics.BinaryAccuracy(name="accuracy", threshold=0.0)],
+        metrics=metrics,
         run_eagerly=debug,
     )
     weights = directory / "best.weights.h5"
@@ -61,14 +67,14 @@ def _fit_attention(model, train_inputs, validation_inputs, train_wins, val_wins,
     if include_initial:
         initial_loss = float(model.evaluate(
             validation_inputs, val_wins, batch_size=batch_size, return_dict=True, verbose=0
-        )["loss"])
+        )[loss_metric])
         model.save_weights(weights)
     callbacks = [
         keras.callbacks.ModelCheckpoint(
-            str(weights), monitor="val_loss", mode="min", save_best_only=True,
+            str(weights), monitor=monitor, mode="min", save_best_only=True,
             save_weights_only=True, initial_value_threshold=initial_loss,
         ),
-        keras.callbacks.EarlyStopping(monitor="val_loss", mode="min", patience=20, min_delta=0.0001),
+        keras.callbacks.EarlyStopping(monitor=monitor, mode="min", patience=20, min_delta=0.0001),
         keras.callbacks.TensorBoard(
             log_dir=str(directory / "logs"), histogram_freq=int(debug), write_graph=False,
             profile_batch=profile_batch if profile_batch else 0,
@@ -84,6 +90,12 @@ def _fit_attention(model, train_inputs, validation_inputs, train_wins, val_wins,
         train_inputs, train_wins, validation_data=(validation_inputs, val_wins),
         epochs=epochs, batch_size=batch_size, validation_batch_size=batch_size, callbacks=callbacks, verbose=2,
     ).history
+    if monitor_prediction_loss:
+        # Keep exported loss curves comparable across fits. The optimizer minimized BCE plus penalties.
+        history["objective"] = history["loss"]
+        history["val_objective"] = history["val_loss"]
+        history["loss"] = history.pop(loss_metric)
+        history["val_loss"] = history.pop(monitor)
     model.load_weights(weights)
     recorded = {index: float(loss) for index, loss in enumerate(history["val_loss"], 1)}
     if include_initial:
@@ -112,6 +124,7 @@ def train(data_dir, output_dir, model="all", epochs=150, debug=False, profile_ba
     output_error = f"Training output directory must be empty; choose a new directory: {output_dir}"
     if output_dir.exists() and (not output_dir.is_dir() or any(output_dir.iterdir())):
         raise ValueError(output_error)
+    intra_op_threads = configure_demo_threads()
     manifest = json.loads((data_dir / "manifest.json").read_text())
     seed = manifest.get("split_settings", {}).get("seed", SEED)
     if manifest["acquisition_gaps"]:
@@ -190,6 +203,7 @@ def train(data_dir, output_dir, model="all", epochs=150, debug=False, profile_ba
         "raw_directory": manifest["raw_directory"],
         "exclusions": manifest["exclusions"],
         "seed": seed,
+        "tensorflow_intra_op_threads": intra_op_threads,
         "batch_size": batch_size,
         "learning_rate": learning_rate,
         "epochs": epochs,

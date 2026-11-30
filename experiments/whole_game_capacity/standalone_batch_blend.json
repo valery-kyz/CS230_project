@@ -1,0 +1,361 @@
+{
+  "method": "Equal arithmetic mean of the home-win probabilities from the same-split standalone co-play attention fit at batch sizes 64 and 128. No inference-time attention weight blend.",
+  "per_seed": {
+    "42": {
+      "data_dir": "project_demo/artifacts/fresh_keras_20261124T200940Z/results/opening-fill/9_seasons/seed_42/data",
+      "identical_model_configs_schema_and_preprocessor": true,
+      "checkpoints": {
+        "batch64": {
+          "path": "project_demo/artifacts/fresh_keras_20261124T200940Z/results/opening-fill/9_seasons/seed_42/run/coplay_attention/model.keras",
+          "sha256": "8a70ed6eb18d7e7ec5fd6cd7f1dbab4663c8f86612afee89f715e94ee5c7e6c2"
+        },
+        "batch128": {
+          "path": "project_demo/artifacts/keras_all_models_batch128_20261124T224735Z/runs/opening-fill/9_seasons/seed_42/coplay_attention/model.keras",
+          "sha256": "bd8275155a3bff8939087db24051912e8c8a02b4367174475d2d29c7309c11cf"
+        }
+      },
+      "sets": {
+        "validation": {
+          "games": 582,
+          "batch64": {
+            "accuracy": 0.7268041237113402,
+            "win_log_loss": 0.516359666821197,
+            "correct": 423
+          },
+          "batch128": {
+            "accuracy": 0.7010309278350515,
+            "win_log_loss": 0.5206638801370376,
+            "correct": 408
+          },
+          "ensemble": {
+            "accuracy": 0.7096219931271478,
+            "win_log_loss": 0.5021607517551524,
+            "correct": 413
+          },
+          "ensemble_wrong_to_correct": 15,
+          "ensemble_correct_to_wrong": 25
+        },
+        "test": {
+          "games": 590,
+          "batch64": {
+            "accuracy": 0.7237288135593221,
+            "win_log_loss": 0.5268140415159028,
+            "correct": 427
+          },
+          "batch128": {
+            "accuracy": 0.6813559322033899,
+            "win_log_loss": 0.5849567541884753,
+            "correct": 402
+          },
+          "ensemble": {
+            "accuracy": 0.7084745762711865,
+            "win_log_loss": 0.5374081840731949,
+            "correct": 418
+          },
+          "ensemble_wrong_to_correct": 17,
+          "ensemble_correct_to_wrong": 26
+        },
+        "forward": {
+          "games": 286,
+          "batch64": {
+            "accuracy": 0.6783216783216783,
+            "win_log_loss": 0.5835786884591435,
+            "correct": 194
+          },
+          "batch128": {
+            "accuracy": 0.6748251748251748,
+            "win_log_loss": 0.5874861970314287,
+            "correct": 193
+          },
+          "ensemble": {
+            "accuracy": 0.6748251748251748,
+            "win_log_loss": 0.5601820685885459,
+            "correct": 193
+          },
+          "ensemble_wrong_to_correct": 11,
+          "ensemble_correct_to_wrong": 12
+        }
+      },
+      "forward_minutes_with_prior_profile": 0.9070032462181293
+    },
+    "43": {
+      "data_dir": "project_demo/artifacts/fresh_keras_20261124T200940Z/results/opening-fill/9_seasons/seed_43/data",
+      "identical_model_configs_schema_and_preprocessor": true,
+      "checkpoints": {
+        "batch64": {
+          "path": "project_demo/artifacts/fresh_keras_20261124T200940Z/results/opening-fill/9_seasons/seed_43/run/coplay_attention/model.keras",
+          "sha256": "0a21d75e169ccc55626418f9b47c95e656e1083e9429735cf4375500b6beb701"
+        },
+        "batch128": {
+          "path": "project_demo/artifacts/keras_all_models_batch128_20261124T224735Z/runs/opening-fill/9_seasons/seed_43/coplay_attention/model.keras",
+          "sha256": "dbbbb8fc6f66b19b3447037fce4b6283ec007b5b9a7207a63bdf3a4230622f8b"
+        }
+      },
+      "sets": {
+        "validation": {
+          "games": 582,
+          "batch64": {
+            "accuracy": 0.7319587628865979,
+            "win_log_loss": 0.48371998015939965,
+            "correct": 426
+          },
+          "batch128": {
+            "accuracy": 0.7508591065292096,
+            "win_log_loss": 0.4973982479836087,
+            "correct": 437
+          },
+          "ensemble": {
+            "accuracy": 0.7457044673539519,
+            "win_log_loss": 0.4771689906661477,
+            "correct": 434
+          },
+          "ensemble_wrong_to_correct": 24,
+          "ensemble_correct_to_wrong": 16
+        },
+        "test": {
+          "games": 590,
+          "batch64": {
+            "accuracy": 0.7186440677966102,
+            "win_log_loss": 0.5235341190334264,
+            "correct": 424
+          },
+          "batch128": {
+            "accuracy": 0.7135593220338983,
+            "win_log_loss": 0.5567701751704431,
+            "correct": 421
+          },
+          "ensemble": {
+            "accuracy": 0.7101694915254237,
+            "win_log_loss": 0.5213118568027645,
+            "correct": 419
+          },
+          "ensemble_wrong_to_correct": 19,
+          "ensemble_correct_to_wrong": 24
+        },
+        "forward": {
+          "games": 286,
+          "batch64": {
+            "accuracy": 0.6503496503496503,
+            "win_log_loss": 0.5853852800629833,
+            "correct": 186
+          },
+          "batch128": {
+            "accuracy": 0.6713286713286714,
+            "win_log_loss": 0.5975779460530768,
+            "correct": 192
+          },
+          "ensemble": {
+            "accuracy": 0.6783216783216783,
+            "win_log_loss": 0.5674600820469186,
+            "correct": 194
+          },
+          "ensemble_wrong_to_correct": 19,
+          "ensemble_correct_to_wrong": 11
+        }
+      },
+      "forward_minutes_with_prior_profile": 0.9070032462181293
+    },
+    "44": {
+      "data_dir": "project_demo/artifacts/fresh_keras_20261124T200940Z/results/opening-fill/9_seasons/seed_44/data",
+      "identical_model_configs_schema_and_preprocessor": true,
+      "checkpoints": {
+        "batch64": {
+          "path": "project_demo/artifacts/fresh_keras_20261124T200940Z/results/opening-fill/9_seasons/seed_44/run/coplay_attention/model.keras",
+          "sha256": "75edee215aa241ee6db6e917567ad143af50c8fc7325936fbbf5a907a7218b6e"
+        },
+        "batch128": {
+          "path": "project_demo/artifacts/keras_all_models_batch128_20261124T224735Z/runs/opening-fill/9_seasons/seed_44/coplay_attention/model.keras",
+          "sha256": "1a186a8c4f01720ed4cd5db80ccbbd46f7f42c7485d428a06f6befa443f2ae40"
+        }
+      },
+      "sets": {
+        "validation": {
+          "games": 582,
+          "batch64": {
+            "accuracy": 0.7457044673539519,
+            "win_log_loss": 0.4919558373456468,
+            "correct": 434
+          },
+          "batch128": {
+            "accuracy": 0.7439862542955327,
+            "win_log_loss": 0.5023433997791387,
+            "correct": 433
+          },
+          "ensemble": {
+            "accuracy": 0.7422680412371134,
+            "win_log_loss": 0.48012226425330046,
+            "correct": 432
+          },
+          "ensemble_wrong_to_correct": 21,
+          "ensemble_correct_to_wrong": 23
+        },
+        "test": {
+          "games": 590,
+          "batch64": {
+            "accuracy": 0.7423728813559322,
+            "win_log_loss": 0.5160164444743864,
+            "correct": 438
+          },
+          "batch128": {
+            "accuracy": 0.7220338983050848,
+            "win_log_loss": 0.5398360459399707,
+            "correct": 426
+          },
+          "ensemble": {
+            "accuracy": 0.7440677966101695,
+            "win_log_loss": 0.5119309843944518,
+            "correct": 439
+          },
+          "ensemble_wrong_to_correct": 19,
+          "ensemble_correct_to_wrong": 18
+        },
+        "forward": {
+          "games": 286,
+          "batch64": {
+            "accuracy": 0.6608391608391608,
+            "win_log_loss": 0.5826618913208698,
+            "correct": 189
+          },
+          "batch128": {
+            "accuracy": 0.6538461538461539,
+            "win_log_loss": 0.5889621310141921,
+            "correct": 187
+          },
+          "ensemble": {
+            "accuracy": 0.6608391608391608,
+            "win_log_loss": 0.56628315065232,
+            "correct": 189
+          },
+          "ensemble_wrong_to_correct": 15,
+          "ensemble_correct_to_wrong": 15
+        }
+      },
+      "forward_minutes_with_prior_profile": 0.9070032462181293
+    }
+  },
+  "sets": {
+    "validation": {
+      "batch64": {
+        "accuracy": 0.7348224513172967,
+        "win_log_loss": 0.4973451614420812,
+        "correct": 1283
+      },
+      "batch128": {
+        "accuracy": 0.7319587628865979,
+        "win_log_loss": 0.5068018426332616,
+        "correct": 1278
+      },
+      "ensemble": {
+        "accuracy": 0.7325315005727376,
+        "win_log_loss": 0.4864840022248669,
+        "correct": 1279
+      },
+      "ensemble_wrong_to_correct": 60,
+      "ensemble_correct_to_wrong": 64,
+      "game_predictions": 1746,
+      "distinct_games": 1465,
+      "paired_ensemble_minus_batch64": {
+        "accuracy": -0.002290950744558992,
+        "log_loss": -0.010861159217214316
+      },
+      "paired_uncertainty": {
+        "unit": "game_id",
+        "unique_games": 1465,
+        "draws": 4000,
+        "confidence_level": 0.95,
+        "intervals": {
+          "accuracy": [
+            -0.014739856760421374,
+            0.010346322503488145
+          ],
+          "log_loss": [
+            -0.01807905006569001,
+            -0.0034545737379445295
+          ]
+        }
+      }
+    },
+    "test": {
+      "batch64": {
+        "accuracy": 0.7282485875706215,
+        "win_log_loss": 0.5221215350079051,
+        "correct": 1289
+      },
+      "batch128": {
+        "accuracy": 0.7056497175141243,
+        "win_log_loss": 0.5605209917662963,
+        "correct": 1249
+      },
+      "ensemble": {
+        "accuracy": 0.7209039548022599,
+        "win_log_loss": 0.5235503417568037,
+        "correct": 1276
+      },
+      "ensemble_wrong_to_correct": 55,
+      "ensemble_correct_to_wrong": 68,
+      "game_predictions": 1770,
+      "distinct_games": 1521,
+      "paired_ensemble_minus_batch64": {
+        "accuracy": -0.007344632768361582,
+        "log_loss": 0.0014288067488985466
+      },
+      "paired_uncertainty": {
+        "unit": "game_id",
+        "unique_games": 1521,
+        "draws": 4000,
+        "confidence_level": 0.95,
+        "intervals": {
+          "accuracy": [
+            -0.019241652518392757,
+            0.005073495569672229
+          ],
+          "log_loss": [
+            -0.00587824987717148,
+            0.008716752885102753
+          ]
+        }
+      }
+    },
+    "forward": {
+      "batch64": {
+        "accuracy": 0.6631701631701632,
+        "win_log_loss": 0.5838752866143321,
+        "correct": 569
+      },
+      "batch128": {
+        "accuracy": 0.6666666666666666,
+        "win_log_loss": 0.5913420913662325,
+        "correct": 572
+      },
+      "ensemble": {
+        "accuracy": 0.6713286713286714,
+        "win_log_loss": 0.5646417670959282,
+        "correct": 576
+      },
+      "ensemble_wrong_to_correct": 45,
+      "ensemble_correct_to_wrong": 38,
+      "game_predictions": 858,
+      "distinct_games": 286,
+      "paired_ensemble_minus_batch64": {
+        "accuracy": 0.008158508158508158,
+        "log_loss": -0.01923351951840397
+      },
+      "paired_uncertainty": {
+        "unit": "game_id",
+        "unique_games": 286,
+        "draws": 4000,
+        "confidence_level": 0.95,
+        "intervals": {
+          "accuracy": [
+            -0.015151515151515152,
+            0.030303030303030304
+          ],
+          "log_loss": [
+            -0.03526168773213706,
+            -0.004295369378954359
+          ]
+        }
+      }
+    }
+  }
+}

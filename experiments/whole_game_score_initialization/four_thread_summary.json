@@ -1,0 +1,182 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "bootstrap_draws": 4000,
+  "per_seed": {
+    "42": {
+      "selected_epoch": {
+        "zero": 37,
+        "glorot": 116
+      },
+      "validation": {
+        "games": 582,
+        "zero": {
+          "winner_accuracy": 0.7130584192439863,
+          "win_log_loss": 0.5063456640814602
+        },
+        "glorot": {
+          "winner_accuracy": 0.7268041237113402,
+          "win_log_loss": 0.4893057611525744
+        },
+        "glorot_minus_zero": {
+          "winner_accuracy": 0.013745704467353952,
+          "win_log_loss": -0.0170399029288857
+        },
+        "only_glorot_correct": 36,
+        "only_zero_correct": 28
+      },
+      "test": {
+        "games": 590,
+        "zero": {
+          "winner_accuracy": 0.7237288135593221,
+          "win_log_loss": 0.5254740160987957
+        },
+        "glorot": {
+          "winner_accuracy": 0.7220338983050848,
+          "win_log_loss": 0.5338305835054717
+        },
+        "glorot_minus_zero": {
+          "winner_accuracy": -0.001694915254237288,
+          "win_log_loss": 0.00835656740667614
+        },
+        "only_glorot_correct": 26,
+        "only_zero_correct": 27
+      }
+    },
+    "43": {
+      "selected_epoch": {
+        "zero": 46,
+        "glorot": 64
+      },
+      "validation": {
+        "games": 582,
+        "zero": {
+          "winner_accuracy": 0.7525773195876289,
+          "win_log_loss": 0.4765779903932412
+        },
+        "glorot": {
+          "winner_accuracy": 0.7525773195876289,
+          "win_log_loss": 0.48533818696037306
+        },
+        "glorot_minus_zero": {
+          "winner_accuracy": 0.0,
+          "win_log_loss": 0.008760196567131739
+        },
+        "only_glorot_correct": 31,
+        "only_zero_correct": 31
+      },
+      "test": {
+        "games": 590,
+        "zero": {
+          "winner_accuracy": 0.7271186440677966,
+          "win_log_loss": 0.517401097189278
+        },
+        "glorot": {
+          "winner_accuracy": 0.7254237288135593,
+          "win_log_loss": 0.5144161305397686
+        },
+        "glorot_minus_zero": {
+          "winner_accuracy": -0.001694915254237288,
+          "win_log_loss": -0.002984966649509266
+        },
+        "only_glorot_correct": 30,
+        "only_zero_correct": 31
+      }
+    },
+    "44": {
+      "selected_epoch": {
+        "zero": 84,
+        "glorot": 80
+      },
+      "validation": {
+        "games": 582,
+        "zero": {
+          "winner_accuracy": 0.7491408934707904,
+          "win_log_loss": 0.4814801099073834
+        },
+        "glorot": {
+          "winner_accuracy": 0.7353951890034365,
+          "win_log_loss": 0.49064435648906346
+        },
+        "glorot_minus_zero": {
+          "winner_accuracy": -0.013745704467353952,
+          "win_log_loss": 0.009164246581680082
+        },
+        "only_glorot_correct": 28,
+        "only_zero_correct": 36
+      },
+      "test": {
+        "games": 590,
+        "zero": {
+          "winner_accuracy": 0.7423728813559322,
+          "win_log_loss": 0.48676532167344294
+        },
+        "glorot": {
+          "winner_accuracy": 0.7423728813559322,
+          "win_log_loss": 0.4943052932967355
+        },
+        "glorot_minus_zero": {
+          "winner_accuracy": 0.0,
+          "win_log_loss": 0.007539971623292557
+        },
+        "only_glorot_correct": 28,
+        "only_zero_correct": 28
+      }
+    }
+  },
+  "mean": {
+    "validation": {
+      "unique_games": 1465,
+      "zero": {
+        "winner_accuracy": 0.7382588774341352,
+        "win_log_loss": 0.4881345881273616
+      },
+      "glorot": {
+        "winner_accuracy": 0.7382588774341352,
+        "win_log_loss": 0.488429434867337
+      },
+      "glorot_minus_zero": {
+        "winner_accuracy": 0.0,
+        "win_log_loss": 0.00029484673997537343
+      },
+      "paired_95pct_interval": {
+        "winner_accuracy": {
+          "lower": -0.01550009441006583,
+          "upper": 0.015111164183220255
+        },
+        "win_log_loss": {
+          "lower": -0.012019431755169419,
+          "upper": 0.012491750314312752
+        }
+      }
+    },
+    "test": {
+      "unique_games": 1521,
+      "zero": {
+        "winner_accuracy": 0.7310734463276836,
+        "win_log_loss": 0.5098801449871722
+      },
+      "glorot": {
+        "winner_accuracy": 0.7299435028248588,
+        "win_log_loss": 0.5141840024473253
+      },
+      "glorot_minus_zero": {
+        "winner_accuracy": -0.0011299435028248588,
+        "win_log_loss": 0.004303857460153143
+      },
+      "paired_95pct_interval": {
+        "winner_accuracy": {
+          "lower": -0.014908256880733946,
+          "upper": 0.013083608023881062
+        },
+        "win_log_loss": {
+          "lower": -0.006983050950835713,
+          "upper": 0.016204400879594353
+        }
+      }
+    }
+  }
+}

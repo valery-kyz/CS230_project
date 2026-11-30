@@ -1,0 +1,92 @@
+{
+  "45": {
+    "0.0": {
+      "winner_accuracy": 0.7319587628865979,
+      "win_log_loss": 0.4688688758888555,
+      "mean_top_weight": 0.9990926340014017,
+      "no_incoming_weight": 3139,
+      "active_appearances": 12588
+    },
+    "0.05": {
+      "winner_accuracy": 0.7302405498281787,
+      "win_log_loss": 0.46883876334401237,
+      "mean_top_weight": 0.9552335779555201,
+      "no_incoming_weight": 0,
+      "active_appearances": 12588
+    },
+    "0.1": {
+      "winner_accuracy": 0.7268041237113402,
+      "win_log_loss": 0.4692129472243051,
+      "mean_top_weight": 0.911374522329873,
+      "no_incoming_weight": 0,
+      "active_appearances": 12588
+    },
+    "0.2": {
+      "winner_accuracy": 0.7233676975945017,
+      "win_log_loss": 0.47031008543302344,
+      "mean_top_weight": 0.8236565552776177,
+      "no_incoming_weight": 0,
+      "active_appearances": 12588
+    }
+  },
+  "46": {
+    "0.0": {
+      "winner_accuracy": 0.7525773195876289,
+      "win_log_loss": 0.4569823405067948,
+      "mean_top_weight": 0.9997593237058765,
+      "no_incoming_weight": 4109,
+      "active_appearances": 12608
+    },
+    "0.05": {
+      "winner_accuracy": 0.7525773195876289,
+      "win_log_loss": 0.45665643038032266,
+      "mean_top_weight": 0.9555466146613731,
+      "no_incoming_weight": 0,
+      "active_appearances": 12608
+    },
+    "0.1": {
+      "winner_accuracy": 0.7542955326460481,
+      "win_log_loss": 0.4564782859349223,
+      "mean_top_weight": 0.9113339055713673,
+      "no_incoming_weight": 0,
+      "active_appearances": 12608
+    },
+    "0.2": {
+      "winner_accuracy": 0.7508591065292096,
+      "win_log_loss": 0.4569417680782056,
+      "mean_top_weight": 0.8229085574249222,
+      "no_incoming_weight": 0,
+      "active_appearances": 12608
+    }
+  },
+  "47": {
+    "0.0": {
+      "winner_accuracy": 0.7439862542955327,
+      "win_log_loss": 0.49079821567585563,
+      "mean_top_weight": 0.997655303122694,
+      "no_incoming_weight": 1867,
+      "active_appearances": 12460
+    },
+    "0.05": {
+      "winner_accuracy": 0.7457044673539519,
+      "win_log_loss": 0.49041093257881685,
+      "mean_top_weight": 0.9530828929038339,
+      "no_incoming_weight": 0,
+      "active_appearances": 12460
+    },
+    "0.1": {
+      "winner_accuracy": 0.7422680412371134,
+      "win_log_loss": 0.4903248992220202,
+      "mean_top_weight": 0.9085104826162084,
+      "no_incoming_weight": 0,
+      "active_appearances": 12460
+    },
+    "0.2": {
+      "winner_accuracy": 0.7439862542955327,
+      "win_log_loss": 0.4911168330683854,
+      "mean_top_weight": 0.8193657912905918,
+      "no_incoming_weight": 0,
+      "active_appearances": 12460
+    }
+  }
+}

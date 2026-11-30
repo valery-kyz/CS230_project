@@ -100,6 +100,10 @@ python -m nba_lineup_demo compare \
   --output-dir artifacts/comparison
 ```
 
+The demo sets TensorFlow to four CPU threads per operation for training and
+scoring. Each new training run records the setting as
+`tensorflow_intra_op_threads` in `run.json`.
+
 The main run uses seeds 42–44, batch size 64, and Adam at `0.001`. For each seed,
 whole games from the latest three seasons are shuffled into 2,745 training,
 582 validation, and 590 test games. Older games enter training only, bringing it
@@ -113,8 +117,12 @@ games and selects attention checkpoints by validation log loss. The
 | Co-play attention | 72.82% | 0.5221 |
 | Ridge + co-play attention | **72.99%** | **0.5136** |
 
-These are means across the three matched shuffled splits. For a shorter training
-check, use a fresh output directory and add `--seeds 42 --epochs 2`. To repeat the
+These are archived means across the three matched shuffled splits. The archived
+ridge + co-play checkpoints reproduce with four threads for seeds 42 and 43
+and three for seed 44. With four threads on all three splits, a fresh fit of
+the same hybrid reached **73.11% test accuracy** and **0.5099 test log loss**.
+For a shorter training check, use a fresh output directory and add
+`--seeds 42 --epochs 2`. To repeat the
 broader study, add `--training-seasons 3 6 9 --profile-timing opening-fill season-end`.
 
 ## Show one game

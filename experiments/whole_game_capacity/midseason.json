@@ -1,0 +1,1078 @@
+{
+  "protocol": {
+    "train_end": "2026-01-22",
+    "validation_end": "2026-03-12",
+    "cutoff_rule": "earliest whole dates reaching 50% and 75% of eligible 2025-26 regular-season and playoff games",
+    "season_games": 1305,
+    "season_games_in_train": 656,
+    "development": {
+      "train": {
+        "count": 10790,
+        "first_date": "2017-10-17",
+        "last_date": "2026-01-22",
+        "by_season": {
+          "2017-18": 1306,
+          "2018-19": 1301,
+          "2019-20": 1136,
+          "2020-21": 1158,
+          "2021-22": 1310,
+          "2022-23": 1311,
+          "2023-24": 1300,
+          "2024-25": 1312,
+          "2025-26": 656
+        }
+      },
+      "validation": {
+        "count": 325,
+        "first_date": "2026-01-23",
+        "last_date": "2026-03-12",
+        "by_season": {
+          "2025-26": 325
+        }
+      }
+    },
+    "historical_test": {
+      "count": 324,
+      "first_date": "2026-03-13",
+      "last_date": "2026-06-13",
+      "by_season": {
+        "2025-26": 324
+      }
+    },
+    "test": {
+      "count": 286,
+      "first_date": "2026-10-20",
+      "last_date": "2026-11-28",
+      "by_season": {
+        "2026-27": 286
+      }
+    },
+    "validation_shards": [
+      "validation"
+    ],
+    "profile_timing": "previous regular season only",
+    "unique_available_training_profiles": 3859,
+    "preprocessing_sha256": "61a48e9e6b6188a21eb02b8c1b16dd7d1aab5e9d6997a7b6b8b03fe62f4d8e46"
+  },
+  "fits": {
+    "hybrid": {
+      "model": "hybrid_42",
+      "training_seed": 42,
+      "epochs": 150,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "data_manifest_sha256": "51a6600324c90975899bf995e2db94e0c8642730b9db610ff3768f581c9d3cb6",
+      "selected_epoch": 49,
+      "validation": {
+        "winner_accuracy": 0.7446153846153846,
+        "win_log_loss": 0.49253592415855496
+      },
+      "trainable_parameters": 43714
+    },
+    "standalone": {
+      "model": "standalone_42",
+      "training_seed": 42,
+      "epochs": 150,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "data_manifest_sha256": "51a6600324c90975899bf995e2db94e0c8642730b9db610ff3768f581c9d3cb6",
+      "selected_epoch": 26,
+      "trainable_parameters": 43714,
+      "validation": {
+        "winner_accuracy": 0.72,
+        "win_log_loss": 0.5411552393124919
+      }
+    },
+    "replica": {
+      "model": "standalone_142",
+      "training_seed": 142,
+      "epochs": 150,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "data_manifest_sha256": "51a6600324c90975899bf995e2db94e0c8642730b9db610ff3768f581c9d3cb6",
+      "selected_epoch": 23,
+      "trainable_parameters": 43714,
+      "validation": {
+        "winner_accuracy": 0.7230769230769231,
+        "win_log_loss": 0.5069226370274884
+      }
+    }
+  },
+  "forward_profile_minute_coverage": 0.9070032462181293,
+  "panels": {
+    "validation": {
+      "games": 325,
+      "first_date": "2026-01-23",
+      "last_date": "2026-03-12",
+      "models": {
+        "hybrid": {
+          "correct": 242,
+          "accuracy": 0.7446153846153846,
+          "log_loss": 0.49253592415855496
+        },
+        "ensemble": {
+          "correct": 238,
+          "accuracy": 0.7323076923076923,
+          "log_loss": 0.5065865522417267
+        },
+        "standalone": {
+          "correct": 234,
+          "accuracy": 0.72,
+          "log_loss": 0.5411552393124919
+        },
+        "replica": {
+          "correct": 235,
+          "accuracy": 0.7230769230769231,
+          "log_loss": 0.5069226370274884
+        }
+      }
+    },
+    "test": {
+      "games": 324,
+      "first_date": "2026-03-13",
+      "last_date": "2026-06-13",
+      "models": {
+        "hybrid": {
+          "correct": 246,
+          "accuracy": 0.7592592592592593,
+          "log_loss": 0.47612768217239737
+        },
+        "ensemble": {
+          "correct": 258,
+          "accuracy": 0.7962962962962963,
+          "log_loss": 0.44994038850175344
+        },
+        "standalone": {
+          "correct": 252,
+          "accuracy": 0.7777777777777778,
+          "log_loss": 0.4755765317460742
+        },
+        "replica": {
+          "correct": 257,
+          "accuracy": 0.7932098765432098,
+          "log_loss": 0.4528878530649293
+        }
+      },
+      "sharpness": {
+        "hybrid": {
+          "teammate": {
+            "player_rows": 7058,
+            "head_rows": 28232,
+            "heads": 4,
+            "mean_top_weight": 0.9663314670683237,
+            "rows_over_99pct": 0.9091810711249646,
+            "mean_normalized_entropy": 0.03629338439206538,
+            "mean_top_weight_by_head": [
+              0.9757087547347882,
+              0.9569729912839249,
+              0.9609719238759404,
+              0.9716721983786412
+            ],
+            "rows_over_99pct_by_head": [
+              0.9067724567866251,
+              0.9045055256446586,
+              0.895862850665911,
+              0.9295834514026636
+            ],
+            "head_mean_consensus_top_weight": 0.5101850937726101
+          },
+          "opponent": {
+            "player_rows": 7058,
+            "head_rows": 28232,
+            "heads": 4,
+            "mean_top_weight": 0.36630515110873996,
+            "rows_over_99pct": 0.028301218475488808,
+            "mean_normalized_entropy": 0.7539335276082432,
+            "mean_top_weight_by_head": [
+              0.23877503991773055,
+              0.3741881062146556,
+              0.5785331319258584,
+              0.27372432637671534
+            ],
+            "rows_over_99pct_by_head": [
+              0.00014168319637291018,
+              0.013459903655426467,
+              0.09931992065741004,
+              0.00028336639274582036
+            ],
+            "head_mean_consensus_top_weight": 0.2848617154001963
+          }
+        },
+        "standalone": {
+          "teammate": {
+            "player_rows": 7058,
+            "head_rows": 28232,
+            "heads": 4,
+            "mean_top_weight": 0.8885104641715235,
+            "rows_over_99pct": 0.7603428733352224,
+            "mean_normalized_entropy": 0.13716540000140212,
+            "mean_top_weight_by_head": [
+              0.896747128661647,
+              0.8775087328969199,
+              0.9045637344530332,
+              0.8752222606744939
+            ],
+            "rows_over_99pct_by_head": [
+              0.7612638141116463,
+              0.7676395579484273,
+              0.7700481722867668,
+              0.7424199489940493
+            ],
+            "head_mean_consensus_top_weight": 0.5616891490682605
+          },
+          "opponent": {
+            "player_rows": 7058,
+            "head_rows": 28232,
+            "heads": 4,
+            "mean_top_weight": 0.47199926842911893,
+            "rows_over_99pct": 0.05553981297818079,
+            "mean_normalized_entropy": 0.6257718007785518,
+            "mean_top_weight_by_head": [
+              0.3851379242367551,
+              0.676508006655349,
+              0.543993342369077,
+              0.28235780045529474
+            ],
+            "rows_over_99pct_by_head": [
+              0.029045055256446586,
+              0.11533012184754889,
+              0.07778407480872769,
+              0.0
+            ],
+            "head_mean_consensus_top_weight": 0.3151775543831157
+          }
+        },
+        "replica": {
+          "teammate": {
+            "player_rows": 7058,
+            "head_rows": 28232,
+            "heads": 4,
+            "mean_top_weight": 0.900607906058684,
+            "rows_over_99pct": 0.7719608954378011,
+            "mean_normalized_entropy": 0.1235508008575835,
+            "mean_top_weight_by_head": [
+              0.90141310453094,
+              0.8849151677207387,
+              0.9238038372325471,
+              0.8922995147505101
+            ],
+            "rows_over_99pct_by_head": [
+              0.7657976763955795,
+              0.779115896854633,
+              0.7750070841598187,
+              0.7679229243411732
+            ],
+            "head_mean_consensus_top_weight": 0.4130497306764646
+          },
+          "opponent": {
+            "player_rows": 7058,
+            "head_rows": 28232,
+            "heads": 4,
+            "mean_top_weight": 0.39325748685563705,
+            "rows_over_99pct": 0.023377727401530178,
+            "mean_normalized_entropy": 0.7310937442909782,
+            "mean_top_weight_by_head": [
+              0.2448114602744461,
+              0.5517479457704313,
+              0.37381879141468205,
+              0.40265174996298886
+            ],
+            "rows_over_99pct_by_head": [
+              0.0,
+              0.08316803627089828,
+              0.00028336639274582036,
+              0.010059506942476622
+            ],
+            "head_mean_consensus_top_weight": 0.25715417915512695
+          }
+        },
+        "ensemble": {
+          "teammate": {
+            "player_rows": 7058,
+            "head_rows": 56464,
+            "heads": 8,
+            "mean_top_weight": 0.8945591851151038,
+            "rows_over_99pct": 0.7661518843865117,
+            "mean_normalized_entropy": 0.1303581004294928,
+            "mean_top_weight_by_head": [
+              0.896747128661647,
+              0.8775087328969199,
+              0.9045637344530332,
+              0.8752222606744939,
+              0.90141310453094,
+              0.8849151677207387,
+              0.9238038372325471,
+              0.8922995147505101
+            ],
+            "rows_over_99pct_by_head": [
+              0.7612638141116463,
+              0.7676395579484273,
+              0.7700481722867668,
+              0.7424199489940493,
+              0.7657976763955795,
+              0.779115896854633,
+              0.7750070841598187,
+              0.7679229243411732
+            ],
+            "head_mean_consensus_top_weight": 0.4238474296142396
+          },
+          "opponent": {
+            "player_rows": 7058,
+            "head_rows": 56464,
+            "heads": 8,
+            "mean_top_weight": 0.432628377642378,
+            "rows_over_99pct": 0.03945877018985548,
+            "mean_normalized_entropy": 0.678432772534765,
+            "mean_top_weight_by_head": [
+              0.3851379242367551,
+              0.676508006655349,
+              0.543993342369077,
+              0.28235780045529474,
+              0.2448114602744461,
+              0.5517479457704313,
+              0.37381879141468205,
+              0.40265174996298886
+            ],
+            "rows_over_99pct_by_head": [
+              0.029045055256446586,
+              0.11533012184754889,
+              0.07778407480872769,
+              0.0,
+              0.0,
+              0.08316803627089828,
+              0.00028336639274582036,
+              0.010059506942476622
+            ],
+            "head_mean_consensus_top_weight": 0.2523389569100294
+          }
+        }
+      },
+      "pairwise": {
+        "Ridge + co-play attention minus Standalone co-play attention": {
+          "accuracy": -0.018518518518518517,
+          "log_loss": 0.0005511504263232205,
+          "wrong_to_correct": 22,
+          "correct_to_wrong": 28,
+          "paired_intervals": {
+            "accuracy": [
+              -0.058719135802469104,
+              0.024691358024691357
+            ],
+            "log_loss": [
+              -0.03989266106083692,
+              0.041615620799586354
+            ]
+          }
+        },
+        "Two standalone models, averaged minus Standalone co-play attention": {
+          "accuracy": 0.018518518518518517,
+          "log_loss": -0.02563614324432083,
+          "wrong_to_correct": 12,
+          "correct_to_wrong": 6,
+          "paired_intervals": {
+            "accuracy": [
+              -0.006172839506172839,
+              0.04328703703703732
+            ],
+            "log_loss": [
+              -0.050895243177383684,
+              -0.0031765287672670694
+            ]
+          }
+        },
+        "Two standalone models, averaged minus Ridge + co-play attention": {
+          "accuracy": 0.037037037037037035,
+          "log_loss": -0.026187293670644058,
+          "wrong_to_correct": 26,
+          "correct_to_wrong": 14,
+          "paired_intervals": {
+            "accuracy": [
+              0.0,
+              0.07415123456790151
+            ],
+            "log_loss": [
+              -0.0650114442304003,
+              0.008356356067256591
+            ]
+          }
+        }
+      }
+    },
+    "forward": {
+      "games": 286,
+      "first_date": "2026-10-20",
+      "last_date": "2026-11-28",
+      "models": {
+        "hybrid": {
+          "correct": 184,
+          "accuracy": 0.6433566433566433,
+          "log_loss": 0.5819288132425441
+        },
+        "ensemble": {
+          "correct": 185,
+          "accuracy": 0.6468531468531469,
+          "log_loss": 0.5774354977613565
+        },
+        "standalone": {
+          "correct": 180,
+          "accuracy": 0.6293706293706294,
+          "log_loss": 0.6042010343004477
+        },
+        "replica": {
+          "correct": 186,
+          "accuracy": 0.6503496503496503,
+          "log_loss": 0.5875872590568065
+        }
+      },
+      "sharpness": {
+        "hybrid": {
+          "teammate": {
+            "player_rows": 6373,
+            "head_rows": 25492,
+            "heads": 4,
+            "mean_top_weight": 0.9866487041499221,
+            "rows_over_99pct": 0.9477875411893928,
+            "mean_normalized_entropy": 0.014144884466702697,
+            "mean_top_weight_by_head": [
+              0.9889240495108855,
+              0.9883529707361536,
+              0.9803491810436958,
+              0.9889686153089534
+            ],
+            "rows_over_99pct_by_head": [
+              0.9394319786599717,
+              0.9609289188765103,
+              0.9260944610073749,
+              0.9646948062137141
+            ],
+            "head_mean_consensus_top_weight": 0.5092996035897744
+          },
+          "opponent": {
+            "player_rows": 6373,
+            "head_rows": 25492,
+            "heads": 4,
+            "mean_top_weight": 0.34246962151693133,
+            "rows_over_99pct": 0.02612584340185156,
+            "mean_normalized_entropy": 0.7787264497606088,
+            "mean_top_weight_by_head": [
+              0.21113752089376522,
+              0.32539116593670214,
+              0.5785603458510451,
+              0.25478945338621295
+            ],
+            "rows_over_99pct_by_head": [
+              0.0,
+              0.009728542287776558,
+              0.0946179193472462,
+              0.00015691197238349287
+            ],
+            "head_mean_consensus_top_weight": 0.266364272643478
+          }
+        },
+        "standalone": {
+          "teammate": {
+            "player_rows": 6373,
+            "head_rows": 25492,
+            "heads": 4,
+            "mean_top_weight": 0.9090713988951596,
+            "rows_over_99pct": 0.7652204613211988,
+            "mean_normalized_entropy": 0.10980065639430862,
+            "mean_top_weight_by_head": [
+              0.9099005737835733,
+              0.9039825132152041,
+              0.9195919530616719,
+              0.9028105555201894
+            ],
+            "rows_over_99pct_by_head": [
+              0.7672995449552801,
+              0.7933469323709399,
+              0.7652596893142947,
+              0.7349756786442806
+            ],
+            "head_mean_consensus_top_weight": 0.5510344029918501
+          },
+          "opponent": {
+            "player_rows": 6373,
+            "head_rows": 25492,
+            "heads": 4,
+            "mean_top_weight": 0.45927238309100943,
+            "rows_over_99pct": 0.049623411266279616,
+            "mean_normalized_entropy": 0.6482967716860984,
+            "mean_top_weight_by_head": [
+              0.33713316934020443,
+              0.6810780473459128,
+              0.5502889746285375,
+              0.26858934104938287
+            ],
+            "rows_over_99pct_by_head": [
+              0.016632669072650243,
+              0.12129295465243999,
+              0.06056802134002824,
+              0.0
+            ],
+            "head_mean_consensus_top_weight": 0.31375929553640186
+          }
+        },
+        "replica": {
+          "teammate": {
+            "player_rows": 6373,
+            "head_rows": 25492,
+            "heads": 4,
+            "mean_top_weight": 0.9282110282540714,
+            "rows_over_99pct": 0.8082927977404676,
+            "mean_normalized_entropy": 0.08960197933319983,
+            "mean_top_weight_by_head": [
+              0.9233156880745236,
+              0.9143892547974084,
+              0.9501958261423015,
+              0.9249433440020521
+            ],
+            "rows_over_99pct_by_head": [
+              0.8110779852502746,
+              0.7977404675976777,
+              0.8349286050525655,
+              0.7894241330613526
+            ],
+            "head_mean_consensus_top_weight": 0.4196855212985083
+          },
+          "opponent": {
+            "player_rows": 6373,
+            "head_rows": 25492,
+            "heads": 4,
+            "mean_top_weight": 0.3844166549950576,
+            "rows_over_99pct": 0.02538051153302997,
+            "mean_normalized_entropy": 0.7422238589416889,
+            "mean_top_weight_by_head": [
+              0.23344609978414865,
+              0.5630050541097397,
+              0.3597883265667165,
+              0.3814271395196257
+            ],
+            "rows_over_99pct_by_head": [
+              0.0,
+              0.08755688058998902,
+              0.0007845598619174643,
+              0.013180605680213401
+            ],
+            "head_mean_consensus_top_weight": 0.25592662223258006
+          }
+        },
+        "ensemble": {
+          "teammate": {
+            "player_rows": 6373,
+            "head_rows": 50984,
+            "heads": 8,
+            "mean_top_weight": 0.9186412135746155,
+            "rows_over_99pct": 0.7867566295308333,
+            "mean_normalized_entropy": 0.09970131786375423,
+            "mean_top_weight_by_head": [
+              0.9099005737835733,
+              0.9039825132152041,
+              0.9195919530616719,
+              0.9028105555201894,
+              0.9233156880745236,
+              0.9143892547974084,
+              0.9501958261423015,
+              0.9249433440020521
+            ],
+            "rows_over_99pct_by_head": [
+              0.7672995449552801,
+              0.7933469323709399,
+              0.7652596893142947,
+              0.7349756786442806,
+              0.8110779852502746,
+              0.7977404675976777,
+              0.8349286050525655,
+              0.7894241330613526
+            ],
+            "head_mean_consensus_top_weight": 0.42010981465175384
+          },
+          "opponent": {
+            "player_rows": 6373,
+            "head_rows": 50984,
+            "heads": 8,
+            "mean_top_weight": 0.4218445190430335,
+            "rows_over_99pct": 0.037501961399654796,
+            "mean_normalized_entropy": 0.6952603153138935,
+            "mean_top_weight_by_head": [
+              0.33713316934020443,
+              0.6810780473459128,
+              0.5502889746285375,
+              0.26858934104938287,
+              0.23344609978414865,
+              0.5630050541097397,
+              0.3597883265667165,
+              0.3814271395196257
+            ],
+            "rows_over_99pct_by_head": [
+              0.016632669072650243,
+              0.12129295465243999,
+              0.06056802134002824,
+              0.0,
+              0.0,
+              0.08755688058998902,
+              0.0007845598619174643,
+              0.013180605680213401
+            ],
+            "head_mean_consensus_top_weight": 0.2479260343808026
+          }
+        }
+      },
+      "pairwise": {
+        "Ridge + co-play attention minus Standalone co-play attention": {
+          "accuracy": 0.013986013986013986,
+          "log_loss": -0.022272221057903517,
+          "wrong_to_correct": 31,
+          "correct_to_wrong": 27,
+          "paired_intervals": {
+            "accuracy": [
+              -0.038461538461538464,
+              0.06643356643356643
+            ],
+            "log_loss": [
+              -0.07827040714065153,
+              0.028463108960202405
+            ]
+          }
+        },
+        "Two standalone models, averaged minus Standalone co-play attention": {
+          "accuracy": 0.017482517482517484,
+          "log_loss": -0.026765536539091254,
+          "wrong_to_correct": 12,
+          "correct_to_wrong": 7,
+          "paired_intervals": {
+            "accuracy": [
+              -0.01048951048951049,
+              0.04895104895104895
+            ],
+            "log_loss": [
+              -0.050390821854098954,
+              -0.005596043233304306
+            ]
+          }
+        },
+        "Two standalone models, averaged minus Ridge + co-play attention": {
+          "accuracy": 0.0034965034965034965,
+          "log_loss": -0.004493315481187744,
+          "wrong_to_correct": 25,
+          "correct_to_wrong": 24,
+          "paired_intervals": {
+            "accuracy": [
+              -0.045454545454545456,
+              0.05244755244755245
+            ],
+            "log_loss": [
+              -0.0429745208359898,
+              0.036416228438565325
+            ]
+          }
+        }
+      }
+    }
+  },
+  "versus_prior_chronological": {
+    "standalone": {
+      "accuracy": 0.0,
+      "log_loss": 0.009742284384335578,
+      "wrong_to_correct": 33,
+      "correct_to_wrong": 33,
+      "paired_intervals": {
+        "accuracy": [
+          -0.055944055944055944,
+          0.055944055944055944
+        ],
+        "log_loss": [
+          -0.03537375563724242,
+          0.0614018104107249
+        ]
+      }
+    },
+    "ensemble": {
+      "accuracy": 0.0034965034965034965,
+      "log_loss": -0.0030698612651339006,
+      "wrong_to_correct": 22,
+      "correct_to_wrong": 21,
+      "paired_intervals": {
+        "accuracy": [
+          -0.04195804195804196,
+          0.04895104895104895
+        ],
+        "log_loss": [
+          -0.03486231602033996,
+          0.03222989156154243
+        ]
+      }
+    }
+  },
+  "original_shuffled_reference_2026_27": {
+    "games": 286,
+    "first_date": "2026-10-20",
+    "last_date": "2026-11-28",
+    "models": {
+      "hybrid": {
+        "correct": 193,
+        "accuracy": 0.6748251748251748,
+        "log_loss": 0.5676937240549965
+      },
+      "ensemble": {
+        "correct": 193,
+        "accuracy": 0.6748251748251748,
+        "log_loss": 0.575161770333512
+      },
+      "standalone": {
+        "correct": 194,
+        "accuracy": 0.6783216783216783,
+        "log_loss": 0.5835786884591434
+      },
+      "replica": {
+        "correct": 181,
+        "accuracy": 0.6328671328671329,
+        "log_loss": 0.6074518249062778
+      }
+    },
+    "sharpness": {
+      "standalone": {
+        "teammate": {
+          "player_rows": 6373,
+          "head_rows": 25492,
+          "heads": 4,
+          "mean_top_weight": 0.9809755688603624,
+          "rows_over_99pct": 0.9142476070924211,
+          "mean_normalized_entropy": 0.02116991487185883,
+          "mean_top_weight_by_head": [
+            0.970190344866153,
+            0.986655982350061,
+            0.9835763188456321,
+            0.9834796293796034
+          ],
+          "rows_over_99pct_by_head": [
+            0.8616036403577593,
+            0.9384905068256708,
+            0.9345677075160834,
+            0.9223285736701711
+          ],
+          "head_mean_consensus_top_weight": 0.4787337670965799
+        },
+        "opponent": {
+          "player_rows": 6373,
+          "head_rows": 25492,
+          "heads": 4,
+          "mean_top_weight": 0.5022206039838849,
+          "rows_over_99pct": 0.040169464930174176,
+          "mean_normalized_entropy": 0.603813992554007,
+          "mean_top_weight_by_head": [
+            0.4003278898592835,
+            0.4095887132754753,
+            0.6498757743225654,
+            0.5490900384782155
+          ],
+          "rows_over_99pct_by_head": [
+            0.00031382394476698575,
+            0.0007845598619174643,
+            0.09791307076729955,
+            0.06166640514671269
+          ],
+          "head_mean_consensus_top_weight": 0.30737215588585326
+        }
+      },
+      "replica": {
+        "teammate": {
+          "player_rows": 6373,
+          "head_rows": 25492,
+          "heads": 4,
+          "mean_top_weight": 0.9741479309476537,
+          "rows_over_99pct": 0.8881609916836655,
+          "mean_normalized_entropy": 0.02881389396175144,
+          "mean_top_weight_by_head": [
+            0.9803100792650485,
+            0.9762118990821964,
+            0.9563611765965999,
+            0.9837085688467697
+          ],
+          "rows_over_99pct_by_head": [
+            0.9061666405146712,
+            0.899105601757414,
+            0.8273968303781578,
+            0.9199748940844187
+          ],
+          "head_mean_consensus_top_weight": 0.47071739240881383
+        },
+        "opponent": {
+          "player_rows": 6373,
+          "head_rows": 25492,
+          "heads": 4,
+          "mean_top_weight": 0.4654812641984278,
+          "rows_over_99pct": 0.04903499136984152,
+          "mean_normalized_entropy": 0.6456702786539636,
+          "mean_top_weight_by_head": [
+            0.2885497778855181,
+            0.5339377581016359,
+            0.35935359874559913,
+            0.6800839220609579
+          ],
+          "rows_over_99pct_by_head": [
+            0.0007845598619174643,
+            0.02353679585752393,
+            0.010670014122077515,
+            0.16114859563784717
+          ],
+          "head_mean_consensus_top_weight": 0.32254717825583235
+        }
+      },
+      "hybrid": {
+        "teammate": {
+          "player_rows": 6373,
+          "head_rows": 25492,
+          "heads": 4,
+          "mean_top_weight": 0.9827226936038559,
+          "rows_over_99pct": 0.9344107955437,
+          "mean_normalized_entropy": 0.018664169812499312,
+          "mean_top_weight_by_head": [
+            0.9865448412127534,
+            0.9829490724620762,
+            0.9862418117552,
+            0.9751550489853937
+          ],
+          "rows_over_99pct_by_head": [
+            0.9524556723678017,
+            0.9325278518750981,
+            0.953867880119253,
+            0.8987917778126471
+          ],
+          "head_mean_consensus_top_weight": 0.5633122059695483
+        },
+        "opponent": {
+          "player_rows": 6373,
+          "head_rows": 25492,
+          "heads": 4,
+          "mean_top_weight": 0.4402270357335089,
+          "rows_over_99pct": 0.05523301427898949,
+          "mean_normalized_entropy": 0.6712178578190486,
+          "mean_top_weight_by_head": [
+            0.4558565049145354,
+            0.31240817609979765,
+            0.7158284899757474,
+            0.2768149719439551
+          ],
+          "rows_over_99pct_by_head": [
+            0.04801506354934881,
+            0.0007845598619174643,
+            0.16868037031225483,
+            0.003452063392436843
+          ],
+          "head_mean_consensus_top_weight": 0.3316714336882798
+        }
+      },
+      "ensemble": {
+        "teammate": {
+          "player_rows": 6373,
+          "head_rows": 50984,
+          "heads": 8,
+          "mean_top_weight": 0.977561749904008,
+          "rows_over_99pct": 0.9012042993880434,
+          "mean_normalized_entropy": 0.02499190441680513,
+          "mean_top_weight_by_head": [
+            0.970190344866153,
+            0.986655982350061,
+            0.9835763188456321,
+            0.9834796293796034,
+            0.9803100792650485,
+            0.9762118990821964,
+            0.9563611765965999,
+            0.9837085688467697
+          ],
+          "rows_over_99pct_by_head": [
+            0.8616036403577593,
+            0.9384905068256708,
+            0.9345677075160834,
+            0.9223285736701711,
+            0.9061666405146712,
+            0.899105601757414,
+            0.8273968303781578,
+            0.9199748940844187
+          ],
+          "head_mean_consensus_top_weight": 0.41829524751707803
+        },
+        "opponent": {
+          "player_rows": 6373,
+          "head_rows": 50984,
+          "heads": 8,
+          "mean_top_weight": 0.48385093409115637,
+          "rows_over_99pct": 0.04460222815000785,
+          "mean_normalized_entropy": 0.6247421356039854,
+          "mean_top_weight_by_head": [
+            0.4003278898592835,
+            0.4095887132754753,
+            0.6498757743225654,
+            0.5490900384782155,
+            0.2885497778855181,
+            0.5339377581016359,
+            0.35935359874559913,
+            0.6800839220609579
+          ],
+          "rows_over_99pct_by_head": [
+            0.00031382394476698575,
+            0.0007845598619174643,
+            0.09791307076729955,
+            0.06166640514671269,
+            0.0007845598619174643,
+            0.02353679585752393,
+            0.010670014122077515,
+            0.16114859563784717
+          ],
+          "head_mean_consensus_top_weight": 0.28859669004693017
+        }
+      }
+    }
+  },
+  "prior_chronological_sharpness": {
+    "standalone": {
+      "teammate": {
+        "player_rows": 6373,
+        "head_rows": 25492,
+        "heads": 4,
+        "mean_top_weight": 0.9170884911450836,
+        "rows_over_99pct": 0.7747136356504001,
+        "mean_normalized_entropy": 0.09993956982336252,
+        "mean_top_weight_by_head": [
+          0.9544870738105499,
+          0.9037363515246444,
+          0.9123702955366622,
+          0.897760243708478
+        ],
+        "rows_over_99pct_by_head": [
+          0.7994664992938961,
+          0.7403106857053193,
+          0.7833045661383964,
+          0.7757727914639887
+        ],
+        "head_mean_consensus_top_weight": 0.4894219174818137
+      },
+      "opponent": {
+        "player_rows": 6373,
+        "head_rows": 25492,
+        "heads": 4,
+        "mean_top_weight": 0.47514110011987243,
+        "rows_over_99pct": 0.03977718499921544,
+        "mean_normalized_entropy": 0.6370637491377934,
+        "mean_top_weight_by_head": [
+          0.3517585852242294,
+          0.6555419301740719,
+          0.5593984548780507,
+          0.3338654302031377
+        ],
+        "rows_over_99pct_by_head": [
+          0.003452063392436843,
+          0.11611485956378471,
+          0.03938490506825671,
+          0.00015691197238349287
+        ],
+        "head_mean_consensus_top_weight": 0.3037806693280348
+      }
+    },
+    "replica": {
+      "teammate": {
+        "player_rows": 6373,
+        "head_rows": 25492,
+        "heads": 4,
+        "mean_top_weight": 0.9490584286820349,
+        "rows_over_99pct": 0.8357916209006747,
+        "mean_normalized_entropy": 0.062234893501515676,
+        "mean_top_weight_by_head": [
+          0.9628250787831655,
+          0.9635250189933601,
+          0.9387832123809008,
+          0.9311004045707136
+        ],
+        "rows_over_99pct_by_head": [
+          0.8490506825670798,
+          0.8550133375176526,
+          0.8219049113447356,
+          0.8171975521732309
+        ],
+        "head_mean_consensus_top_weight": 0.4141714927808787
+      },
+      "opponent": {
+        "player_rows": 6373,
+        "head_rows": 25492,
+        "heads": 4,
+        "mean_top_weight": 0.5537285298797646,
+        "rows_over_99pct": 0.07198336733092735,
+        "mean_normalized_entropy": 0.5375891965917614,
+        "mean_top_weight_by_head": [
+          0.38935355765655316,
+          0.7679777317054227,
+          0.48212466818112026,
+          0.5754581619759622
+        ],
+        "rows_over_99pct_by_head": [
+          0.009257806370626079,
+          0.219362937392123,
+          0.013808253569747372,
+          0.04550447199121293
+        ],
+        "head_mean_consensus_top_weight": 0.33176359703230945
+      }
+    },
+    "ensemble": {
+      "teammate": {
+        "player_rows": 6373,
+        "head_rows": 50984,
+        "heads": 8,
+        "mean_top_weight": 0.9330734599135593,
+        "rows_over_99pct": 0.8052526282755375,
+        "mean_normalized_entropy": 0.0810872316624391,
+        "mean_top_weight_by_head": [
+          0.9544870738105499,
+          0.9037363515246444,
+          0.9123702955366622,
+          0.897760243708478,
+          0.9628250787831655,
+          0.9635250189933601,
+          0.9387832123809008,
+          0.9311004045707136
+        ],
+        "rows_over_99pct_by_head": [
+          0.7994664992938961,
+          0.7403106857053193,
+          0.7833045661383964,
+          0.7757727914639887,
+          0.8490506825670798,
+          0.8550133375176526,
+          0.8219049113447356,
+          0.8171975521732309
+        ],
+        "head_mean_consensus_top_weight": 0.38994033146711843
+      },
+      "opponent": {
+        "player_rows": 6373,
+        "head_rows": 50984,
+        "heads": 8,
+        "mean_top_weight": 0.5144348149998185,
+        "rows_over_99pct": 0.055880276165071394,
+        "mean_normalized_entropy": 0.5873264728647775,
+        "mean_top_weight_by_head": [
+          0.3517585852242294,
+          0.6555419301740719,
+          0.5593984548780507,
+          0.3338654302031377,
+          0.38935355765655316,
+          0.7679777317054227,
+          0.48212466818112026,
+          0.5754581619759622
+        ],
+        "rows_over_99pct_by_head": [
+          0.003452063392436843,
+          0.11611485956378471,
+          0.03938490506825671,
+          0.00015691197238349287,
+          0.009257806370626079,
+          0.219362937392123,
+          0.013808253569747372,
+          0.04550447199121293
+        ],
+        "head_mean_consensus_top_weight": 0.2726843878933286
+      }
+    }
+  }
+}

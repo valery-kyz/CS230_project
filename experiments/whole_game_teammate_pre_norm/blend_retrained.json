@@ -1,0 +1,344 @@
+{
+  "means": {
+    "original": {
+      "train": {
+        "winner_accuracy": 0.7234830037985781,
+        "win_log_loss": 0.5057401572402781
+      },
+      "validation": {
+        "winner_accuracy": 0.7428407789232532,
+        "win_log_loss": 0.47221647735716865
+      },
+      "test": {
+        "winner_accuracy": 0.7271186440677967,
+        "win_log_loss": 0.5074184792383041
+      },
+      "forward": {
+        "winner_accuracy": 0.6573426573426574,
+        "win_log_loss": 0.5787578789862114
+      },
+      "test_attention": {
+        "multi_key_head_rows": 151592,
+        "player_appearances": 37898,
+        "no_incoming_weight": 9236,
+        "mean_top_weight": 0.9988215077009637,
+        "rows_over_99pct": 0.9920180484458283
+      }
+    },
+    "overlap_10pct": {
+      "train": {
+        "winner_accuracy": 0.7269893834615759,
+        "win_log_loss": 0.5101517106265494
+      },
+      "validation": {
+        "winner_accuracy": 0.7434135166093929,
+        "win_log_loss": 0.4820567392654154
+      },
+      "test": {
+        "winner_accuracy": 0.7192090395480225,
+        "win_log_loss": 0.5146859143109134
+      },
+      "forward": {
+        "winner_accuracy": 0.6596736596736595,
+        "win_log_loss": 0.5869060763588805
+      },
+      "test_attention": {
+        "multi_key_head_rows": 151592,
+        "player_appearances": 37898,
+        "no_incoming_weight": 0,
+        "mean_top_weight": 0.9101971556805635,
+        "rows_over_99pct": 0.0,
+        "learned_component_mean_top_weight": 0.9982639540371586
+      }
+    }
+  },
+  "paired": {
+    "validation": {
+      "blend_minus_original": {
+        "winner_accuracy": 0.000572737686139748,
+        "win_log_loss": 0.009840261908246753
+      },
+      "unit": "game_id",
+      "unique_games": 1504,
+      "draws": 4000,
+      "confidence_level": 0.95,
+      "intervals": {
+        "accuracy": [
+          -0.011898692636973907,
+          0.013196018668915427
+        ],
+        "log_loss": [
+          -0.001008558847377972,
+          0.02043920275669733
+        ]
+      }
+    },
+    "test": {
+      "blend_minus_original": {
+        "winner_accuracy": -0.007909604519774011,
+        "win_log_loss": 0.007267435072609343
+      },
+      "unit": "game_id",
+      "unique_games": 1525,
+      "draws": 4000,
+      "confidence_level": 0.95,
+      "intervals": {
+        "accuracy": [
+          -0.02139699945153722,
+          0.005669095106828203
+        ],
+        "log_loss": [
+          -0.0025580234135692383,
+          0.01718815004291069
+        ]
+      }
+    },
+    "forward": {
+      "blend_minus_original": {
+        "winner_accuracy": 0.002331002331002331,
+        "win_log_loss": 0.0081481973726691
+      },
+      "unit": "game_id",
+      "unique_games": 286,
+      "draws": 4000,
+      "confidence_level": 0.95,
+      "intervals": {
+        "accuracy": [
+          -0.023310023310023312,
+          0.026806526806526808
+        ],
+        "log_loss": [
+          -0.008460355328766963,
+          0.02428568624382498
+        ]
+      }
+    }
+  },
+  "per_seed": {
+    "45": {
+      "original": {
+        "split_seed": 45,
+        "training_seed": 45,
+        "arm": "original",
+        "selected_epoch": 76,
+        "train": {
+          "winner_accuracy": 0.722411610012662,
+          "win_log_loss": 0.5043180893303696
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590
+        },
+        "validation": {
+          "winner_accuracy": 0.7319587628865979,
+          "win_log_loss": 0.4688688758888555
+        },
+        "test": {
+          "winner_accuracy": 0.7338983050847457,
+          "win_log_loss": 0.51755192581611
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50336,
+          "median_top_two_logit_gap": 872.614501953125,
+          "p90_top_two_logit_gap": 4230.69091796875,
+          "mean_top_weight": 0.9990845409204777,
+          "rows_over_99pct": 0.9945764462809917,
+          "player_appearances": 12584,
+          "no_incoming_weight": 3221
+        },
+        "forward": {
+          "winner_accuracy": 0.6678321678321678,
+          "win_log_loss": 0.5839290737306553
+        }
+      },
+      "overlap_10pct": {
+        "split_seed": 45,
+        "training_seed": 45,
+        "arm": "overlap_10pct",
+        "selected_epoch": 39,
+        "train": {
+          "winner_accuracy": 0.7214376156618292,
+          "win_log_loss": 0.5224181279477117
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590
+        },
+        "validation": {
+          "winner_accuracy": 0.7336769759450171,
+          "win_log_loss": 0.48386303779449813
+        },
+        "test": {
+          "winner_accuracy": 0.711864406779661,
+          "win_log_loss": 0.530369650633495
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50336,
+          "median_top_two_logit_gap": 367.77008056640625,
+          "p90_top_two_logit_gap": 1752.9063720703125,
+          "mean_top_weight": 0.9111653938238229,
+          "rows_over_99pct": 0.0,
+          "player_appearances": 12584,
+          "no_incoming_weight": 0,
+          "learned_component_mean_top_weight": 0.9983905693243784
+        },
+        "forward": {
+          "winner_accuracy": 0.6573426573426573,
+          "win_log_loss": 0.5881707105685533
+        }
+      }
+    },
+    "46": {
+      "original": {
+        "split_seed": 46,
+        "training_seed": 46,
+        "arm": "original",
+        "selected_epoch": 129,
+        "train": {
+          "winner_accuracy": 0.7352683354436544,
+          "win_log_loss": 0.49211486051053266
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590
+        },
+        "validation": {
+          "winner_accuracy": 0.7525773195876289,
+          "win_log_loss": 0.4569823405067948
+        },
+        "test": {
+          "winner_accuracy": 0.7322033898305085,
+          "win_log_loss": 0.47331269487780614
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50656,
+          "median_top_two_logit_gap": 2564.84375,
+          "p90_top_two_logit_gap": 11735.267578125,
+          "mean_top_weight": 0.9996779483936572,
+          "rows_over_99pct": 0.9973941882501579,
+          "player_appearances": 12664,
+          "no_incoming_weight": 4100
+        },
+        "forward": {
+          "winner_accuracy": 0.6678321678321678,
+          "win_log_loss": 0.5682961956775362
+        }
+      },
+      "overlap_10pct": {
+        "split_seed": 46,
+        "training_seed": 46,
+        "arm": "overlap_10pct",
+        "selected_epoch": 44,
+        "train": {
+          "winner_accuracy": 0.727378981201909,
+          "win_log_loss": 0.5120952793879509
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590
+        },
+        "validation": {
+          "winner_accuracy": 0.7439862542955327,
+          "win_log_loss": 0.4782320247007079
+        },
+        "test": {
+          "winner_accuracy": 0.7389830508474576,
+          "win_log_loss": 0.487566620022081
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50656,
+          "median_top_two_logit_gap": 474.7933349609375,
+          "p90_top_two_logit_gap": 2090.37255859375,
+          "mean_top_weight": 0.9102351198123506,
+          "rows_over_99pct": 0.0,
+          "player_appearances": 12664,
+          "no_incoming_weight": 0,
+          "learned_component_mean_top_weight": 0.9985644058362638
+        },
+        "forward": {
+          "winner_accuracy": 0.6678321678321678,
+          "win_log_loss": 0.5841464659298192
+        }
+      }
+    },
+    "47": {
+      "original": {
+        "split_seed": 47,
+        "training_seed": 47,
+        "arm": "original",
+        "selected_epoch": 37,
+        "train": {
+          "winner_accuracy": 0.7127690659394176,
+          "win_log_loss": 0.5207875218799323
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590
+        },
+        "validation": {
+          "winner_accuracy": 0.7439862542955327,
+          "win_log_loss": 0.49079821567585563
+        },
+        "test": {
+          "winner_accuracy": 0.7152542372881356,
+          "win_log_loss": 0.5313908170209962
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50600,
+          "median_top_two_logit_gap": 266.03253173828125,
+          "p90_top_two_logit_gap": 1343.857666015625,
+          "mean_top_weight": 0.9977024582964865,
+          "rows_over_99pct": 0.9840909090909091,
+          "player_appearances": 12650,
+          "no_incoming_weight": 1915
+        },
+        "forward": {
+          "winner_accuracy": 0.6363636363636364,
+          "win_log_loss": 0.584048367550443
+        }
+      },
+      "overlap_10pct": {
+        "split_seed": 47,
+        "training_seed": 47,
+        "arm": "overlap_10pct",
+        "selected_epoch": 52,
+        "train": {
+          "winner_accuracy": 0.7321515535209896,
+          "win_log_loss": 0.49594172454398566
+        },
+        "games": {
+          "train": 10267,
+          "validation": 582,
+          "test": 590
+        },
+        "validation": {
+          "winner_accuracy": 0.7525773195876289,
+          "win_log_loss": 0.4840751553010402
+        },
+        "test": {
+          "winner_accuracy": 0.7067796610169491,
+          "win_log_loss": 0.5261214722771644
+        },
+        "test_attention": {
+          "multi_key_head_rows": 50600,
+          "median_top_two_logit_gap": 356.01513671875,
+          "p90_top_two_logit_gap": 1685.3909912109375,
+          "mean_top_weight": 0.9091959630671461,
+          "rows_over_99pct": 0.0,
+          "player_appearances": 12650,
+          "no_incoming_weight": 0,
+          "learned_component_mean_top_weight": 0.9978372150365071
+        },
+        "forward": {
+          "winner_accuracy": 0.6538461538461539,
+          "win_log_loss": 0.5884010525782691
+        }
+      }
+    }
+  }
+}

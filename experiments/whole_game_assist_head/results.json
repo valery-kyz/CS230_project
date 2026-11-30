@@ -1,0 +1,1201 @@
+{
+  "selected_weight": 0.1,
+  "validation_candidates": {
+    "0.02": [
+      {
+        "seed": 45,
+        "weight": 0.02,
+        "selected_epoch": 78,
+        "training_assists": 505573,
+        "winner_accuracy": 0.7302405498281787,
+        "win_log_loss": 0.4520313489987347
+      },
+      {
+        "seed": 46,
+        "weight": 0.02,
+        "selected_epoch": 44,
+        "training_assists": 505936,
+        "winner_accuracy": 0.7491408934707904,
+        "win_log_loss": 0.4830289195643135
+      },
+      {
+        "seed": 47,
+        "weight": 0.02,
+        "selected_epoch": 52,
+        "training_assists": 505557,
+        "winner_accuracy": 0.7508591065292096,
+        "win_log_loss": 0.47736612328718164
+      }
+    ],
+    "0.1": [
+      {
+        "seed": 45,
+        "weight": 0.1,
+        "selected_epoch": 46,
+        "training_assists": 505573,
+        "winner_accuracy": 0.7577319587628866,
+        "win_log_loss": 0.4498619620213465
+      },
+      {
+        "seed": 46,
+        "weight": 0.1,
+        "selected_epoch": 48,
+        "training_assists": 505936,
+        "winner_accuracy": 0.7474226804123711,
+        "win_log_loss": 0.4726206063525554
+      },
+      {
+        "seed": 47,
+        "weight": 0.1,
+        "selected_epoch": 22,
+        "training_assists": 505557,
+        "winner_accuracy": 0.7457044673539519,
+        "win_log_loss": 0.4852439328783618
+      }
+    ]
+  },
+  "receiver_validation": {
+    "0.02": {
+      "45": {
+        "events": 30542,
+        "top1": 0.19648353087551568,
+        "log_loss": 2.165349579063657,
+        "mean_top_weight_labeled_rows": 0.36395808367341415
+      },
+      "46": {
+        "events": 30202,
+        "top1": 0.19435798953711675,
+        "log_loss": 2.1337378022477993,
+        "mean_top_weight_labeled_rows": 0.3388199096215356
+      },
+      "47": {
+        "events": 30632,
+        "top1": 0.19884434578218857,
+        "log_loss": 2.1367988607919775,
+        "mean_top_weight_labeled_rows": 0.3530958737135035
+      }
+    },
+    "0.1": {
+      "45": {
+        "events": 30542,
+        "top1": 0.2155392574160173,
+        "log_loss": 1.980490057969174,
+        "mean_top_weight_labeled_rows": 0.28997432825038827
+      },
+      "46": {
+        "events": 30202,
+        "top1": 0.20250314548705384,
+        "log_loss": 2.0129012191534907,
+        "mean_top_weight_labeled_rows": 0.2929200275962162
+      },
+      "47": {
+        "events": 30632,
+        "top1": 0.22074954296160879,
+        "log_loss": 1.9671984690911943,
+        "mean_top_weight_labeled_rows": 0.2827514770024571
+      }
+    }
+  },
+  "summary": {
+    "validation": {
+      "mean_win": {
+        "original": {
+          "winner_accuracy": 0.7428407789232532,
+          "win_log_loss": 0.47221647735716865
+        },
+        "model2": {
+          "winner_accuracy": 0.7502863688430699,
+          "win_log_loss": 0.4692421670840879
+        }
+      },
+      "mean_recipient": {
+        "shared_minutes": {
+          "top1": 0.23584511615011963,
+          "log_loss": 1.8990330624338465
+        },
+        "prior_pair_history": {
+          "top1": 0.20452671744586473,
+          "log_loss": 2.2135491194318
+        },
+        "original": {
+          "top1": 0.12608343547539835,
+          "log_loss": 9370.672204044136
+        },
+        "model2": {
+          "top1": 0.2129771493608825,
+          "log_loss": 1.9867469956724928
+        }
+      },
+      "model2_raw_heads": [
+        {
+          "events": 30458.666666666668,
+          "top1": 0.20059934311129454,
+          "log_loss": 2.0959010006687406,
+          "mean_top_weight_labeled_rows": 0.2627215781907324
+        },
+        {
+          "events": 30458.666666666668,
+          "top1": 0.10978662348453787,
+          "log_loss": 247.73614253181097,
+          "mean_top_weight_labeled_rows": 0.9804650055340294
+        },
+        {
+          "events": 30458.666666666668,
+          "top1": 0.09772121860761346,
+          "log_loss": 210.35741526539087,
+          "mean_top_weight_labeled_rows": 0.980068814244305
+        },
+        {
+          "events": 30458.666666666668,
+          "top1": 0.10129813243866555,
+          "log_loss": 291.1802600590166,
+          "mean_top_weight_labeled_rows": 0.9822103330903874
+        }
+      ],
+      "model2_minus_original": {
+        "winner_accuracy": 0.0074455899198167235,
+        "win_log_loss": -0.0029743102730807854
+      },
+      "paired_95pct": {
+        "unit": "game_id",
+        "unique_games": 1504,
+        "draws": 4000,
+        "confidence_level": 0.95,
+        "intervals": {
+          "accuracy": [
+            -0.008004917881401057,
+            0.023283219276977674
+          ],
+          "log_loss": [
+            -0.016349296538101667,
+            0.010854119999923719
+          ]
+        }
+      }
+    },
+    "test": {
+      "mean_win": {
+        "original": {
+          "winner_accuracy": 0.7271186440677967,
+          "win_log_loss": 0.5074184792383041
+        },
+        "model2": {
+          "winner_accuracy": 0.7084745762711865,
+          "win_log_loss": 0.5391619260260853
+        }
+      },
+      "mean_recipient": {
+        "shared_minutes": {
+          "top1": 0.2334574680149324,
+          "log_loss": 1.898268998790113
+        },
+        "prior_pair_history": {
+          "top1": 0.20763564205719257,
+          "log_loss": 2.209145561628234
+        },
+        "original": {
+          "top1": 0.12743285854082853,
+          "log_loss": 9276.750112462953
+        },
+        "model2": {
+          "top1": 0.21179732521474393,
+          "log_loss": 1.9857733607253067
+        }
+      },
+      "model2_raw_heads": [
+        {
+          "events": 30656.666666666668,
+          "top1": 0.19994125396328744,
+          "log_loss": 2.0931588910832915,
+          "mean_top_weight_labeled_rows": 0.26036404625997583
+        },
+        {
+          "events": 30656.666666666668,
+          "top1": 0.10757796045285765,
+          "log_loss": 243.6854414891785,
+          "mean_top_weight_labeled_rows": 0.9802152054035838
+        },
+        {
+          "events": 30656.666666666668,
+          "top1": 0.09397159827649537,
+          "log_loss": 211.04166169863166,
+          "mean_top_weight_labeled_rows": 0.9806486936976172
+        },
+        {
+          "events": 30656.666666666668,
+          "top1": 0.1000298319874972,
+          "log_loss": 291.761205503623,
+          "mean_top_weight_labeled_rows": 0.9827146367992693
+        }
+      ],
+      "model2_minus_original": {
+        "winner_accuracy": -0.01864406779661017,
+        "win_log_loss": 0.03174344678778116
+      },
+      "paired_95pct": {
+        "unit": "game_id",
+        "unique_games": 1525,
+        "draws": 4000,
+        "confidence_level": 0.95,
+        "intervals": {
+          "accuracy": [
+            -0.03422801671801591,
+            -0.003929991508679108
+          ],
+          "log_loss": [
+            0.015525521511366701,
+            0.047824417444961166
+          ]
+        }
+      }
+    },
+    "forward": {
+      "mean_win": {
+        "original": {
+          "winner_accuracy": 0.6573426573426574,
+          "win_log_loss": 0.5787578789862114
+        },
+        "model2": {
+          "winner_accuracy": 0.6480186480186481,
+          "win_log_loss": 0.5987215302290325
+        }
+      },
+      "mean_recipient": {
+        "shared_minutes": {
+          "top1": 0.23562183079797172,
+          "log_loss": 1.9335248310755724
+        },
+        "prior_pair_history": {
+          "top1": 0.19299328351570144,
+          "log_loss": 2.5100979226364264
+        },
+        "original": {
+          "top1": 0.12207543812828041,
+          "log_loss": 8506.03692493695
+        },
+        "model2": {
+          "top1": 0.200842155205646,
+          "log_loss": 2.0184938313072944
+        }
+      },
+      "model2_raw_heads": [
+        {
+          "events": 14988.0,
+          "top1": 0.176945259911633,
+          "log_loss": 2.1382623344212237,
+          "mean_top_weight_labeled_rows": 0.24267290241753092
+        },
+        {
+          "events": 14988.0,
+          "top1": 0.10230777214364084,
+          "log_loss": 228.27928494946298,
+          "mean_top_weight_labeled_rows": 0.9684080828232314
+        },
+        {
+          "events": 14988.0,
+          "top1": 0.093593393233105,
+          "log_loss": 180.6884771997122,
+          "mean_top_weight_labeled_rows": 0.9527910588092867
+        },
+        {
+          "events": 14988.0,
+          "top1": 0.09110992497701866,
+          "log_loss": 255.05864937243976,
+          "mean_top_weight_labeled_rows": 0.9626188033006106
+        }
+      ],
+      "model2_minus_original": {
+        "winner_accuracy": -0.009324009324009324,
+        "win_log_loss": 0.01996365124282099
+      },
+      "paired_95pct": {
+        "unit": "game_id",
+        "unique_games": 286,
+        "draws": 4000,
+        "confidence_level": 0.95,
+        "intervals": {
+          "accuracy": [
+            -0.038461538461538464,
+            0.019842657342657447
+          ],
+          "log_loss": [
+            -0.010722561861860568,
+            0.05173301750621868
+          ]
+        }
+      }
+    }
+  },
+  "per_seed": {
+    "45": {
+      "validation": {
+        "games": 582,
+        "official_assists": 30951,
+        "mapped_assists": 30542,
+        "labeled_assists": 30542,
+        "receivers": {
+          "shared_minutes": {
+            "events": 30542,
+            "top1": 0.23935618710846265,
+            "log_loss": 1.8930894025347274,
+            "mean_top_weight_labeled_rows": 0.21557486249565316
+          },
+          "prior_pair_history": {
+            "events": 30542,
+            "top1": 0.20335658001004084,
+            "log_loss": 2.2065244563445594,
+            "mean_top_weight_labeled_rows": 0.3350915078571528
+          },
+          "original": {
+            "events": 30542,
+            "top1": 0.08984349420470172,
+            "log_loss": 9805.40939625485,
+            "mean_top_weight_labeled_rows": 0.9994285394786446
+          },
+          "model2": {
+            "events": 30542,
+            "top1": 0.2155392574160173,
+            "log_loss": 1.980490057969174,
+            "mean_top_weight_labeled_rows": 0.28997432825038827
+          }
+        },
+        "win": {
+          "original": {
+            "winner_accuracy": 0.7319587628865979,
+            "win_log_loss": 0.4688688758888555
+          },
+          "model2": {
+            "winner_accuracy": 0.7577319587628866,
+            "win_log_loss": 0.4498619620213465
+          }
+        },
+        "all_heads": {
+          "original": [
+            {
+              "events": 30542,
+              "top1": 0.08846833868116037,
+              "log_loss": 9809.308126332937,
+              "mean_top_weight_labeled_rows": 0.9993622694819793
+            },
+            {
+              "events": 30542,
+              "top1": 0.10015716063126187,
+              "log_loss": 5557.771841103159,
+              "mean_top_weight_labeled_rows": 0.9995355321945641
+            },
+            {
+              "events": 30542,
+              "top1": 0.11996594852989326,
+              "log_loss": 6317.970629625921,
+              "mean_top_weight_labeled_rows": 0.9984715723380532
+            },
+            {
+              "events": 30542,
+              "top1": 0.10588697531268418,
+              "log_loss": 4132.598585195066,
+              "mean_top_weight_labeled_rows": 0.999004732767675
+            }
+          ],
+          "model2": [
+            {
+              "events": 30542,
+              "top1": 0.20624058673302337,
+              "log_loss": 2.0766439445800424,
+              "mean_top_weight_labeled_rows": 0.2642334983584448
+            },
+            {
+              "events": 30542,
+              "top1": 0.10749132342348242,
+              "log_loss": 225.02531694867037,
+              "mean_top_weight_labeled_rows": 0.9792962573117407
+            },
+            {
+              "events": 30542,
+              "top1": 0.09734136598782005,
+              "log_loss": 345.9636136714076,
+              "mean_top_weight_labeled_rows": 0.9871823734131223
+            },
+            {
+              "events": 30542,
+              "top1": 0.0900072031955995,
+              "log_loss": 462.6389906927355,
+              "mean_top_weight_labeled_rows": 0.9871815820613391
+            }
+          ]
+        }
+      },
+      "test": {
+        "games": 590,
+        "official_assists": 31007,
+        "mapped_assists": 30689,
+        "labeled_assists": 30689,
+        "receivers": {
+          "shared_minutes": {
+            "events": 30689,
+            "top1": 0.23319430414806608,
+            "log_loss": 1.8978092476963455,
+            "mean_top_weight_labeled_rows": 0.21520840586895693
+          },
+          "prior_pair_history": {
+            "events": 30689,
+            "top1": 0.20693082211867445,
+            "log_loss": 2.218623599774954,
+            "mean_top_weight_labeled_rows": 0.3370892625623292
+          },
+          "original": {
+            "events": 30689,
+            "top1": 0.0883052559549024,
+            "log_loss": 10101.809071071912,
+            "mean_top_weight_labeled_rows": 0.9996356787411487
+          },
+          "model2": {
+            "events": 30689,
+            "top1": 0.21053146078399426,
+            "log_loss": 1.9928741686163909,
+            "mean_top_weight_labeled_rows": 0.2869116872261715
+          }
+        },
+        "win": {
+          "original": {
+            "winner_accuracy": 0.7338983050847457,
+            "win_log_loss": 0.5175519258161099
+          },
+          "model2": {
+            "winner_accuracy": 0.7016949152542373,
+            "win_log_loss": 0.561010679601988
+          }
+        },
+        "all_heads": {
+          "original": [
+            {
+              "events": 30689,
+              "top1": 0.08644791293297273,
+              "log_loss": 10106.337216186688,
+              "mean_top_weight_labeled_rows": 0.9996206136878331
+            },
+            {
+              "events": 30689,
+              "top1": 0.09762455602984783,
+              "log_loss": 5716.2671752227525,
+              "mean_top_weight_labeled_rows": 0.9996410198036557
+            },
+            {
+              "events": 30689,
+              "top1": 0.1207272964254293,
+              "log_loss": 6370.276026038231,
+              "mean_top_weight_labeled_rows": 0.9985120213305667
+            },
+            {
+              "events": 30689,
+              "top1": 0.10831242464726774,
+              "log_loss": 4143.056350534528,
+              "mean_top_weight_labeled_rows": 0.9987635178899104
+            }
+          ],
+          "model2": [
+            {
+              "events": 30689,
+              "top1": 0.2013425005702369,
+              "log_loss": 2.0890068435789293,
+              "mean_top_weight_labeled_rows": 0.2613266969197646
+            },
+            {
+              "events": 30689,
+              "top1": 0.106259571833556,
+              "log_loss": 230.13650318432985,
+              "mean_top_weight_labeled_rows": 0.9799384492341
+            },
+            {
+              "events": 30689,
+              "top1": 0.09306266088826616,
+              "log_loss": 355.11651444260684,
+              "mean_top_weight_labeled_rows": 0.9880033568580572
+            },
+            {
+              "events": 30689,
+              "top1": 0.0877513115448532,
+              "log_loss": 477.764026023831,
+              "mean_top_weight_labeled_rows": 0.9889456882109556
+            }
+          ]
+        }
+      },
+      "forward": {
+        "games": 286,
+        "official_assists": 15076,
+        "mapped_assists": 14988,
+        "labeled_assists": 14988,
+        "receivers": {
+          "shared_minutes": {
+            "events": 14988,
+            "top1": 0.23562183079797172,
+            "log_loss": 1.9335248310755724,
+            "mean_top_weight_labeled_rows": 0.21017013846039329
+          },
+          "prior_pair_history": {
+            "events": 14988,
+            "top1": 0.19468908460101414,
+            "log_loss": 2.506905209405958,
+            "mean_top_weight_labeled_rows": 0.35931253710311584
+          },
+          "original": {
+            "events": 14988,
+            "top1": 0.09143981852148385,
+            "log_loss": 8575.552516466181,
+            "mean_top_weight_labeled_rows": 0.9945629983491129
+          },
+          "model2": {
+            "events": 14988,
+            "top1": 0.20076060848678942,
+            "log_loss": 2.016457432089445,
+            "mean_top_weight_labeled_rows": 0.27061499658933463
+          }
+        },
+        "win": {
+          "original": {
+            "winner_accuracy": 0.6678321678321678,
+            "win_log_loss": 0.5839290737306553
+          },
+          "model2": {
+            "winner_accuracy": 0.6398601398601399,
+            "win_log_loss": 0.6203597646919464
+          }
+        },
+        "all_heads": {
+          "original": [
+            {
+              "events": 14988,
+              "top1": 0.08942709723334225,
+              "log_loss": 8579.93573449958,
+              "mean_top_weight_labeled_rows": 0.9938185924901598
+            },
+            {
+              "events": 14988,
+              "top1": 0.09433102037185305,
+              "log_loss": 5233.528777429804,
+              "mean_top_weight_labeled_rows": 0.9939126466071496
+            },
+            {
+              "events": 14988,
+              "top1": 0.12396583933813718,
+              "log_loss": 5221.722978001335,
+              "mean_top_weight_labeled_rows": 0.9982156100034996
+            },
+            {
+              "events": 14988,
+              "top1": 0.11315719242060315,
+              "log_loss": 3385.7694531542966,
+              "mean_top_weight_labeled_rows": 0.9948615434008928
+            }
+          ],
+          "model2": [
+            {
+              "events": 14988,
+              "top1": 0.18220131660884265,
+              "log_loss": 2.127909837768674,
+              "mean_top_weight_labeled_rows": 0.24558570410115177
+            },
+            {
+              "events": 14988,
+              "top1": 0.09539854105506629,
+              "log_loss": 222.7001293449826,
+              "mean_top_weight_labeled_rows": 0.9700561948093712
+            },
+            {
+              "events": 14988,
+              "top1": 0.08768125611600391,
+              "log_loss": 300.29073464314615,
+              "mean_top_weight_labeled_rows": 0.9618313799166818
+            },
+            {
+              "events": 14988,
+              "top1": 0.08271061293479229,
+              "log_loss": 391.52997538030525,
+              "mean_top_weight_labeled_rows": 0.962816126639689
+            }
+          ]
+        }
+      }
+    },
+    "46": {
+      "validation": {
+        "games": 582,
+        "official_assists": 30572,
+        "mapped_assists": 30202,
+        "labeled_assists": 30202,
+        "receivers": {
+          "shared_minutes": {
+            "events": 30202,
+            "top1": 0.23233836611261946,
+            "log_loss": 1.899192254648038,
+            "mean_top_weight_labeled_rows": 0.2157726122026076
+          },
+          "prior_pair_history": {
+            "events": 30202,
+            "top1": 0.2044980464869876,
+            "log_loss": 2.2150832291244127,
+            "mean_top_weight_labeled_rows": 0.33644801673624225
+          },
+          "original": {
+            "events": 30202,
+            "top1": 0.12290576782994504,
+            "log_loss": 17511.03321249512,
+            "mean_top_weight_labeled_rows": 0.9997285710875368
+          },
+          "model2": {
+            "events": 30202,
+            "top1": 0.20250314548705384,
+            "log_loss": 2.0129012191534907,
+            "mean_top_weight_labeled_rows": 0.2929200275962162
+          }
+        },
+        "win": {
+          "original": {
+            "winner_accuracy": 0.7525773195876289,
+            "win_log_loss": 0.4569823405067948
+          },
+          "model2": {
+            "winner_accuracy": 0.7474226804123711,
+            "win_log_loss": 0.4726206063525554
+          }
+        },
+        "all_heads": {
+          "original": [
+            {
+              "events": 30202,
+              "top1": 0.11923051453546123,
+              "log_loss": 17536.968243002473,
+              "mean_top_weight_labeled_rows": 0.9996165564642778
+            },
+            {
+              "events": 30202,
+              "top1": 0.14326865770478775,
+              "log_loss": 13097.506554268644,
+              "mean_top_weight_labeled_rows": 0.9996904641817094
+            },
+            {
+              "events": 30202,
+              "top1": 0.12267399509966227,
+              "log_loss": 15504.583513914782,
+              "mean_top_weight_labeled_rows": 0.9996853294660049
+            },
+            {
+              "events": 30202,
+              "top1": 0.10741010529104032,
+              "log_loss": 14544.099045186063,
+              "mean_top_weight_labeled_rows": 0.999791112950687
+            }
+          ],
+          "model2": [
+            {
+              "events": 30202,
+              "top1": 0.18538507383616978,
+              "log_loss": 2.1377967647232006,
+              "mean_top_weight_labeled_rows": 0.26658794972845207
+            },
+            {
+              "events": 30202,
+              "top1": 0.13320309913250777,
+              "log_loss": 97.92770266275444,
+              "mean_top_weight_labeled_rows": 0.9770759076088362
+            },
+            {
+              "events": 30202,
+              "top1": 0.10797298192172704,
+              "log_loss": 151.75417737902242,
+              "mean_top_weight_labeled_rows": 0.9829046710524307
+            },
+            {
+              "events": 30202,
+              "top1": 0.12277332626978346,
+              "log_loss": 160.80130255893735,
+              "mean_top_weight_labeled_rows": 0.9823111013010654
+            }
+          ]
+        }
+      },
+      "test": {
+        "games": 590,
+        "official_assists": 31005,
+        "mapped_assists": 30666,
+        "labeled_assists": 30666,
+        "receivers": {
+          "shared_minutes": {
+            "events": 30666,
+            "top1": 0.2338039957390378,
+            "log_loss": 1.8938020811423941,
+            "mean_top_weight_labeled_rows": 0.2148938268270337
+          },
+          "prior_pair_history": {
+            "events": 30666,
+            "top1": 0.20665666644927067,
+            "log_loss": 2.2078318450648005,
+            "mean_top_weight_labeled_rows": 0.33354621301294757
+          },
+          "original": {
+            "events": 30666,
+            "top1": 0.12538316050348922,
+            "log_loss": 16785.366736501546,
+            "mean_top_weight_labeled_rows": 0.9996813730839562
+          },
+          "model2": {
+            "events": 30666,
+            "top1": 0.2030587621470032,
+            "log_loss": 2.005452285321797,
+            "mean_top_weight_labeled_rows": 0.2904383065705179
+          }
+        },
+        "win": {
+          "original": {
+            "winner_accuracy": 0.7322033898305085,
+            "win_log_loss": 0.47331269487780625
+          },
+          "model2": {
+            "winner_accuracy": 0.7271186440677966,
+            "win_log_loss": 0.50496036427271
+          }
+        },
+        "all_heads": {
+          "original": [
+            {
+              "events": 30666,
+              "top1": 0.12055696862975282,
+              "log_loss": 16816.451589159493,
+              "mean_top_weight_labeled_rows": 0.9995932517387893
+            },
+            {
+              "events": 30666,
+              "top1": 0.14116611230678927,
+              "log_loss": 12687.503690731717,
+              "mean_top_weight_labeled_rows": 0.9996766405136034
+            },
+            {
+              "events": 30666,
+              "top1": 0.11693732472445054,
+              "log_loss": 15247.185403504887,
+              "mean_top_weight_labeled_rows": 0.9995684516257376
+            },
+            {
+              "events": 30666,
+              "top1": 0.11126328833235505,
+              "log_loss": 14127.886753122808,
+              "mean_top_weight_labeled_rows": 0.999763058757495
+            }
+          ],
+          "model2": [
+            {
+              "events": 30666,
+              "top1": 0.18619969999347813,
+              "log_loss": 2.1263246860552845,
+              "mean_top_weight_labeled_rows": 0.26380131182803473
+            },
+            {
+              "events": 30666,
+              "top1": 0.13017674297267331,
+              "log_loss": 98.66712735931577,
+              "mean_top_weight_labeled_rows": 0.9760771441079938
+            },
+            {
+              "events": 30666,
+              "top1": 0.10376312528533228,
+              "log_loss": 145.24702971389456,
+              "mean_top_weight_labeled_rows": 0.9828573377263822
+            },
+            {
+              "events": 30666,
+              "top1": 0.1228722363529642,
+              "log_loss": 156.03699043793452,
+              "mean_top_weight_labeled_rows": 0.981253586063451
+            }
+          ]
+        }
+      },
+      "forward": {
+        "games": 286,
+        "official_assists": 15076,
+        "mapped_assists": 14988,
+        "labeled_assists": 14988,
+        "receivers": {
+          "shared_minutes": {
+            "events": 14988,
+            "top1": 0.23562183079797172,
+            "log_loss": 1.9335248310755724,
+            "mean_top_weight_labeled_rows": 0.21017013846039329
+          },
+          "prior_pair_history": {
+            "events": 14988,
+            "top1": 0.19283760341606618,
+            "log_loss": 2.5129630252368704,
+            "mean_top_weight_labeled_rows": 0.36214198159644573
+          },
+          "original": {
+            "events": 14988,
+            "top1": 0.11615959434214038,
+            "log_loss": 16162.329850731665,
+            "mean_top_weight_labeled_rows": 0.9977443401023508
+          },
+          "model2": {
+            "events": 14988,
+            "top1": 0.1890734810070278,
+            "log_loss": 2.0647477997830816,
+            "mean_top_weight_labeled_rows": 0.2669039759460915
+          }
+        },
+        "win": {
+          "original": {
+            "winner_accuracy": 0.6678321678321678,
+            "win_log_loss": 0.5682961956775363
+          },
+          "model2": {
+            "winner_accuracy": 0.6363636363636364,
+            "win_log_loss": 0.6093176983571261
+          }
+        },
+        "all_heads": {
+          "original": [
+            {
+              "events": 14988,
+              "top1": 0.11464727337425495,
+              "log_loss": 16180.131261722256,
+              "mean_top_weight_labeled_rows": 0.9972488842889066
+            },
+            {
+              "events": 14988,
+              "top1": 0.13541944666844585,
+              "log_loss": 11614.339382699858,
+              "mean_top_weight_labeled_rows": 0.9954803257501506
+            },
+            {
+              "events": 14988,
+              "top1": 0.11802775553776354,
+              "log_loss": 12598.716703549217,
+              "mean_top_weight_labeled_rows": 0.9985275330497694
+            },
+            {
+              "events": 14988,
+              "top1": 0.10257094564540521,
+              "log_loss": 12048.560256977995,
+              "mean_top_weight_labeled_rows": 0.995269440018111
+            }
+          ],
+          "model2": [
+            {
+              "events": 14988,
+              "top1": 0.1590049817631883,
+              "log_loss": 2.18992925635887,
+              "mean_top_weight_labeled_rows": 0.24293546224657891
+            },
+            {
+              "events": 14988,
+              "top1": 0.1291811226759185,
+              "log_loss": 82.3651713855719,
+              "mean_top_weight_labeled_rows": 0.9638942063291939
+            },
+            {
+              "events": 14988,
+              "top1": 0.10054710435014678,
+              "log_loss": 128.2101728321703,
+              "mean_top_weight_labeled_rows": 0.9425400943179748
+            },
+            {
+              "events": 14988,
+              "top1": 0.11064407081220533,
+              "log_loss": 143.2318723368106,
+              "mean_top_weight_labeled_rows": 0.9663264449210739
+            }
+          ]
+        }
+      }
+    },
+    "47": {
+      "validation": {
+        "games": 582,
+        "official_assists": 30988,
+        "mapped_assists": 30632,
+        "labeled_assists": 30632,
+        "receivers": {
+          "shared_minutes": {
+            "events": 30632,
+            "top1": 0.23580188473927047,
+            "log_loss": 1.904802301706041,
+            "mean_top_weight_labeled_rows": 0.21528589057608255
+          },
+          "prior_pair_history": {
+            "events": 30632,
+            "top1": 0.20572168538347696,
+            "log_loss": 2.219040568866189,
+            "mean_top_weight_labeled_rows": 0.3358278944978616
+          },
+          "original": {
+            "events": 30632,
+            "top1": 0.16534996082528075,
+            "log_loss": 911.1225010624131,
+            "mean_top_weight_labeled_rows": 0.9979277640786272
+          },
+          "model2": {
+            "events": 30632,
+            "top1": 0.22074954296160879,
+            "log_loss": 1.9671984690911943,
+            "mean_top_weight_labeled_rows": 0.2827514770024571
+          }
+        },
+        "win": {
+          "original": {
+            "winner_accuracy": 0.7439862542955327,
+            "win_log_loss": 0.49079821567585563
+          },
+          "model2": {
+            "winner_accuracy": 0.7457044673539519,
+            "win_log_loss": 0.4852439328783618
+          }
+        },
+        "all_heads": {
+          "original": [
+            {
+              "events": 30632,
+              "top1": 0.1306803342909376,
+              "log_loss": 1061.237989401273,
+              "mean_top_weight_labeled_rows": 0.9975516343786145
+            },
+            {
+              "events": 30632,
+              "top1": 0.09382345259858971,
+              "log_loss": 1027.8432422970257,
+              "mean_top_weight_labeled_rows": 0.9965100662200096
+            },
+            {
+              "events": 30632,
+              "top1": 0.0966636197440585,
+              "log_loss": 2820.750462487165,
+              "mean_top_weight_labeled_rows": 0.9978121535343376
+            },
+            {
+              "events": 30632,
+              "top1": 0.0930399582136328,
+              "log_loss": 3388.9755360680615,
+              "mean_top_weight_labeled_rows": 0.9986056501330597
+            }
+          ],
+          "model2": [
+            {
+              "events": 30632,
+              "top1": 0.21017236876469053,
+              "log_loss": 2.073262292702979,
+              "mean_top_weight_labeled_rows": 0.25734328648530025
+            },
+            {
+              "events": 30632,
+              "top1": 0.0886654478976234,
+              "log_loss": 420.2554079840081,
+              "mean_top_weight_labeled_rows": 0.985022851681511
+            },
+            {
+              "events": 30632,
+              "top1": 0.08784930791329329,
+              "log_loss": 133.35445474574266,
+              "mean_top_weight_labeled_rows": 0.9701193982673623
+            },
+            {
+              "events": 30632,
+              "top1": 0.09111386785061373,
+              "log_loss": 250.10048692537694,
+              "mean_top_weight_labeled_rows": 0.9771383159087577
+            }
+          ]
+        }
+      },
+      "test": {
+        "games": 590,
+        "official_assists": 31037,
+        "mapped_assists": 30615,
+        "labeled_assists": 30615,
+        "receivers": {
+          "shared_minutes": {
+            "events": 30615,
+            "top1": 0.2333741629919974,
+            "log_loss": 1.9032042200183203,
+            "mean_top_weight_labeled_rows": 0.21549343583230188
+          },
+          "prior_pair_history": {
+            "events": 30615,
+            "top1": 0.20932277206162556,
+            "log_loss": 2.2009605189840897,
+            "mean_top_weight_labeled_rows": 0.33247126988918174
+          },
+          "original": {
+            "events": 30615,
+            "top1": 0.16870814959986935,
+            "log_loss": 928.5720372214721,
+            "mean_top_weight_labeled_rows": 0.9977068969431535
+          },
+          "model2": {
+            "events": 30615,
+            "top1": 0.22181936959007023,
+            "log_loss": 1.9589436826248512,
+            "mean_top_weight_labeled_rows": 0.2814854900841793
+          }
+        },
+        "win": {
+          "original": {
+            "winner_accuracy": 0.7152542372881356,
+            "win_log_loss": 0.5313908170209962
+          },
+          "model2": {
+            "winner_accuracy": 0.6966101694915254,
+            "win_log_loss": 0.5515147342035579
+          }
+        },
+        "all_heads": {
+          "original": [
+            {
+              "events": 30615,
+              "top1": 0.13575044912624532,
+              "log_loss": 1075.043335978949,
+              "mean_top_weight_labeled_rows": 0.9974445764132284
+            },
+            {
+              "events": 30615,
+              "top1": 0.0967172954434101,
+              "log_loss": 1058.4701627573013,
+              "mean_top_weight_labeled_rows": 0.9967392548322038
+            },
+            {
+              "events": 30615,
+              "top1": 0.09495345418912297,
+              "log_loss": 2777.246110261984,
+              "mean_top_weight_labeled_rows": 0.9976806711898043
+            },
+            {
+              "events": 30615,
+              "top1": 0.09224236485382982,
+              "log_loss": 3388.5634299167236,
+              "mean_top_weight_labeled_rows": 0.9986525087396645
+            }
+          ],
+          "model2": [
+            {
+              "events": 30615,
+              "top1": 0.2122815613261473,
+              "log_loss": 2.0641451436156606,
+              "mean_top_weight_labeled_rows": 0.25596413003212803
+            },
+            {
+              "events": 30615,
+              "top1": 0.08629756655234362,
+              "log_loss": 402.2526939238898,
+              "mean_top_weight_labeled_rows": 0.9846300228686573
+            },
+            {
+              "events": 30615,
+              "top1": 0.08508900865588764,
+              "log_loss": 132.76144093939362,
+              "mean_top_weight_labeled_rows": 0.9710853865084123
+            },
+            {
+              "events": 30615,
+              "top1": 0.08946594806467419,
+              "log_loss": 241.48260004910352,
+              "mean_top_weight_labeled_rows": 0.9779446361234011
+            }
+          ]
+        }
+      },
+      "forward": {
+        "games": 286,
+        "official_assists": 15076,
+        "mapped_assists": 14988,
+        "labeled_assists": 14988,
+        "receivers": {
+          "shared_minutes": {
+            "events": 14988,
+            "top1": 0.23562183079797172,
+            "log_loss": 1.9335248310755724,
+            "mean_top_weight_labeled_rows": 0.21017013846039329
+          },
+          "prior_pair_history": {
+            "events": 14988,
+            "top1": 0.191453162530024,
+            "log_loss": 2.510425533266451,
+            "mean_top_weight_labeled_rows": 0.3594068785110745
+          },
+          "original": {
+            "events": 14988,
+            "top1": 0.15862690152121697,
+            "log_loss": 780.2284076130054,
+            "mean_top_weight_labeled_rows": 0.9905683840719767
+          },
+          "model2": {
+            "events": 14988,
+            "top1": 0.2126923761231207,
+            "log_loss": 1.9742762620493564,
+            "mean_top_weight_labeled_rows": 0.26464150973487005
+          }
+        },
+        "win": {
+          "original": {
+            "winner_accuracy": 0.6363636363636364,
+            "win_log_loss": 0.584048367550443
+          },
+          "model2": {
+            "winner_accuracy": 0.6678321678321678,
+            "win_log_loss": 0.566487127638025
+          }
+        },
+        "all_heads": {
+          "original": [
+            {
+              "events": 14988,
+              "top1": 0.13534160661862824,
+              "log_loss": 912.1965649349223,
+              "mean_top_weight_labeled_rows": 0.9918072740925197
+            },
+            {
+              "events": 14988,
+              "top1": 0.09526510096966462,
+              "log_loss": 791.4637544967243,
+              "mean_top_weight_labeled_rows": 0.9905116808919242
+            },
+            {
+              "events": 14988,
+              "top1": 0.09768926252112801,
+              "log_loss": 2513.2231480979467,
+              "mean_top_weight_labeled_rows": 0.9917967659802162
+            },
+            {
+              "events": 14988,
+              "top1": 0.09659950182368116,
+              "log_loss": 3045.735838601111,
+              "mean_top_weight_labeled_rows": 0.9910043164873562
+            }
+          ],
+          "model2": [
+            {
+              "events": 14988,
+              "top1": 0.18962948136286806,
+              "log_loss": 2.096947909136126,
+              "mean_top_weight_labeled_rows": 0.2394975409048621
+            },
+            {
+              "events": 14988,
+              "top1": 0.08234365269993774,
+              "log_loss": 379.77255411783443,
+              "mean_top_weight_labeled_rows": 0.9712738473311292
+            },
+            {
+              "events": 14988,
+              "top1": 0.09255181923316431,
+              "log_loss": 113.56452412382009,
+              "mean_top_weight_labeled_rows": 0.9540017021932035
+            },
+            {
+              "events": 14988,
+              "top1": 0.07997509118405836,
+              "log_loss": 230.41410040020344,
+              "mean_top_weight_labeled_rows": 0.9587138383410687
+            }
+          ]
+        }
+      }
+    }
+  }
+}

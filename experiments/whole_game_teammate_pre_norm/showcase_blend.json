@@ -1,0 +1,243 @@
+{
+  "model": "ridge_coplay_attention",
+  "checkpoint": "Epoch 37 / 067d4b69f010",
+  "sha256": "067d4b69f0108ea41eb8ca0869ac49075ac24887b208f89240f065264de8c2da",
+  "sets": {
+    "validation": {
+      "0.0": {
+        "predictions": 582,
+        "unique_games": 582,
+        "accuracy": 0.7130584192439863,
+        "log_loss": 0.5063456640814602,
+        "correct_to_wrong": 0,
+        "wrong_to_correct": 0,
+        "mean_absolute_probability_change": 0.0,
+        "mean_top_weight": 0.9981437499028046,
+        "rows_over_99pct": 0.9883225909127079,
+        "no_incoming_weight": 2173,
+        "received_1pct_from_another_player": 7385,
+        "player_appearances": 12567
+      },
+      "0.05": {
+        "predictions": 582,
+        "unique_games": 582,
+        "accuracy": 0.7130584192439863,
+        "log_loss": 0.5059016357700822,
+        "correct_to_wrong": 0,
+        "wrong_to_correct": 0,
+        "mean_absolute_probability_change": 0.0036113637484585354,
+        "mean_top_weight": 0.95387632054155,
+        "rows_over_99pct": 0.0,
+        "no_incoming_weight": 0,
+        "received_1pct_from_another_player": 8871,
+        "player_appearances": 12567,
+        "change_from_original": {
+          "accuracy": 0.0,
+          "log_loss": -0.0004440283113779846
+        },
+        "paired_bootstrap": {
+          "unit": "game_id",
+          "unique_games": 582,
+          "draws": 4000,
+          "confidence_level": 0.95,
+          "intervals": {
+            "accuracy": [
+              0.0,
+              0.0
+            ],
+            "log_loss": [
+              -0.0015863768957910392,
+              0.0008051596477645488
+            ]
+          }
+        }
+      }
+    },
+    "test": {
+      "0.0": {
+        "predictions": 590,
+        "unique_games": 590,
+        "accuracy": 0.7237288135593221,
+        "log_loss": 0.5254740160987956,
+        "correct_to_wrong": 0,
+        "wrong_to_correct": 0,
+        "mean_absolute_probability_change": 0.0,
+        "mean_top_weight": 0.9978355010677107,
+        "rows_over_99pct": 0.9867397173257106,
+        "no_incoming_weight": 2216,
+        "received_1pct_from_another_player": 7426,
+        "player_appearances": 12594
+      },
+      "0.05": {
+        "predictions": 590,
+        "unique_games": 590,
+        "accuracy": 0.7271186440677966,
+        "log_loss": 0.5263878329787616,
+        "correct_to_wrong": 0,
+        "wrong_to_correct": 2,
+        "mean_absolute_probability_change": 0.0032899896596478386,
+        "mean_top_weight": 0.9536259662054097,
+        "rows_over_99pct": 0.0,
+        "no_incoming_weight": 0,
+        "received_1pct_from_another_player": 8893,
+        "player_appearances": 12594,
+        "change_from_original": {
+          "accuracy": 0.003389830508474576,
+          "log_loss": 0.0009138168799658438
+        },
+        "paired_bootstrap": {
+          "unit": "game_id",
+          "unique_games": 590,
+          "draws": 4000,
+          "confidence_level": 0.95,
+          "intervals": {
+            "accuracy": [
+              0.0,
+              0.00847457627118644
+            ],
+            "log_loss": [
+              -0.0004090888256540138,
+              0.002463472894235393
+            ]
+          }
+        }
+      }
+    },
+    "forward": {
+      "0.0": {
+        "predictions": 286,
+        "unique_games": 286,
+        "accuracy": 0.6748251748251748,
+        "log_loss": 0.5676937240549965,
+        "correct_to_wrong": 0,
+        "wrong_to_correct": 0,
+        "mean_absolute_probability_change": 0.0,
+        "mean_top_weight": 0.9827226936038559,
+        "rows_over_99pct": 0.9344107955437,
+        "no_incoming_weight": 365,
+        "received_1pct_from_another_player": 4128,
+        "player_appearances": 6373
+      },
+      "0.05": {
+        "predictions": 286,
+        "unique_games": 286,
+        "accuracy": 0.6713286713286714,
+        "log_loss": 0.5670629354799038,
+        "correct_to_wrong": 1,
+        "wrong_to_correct": 0,
+        "mean_absolute_probability_change": 0.0034135608083101726,
+        "mean_top_weight": 0.9390168073280966,
+        "rows_over_99pct": 0.0,
+        "no_incoming_weight": 0,
+        "received_1pct_from_another_player": 4711,
+        "player_appearances": 6373,
+        "change_from_original": {
+          "accuracy": -0.0034965034965034965,
+          "log_loss": -0.0006307885750926054
+        },
+        "paired_bootstrap": {
+          "unit": "game_id",
+          "unique_games": 286,
+          "draws": 4000,
+          "confidence_level": 0.95,
+          "intervals": {
+            "accuracy": [
+              -0.01048951048951049,
+              0.0
+            ],
+            "log_loss": [
+              -0.0021154989373685616,
+              0.001031650968895387
+            ]
+          }
+        }
+      }
+    },
+    "train": {
+      "0.0": {
+        "predictions": 10267,
+        "unique_games": 10267,
+        "accuracy": 0.7249439953248271,
+        "log_loss": 0.5090346439241942,
+        "correct_to_wrong": 0,
+        "wrong_to_correct": 0,
+        "mean_absolute_probability_change": 0.0,
+        "mean_top_weight": 0.9978025883289376,
+        "rows_over_99pct": 0.9858000311207118,
+        "no_incoming_weight": 35169,
+        "received_1pct_from_another_player": 131867,
+        "player_appearances": 218504
+      },
+      "0.05": {
+        "predictions": 10267,
+        "unique_games": 10267,
+        "accuracy": 0.7261127885458264,
+        "log_loss": 0.5083623170988597,
+        "correct_to_wrong": 19,
+        "wrong_to_correct": 31,
+        "mean_absolute_probability_change": 0.0035465694956201086,
+        "mean_top_weight": 0.9535446562553831,
+        "rows_over_99pct": 0.0,
+        "no_incoming_weight": 0,
+        "received_1pct_from_another_player": 158250,
+        "player_appearances": 218504,
+        "change_from_original": {
+          "accuracy": 0.0011687932209993182,
+          "log_loss": -0.0006723268253345105
+        },
+        "paired_bootstrap": {
+          "unit": "game_id",
+          "unique_games": 10267,
+          "draws": 4000,
+          "confidence_level": 0.95,
+          "intervals": {
+            "accuracy": [
+              -0.00019479887016655303,
+              0.0025323853121651894
+            ],
+            "log_loss": [
+              -0.0009104886384082446,
+              -0.0004197751050617233
+            ]
+          }
+        }
+      }
+    }
+  },
+  "historical_test_by_season": {
+    "2023-24": {
+      "games": 189,
+      "original": {
+        "accuracy": 0.7619047619047619,
+        "log_loss": 0.4939491030460005
+      },
+      "blend": {
+        "accuracy": 0.7619047619047619,
+        "log_loss": 0.49265516179937435
+      }
+    },
+    "2024-25": {
+      "games": 198,
+      "original": {
+        "accuracy": 0.6717171717171717,
+        "log_loss": 0.5100897220915447
+      },
+      "blend": {
+        "accuracy": 0.6717171717171717,
+        "log_loss": 0.5124632456974566
+      }
+    },
+    "2025-26": {
+      "games": 203,
+      "original": {
+        "accuracy": 0.7389162561576355,
+        "log_loss": 0.5698301677264507
+      },
+      "blend": {
+        "accuracy": 0.7487684729064039,
+        "log_loss": 0.5713757301935524
+      }
+    }
+  },
+  "forward_minutes_with_previous_season_profile": 0.9070032462181293
+}
