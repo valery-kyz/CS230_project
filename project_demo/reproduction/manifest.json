@@ -603,5 +603,6 @@
   },
   "examples": "examples",
   "answers": "examples/answers.csv",
-  "input_note": "Prepared player vectors; court minutes and co-play are observed game totals."
+  "input_note": "Prepared player vectors; court minutes and co-play are observed game totals.",
+  "examples_fold": "2026-27"
 }

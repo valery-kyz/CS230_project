@@ -1,6 +1,7 @@
 """Replay the final report's saved Ridge and five-fit attention models."""
 
 import argparse
+import csv
 import json
 from pathlib import Path
 
@@ -137,6 +138,17 @@ def predict(bundle, manifest, fold_name, path):
             "predicted_winner": "home" if probability > 0.5 else "away"}
 
 
+def example_for_game(bundle, manifest, game_id):
+    with (bundle / manifest["answers"]).open(newline="") as stream:
+        matches = [row for row in csv.DictReader(stream) if row["game_id"] == game_id]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one prepared example for game ID {game_id}; found {len(matches)}")
+    row = matches[0]
+    return bundle / manifest["examples"] / row["file"], {
+        key: row[key] for key in ("game_id", "date", "matchup")
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -144,15 +156,25 @@ def main(argv=None):
         command = commands.add_parser(name)
         command.add_argument("--bundle", type=Path, required=True)
         if name == "predict":
-            command.add_argument("--fold", required=True)
-            command.add_argument("--input", type=Path, required=True)
+            command.add_argument("--fold", help="Checkpoint fold (defaults to the examples fold)")
+            source = command.add_mutually_exclusive_group(required=True)
+            source.add_argument("--input", type=Path, help="One prepared feature-vector file")
+            source.add_argument("--game-id", help="Look up one of the 100 prepared examples")
     args = parser.parse_args(argv)
     try:
         manifest = json.loads((args.bundle / "manifest.json").read_text())
-        result = (predict(args.bundle, manifest, args.fold, args.input)
-                  if args.command == "predict" else evaluate(args.bundle, manifest))
+        if args.command == "predict":
+            fold = args.fold or manifest["examples_fold"]
+            path, description = args.input, {}
+            if args.game_id is not None:
+                if fold != manifest["examples_fold"]:
+                    raise ValueError("Prepared examples must use their original checkpoint fold")
+                path, description = example_for_game(args.bundle, manifest, args.game_id)
+            result = {**description, **predict(args.bundle, manifest, fold, path)}
+        else:
+            result = evaluate(args.bundle, manifest)
         print(json.dumps(result, indent=2, allow_nan=False))
-    except (KeyError, OSError, TypeError, ValueError) as error:
+    except (csv.Error, KeyError, OSError, TypeError, ValueError) as error:
         parser.error(str(error))
 
 

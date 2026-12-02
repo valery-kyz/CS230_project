@@ -137,23 +137,33 @@ def export_next_seasons(source, output, folds, input_shapes):
         folds[season]["next_label"] = next_label
 
 
-def export_examples(output, panel, input_shapes):
-    """Write 100 outcome-free game files and a separate answer key."""
+def export_examples(output, panel, input_shapes, source):
+    """Write 100 outcome-free game files and a short game index."""
     if len(panel["game_id"]) < 100:
         raise ValueError("The final opening needs at least 100 held-out games")
+    games = pd.read_parquet(
+        source / "project/data/raw_2026_27/boxscores/player_game_games.parquet",
+        columns=("game_id", "game_date", "home_team_abbr", "away_team_abbr",
+                 "pbp_final_home", "pbp_final_away"),
+    ).set_index("game_id", verify_integrity=True)
     folder = output / "examples"
     folder.mkdir()
     with (folder / "answers.csv").open("w", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
-        writer.writerow(("file", "game_id", "margin", "home_win"))
+        writer.writerow(("file", "game_id", "date", "matchup", "margin", "home_win"))
         for index in range(100):
             filename = f"{index + 1:03d}.npz"
+            game_id = str(panel["game_id"][index])
+            game = games.loc[game_id]
+            if game.pbp_final_home - game.pbp_final_away != panel["margin"][index]:
+                raise ValueError(f"Game index and model inputs differ for {game_id}")
             values = {name: panel[name][index] for name in ATTENTION_INPUTS}
             for name, value in values.items():
                 if value.shape != tuple(input_shapes[name]):
                     raise ValueError(f"Invalid example shape for {name}")
             np.savez_compressed(folder / filename, **values)
-            writer.writerow((filename, str(panel["game_id"][index]),
+            writer.writerow((filename, game_id, pd.Timestamp(game.game_date).date().isoformat(),
+                             f"{game.away_team_abbr} at {game.home_team_abbr}",
                              panel["margin"][index].item(),
                              int(panel["home_win"][index])))
     return relative(folder, output)
@@ -220,9 +230,9 @@ def export(source, output):
         # The archived opening helper resolves one raw snapshot from the repo root.
         with chdir(source):
             export_next_seasons(source, work, folds, input_shapes)
-        examples = export_examples(work, final_panel, input_shapes)
+        examples = export_examples(work, final_panel, input_shapes, source)
         manifest = {"input_shapes": input_shapes, "feature_names": feature_names,
-                    "folds": folds, "examples": examples,
+                    "folds": folds, "examples": examples, "examples_fold": FINAL,
                     "answers": f"{examples}/answers.csv",
                     "input_note": "Prepared player vectors; court minutes and co-play are observed game totals."}
         (work / "manifest.json").write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n")

@@ -29,14 +29,17 @@ reproduces Table 3. The ensemble's strict accuracy and log loss are 74.48%/.4901
 for late seasons, 67.13%/.5579 for the January fold, and 69.83%/.5294,
 70.25%/.5435, and 66.78%/.5565 for the three next-season openings.
 
-To inspect one of 100 held-out 2026–27 games, run:
+Find a date, matchup, and game ID in
+[`reproduction/examples/answers.csv`](reproduction/examples/answers.csv). To
+score that held-out game, run:
 
 ```bash
 python -m nba_lineup_demo.report_replay predict \
-  --bundle reproduction --fold 2026-27 --input reproduction/examples/001.npz
+  --bundle reproduction --game-id 0022600001
 ```
 
-The same `predict` command accepts a new `.npz` file containing `home`, `away`,
+For a new game, use `--input path/to/game.npz` instead of `--game-id`. The file
+must contain `home`, `away`,
 `home_weights`, `away_weights`, `home_coplay`, `away_coplay`, and `cross_coplay`.
 Player arrays are normalized `(15, 507)` feature vectors; weights are 15
 minute shares per team; co-play arrays are `(15, 15)` projected shared seconds.
