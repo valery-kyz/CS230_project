@@ -6,7 +6,7 @@ import logging
 from pathlib import Path
 import sys
 
-from . import MODEL_IDS
+from . import MODEL_IDS, configure_demo_threads
 from .seasons import COMPARISON_TIMINGS, DEMO_PROFILE_TIMING, DEMO_TRAINING_SEASONS, TRAINING_WINDOWS
 
 RAW_DIR = Path("data/raw_9seasons")
@@ -74,6 +74,8 @@ def _parser():
 def main(argv=None):
     args = _parser().parse_args(argv)
     try:
+        if args.command in ("evaluate", "inspect", "predict"):
+            configure_demo_threads()
         match args.command:
             case "download":
                 from .download import acquire

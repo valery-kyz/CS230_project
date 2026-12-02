@@ -4,9 +4,11 @@
 !/README.md
 !/requirements.txt
 !/project/
-!/experiments/
 !/project_demo
 */project_requirements
+
+# Keep local experiment runs and source out of version control.
+/experiments/
 
 # Generated data artifacts, at any directory depth.
 *.parquet

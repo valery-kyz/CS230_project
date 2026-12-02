@@ -13,59 +13,61 @@ FOLDS = 5
 
 def roster_difference(inputs):
     """Return minute-weighted home profiles minus away profiles."""
-    home = np.einsum("bp,bpf->bf", inputs["home_weights"], inputs["home"], dtype=np.float64)
-    away = np.einsum("bp,bpf->bf", inputs["away_weights"], inputs["away"], dtype=np.float64)
-    return home - away
+    home_team_profile = np.einsum("bp,bpf->bf", inputs["home_weights"], inputs["home"], dtype=np.float64)
+    away_team_profile = np.einsum("bp,bpf->bf", inputs["away_weights"], inputs["away"], dtype=np.float64)
+    return home_team_profile - away_team_profile
 
 
 def fit_ridge(design, margins, penalty=RIDGE_PENALTY):
     """Minimize mean squared margin error plus the squared-coefficient penalty."""
-    design = np.asarray(design, dtype=np.float64)
-    margins = np.asarray(margins, dtype=np.float64).reshape(-1)
-    mean_design = design.mean(axis=0)
-    mean_margin = margins.mean()
-    centered = design - mean_design
-    gram = centered.T @ centered / len(margins)
-    right = centered.T @ (margins - mean_margin) / len(margins)
-    coefficients = np.linalg.solve(gram + penalty * np.eye(design.shape[1]), right)
-    return coefficients, float(mean_margin - mean_design @ coefficients)
+    roster_differences = np.asarray(design, dtype=np.float64)
+    game_margins = np.asarray(margins, dtype=np.float64).reshape(-1)
+    mean_roster_difference = roster_differences.mean(axis=0)
+    mean_game_margin = game_margins.mean()
+    centered_features = roster_differences - mean_roster_difference
+    feature_gram = centered_features.T @ centered_features / len(game_margins)
+    feature_margin_covariance = centered_features.T @ (game_margins - mean_game_margin) / len(game_margins)
+    coefficients = np.linalg.solve(
+        feature_gram + penalty * np.eye(roster_differences.shape[1]), feature_margin_covariance
+    )
+    return coefficients, float(mean_game_margin - mean_roster_difference @ coefficients)
 
 
 def crossfit_ridge(design, margins, seed=42):
     """Score each training game with a ridge fit from the other four folds."""
-    margins = np.asarray(margins, dtype=np.float64).reshape(-1)
-    if len(margins) < FOLDS:
+    game_margins = np.asarray(margins, dtype=np.float64).reshape(-1)
+    if len(game_margins) < FOLDS:
         raise ValueError("Ridge calibration requires at least five training games")
 
-    order = np.random.default_rng(seed).permutation(len(margins))
-    scores = np.empty(len(margins), dtype=np.float64)
-    fold_ids = np.empty(len(margins), dtype=np.int64)
-    for fold, held_out in enumerate(np.array_split(order, FOLDS)):
-        train = np.setdiff1d(order, held_out)
-        coefficients, intercept = fit_ridge(design[train], margins[train])
-        scores[held_out] = design[held_out] @ coefficients + intercept
-        fold_ids[held_out] = fold
-    return scores, fold_ids
+    shuffled_game_indices = np.random.default_rng(seed).permutation(len(game_margins))
+    out_of_fold_margins = np.empty(len(game_margins), dtype=np.float64)
+    fold_ids = np.empty(len(game_margins), dtype=np.int64)
+    for fold, held_out_games in enumerate(np.array_split(shuffled_game_indices, FOLDS)):
+        fit_games = np.setdiff1d(shuffled_game_indices, held_out_games)
+        coefficients, intercept = fit_ridge(design[fit_games], game_margins[fit_games])
+        out_of_fold_margins[held_out_games] = design[held_out_games] @ coefficients + intercept
+        fold_ids[held_out_games] = fold
+    return out_of_fold_margins, fold_ids
 
 
 def fit_probability_scale(margins, winners):
     """Find the positive slope minimizing win log loss with zero intercept."""
-    margins = np.asarray(margins, dtype=np.float64).reshape(-1)
-    winners = np.asarray(winners, dtype=np.float64).reshape(-1)
+    predicted_margins = np.asarray(margins, dtype=np.float64).reshape(-1)
+    home_wins = np.asarray(winners, dtype=np.float64).reshape(-1)
 
-    def derivative(scale):
-        probability = np.exp(-np.logaddexp(0, -scale * margins))
-        return np.mean(margins * (probability - winners))
+    def log_loss_derivative(scale):
+        home_win_probability = np.exp(-np.logaddexp(0, -scale * predicted_margins))
+        return np.mean(predicted_margins * (home_win_probability - home_wins))
 
-    spread = margins.std()
-    if not np.isfinite(spread) or spread <= 0:
+    margin_std = predicted_margins.std()
+    if not np.isfinite(margin_std) or margin_std <= 0:
         raise ValueError("Ridge calibration requires varying finite out-of-fold margins")
-    low, high = 0.0, 100.0 / spread
-    if not (derivative(low) < 0 < derivative(high)):
+    low, high = 0.0, 100.0 / margin_std
+    if not (log_loss_derivative(low) < 0 < log_loss_derivative(high)):
         raise ValueError("Training data has no finite positive ridge probability scale")
     for _ in range(60):
         midpoint = (low + high) / 2
-        if derivative(midpoint) > 0:
+        if log_loss_derivative(midpoint) > 0:
             high = midpoint
         else:
             low = midpoint
@@ -90,10 +92,10 @@ class FrozenRidge(keras.layers.Layer):
         super().build(input_shape)
 
     def call(self, inputs):
-        home = ops.einsum("bp,bpf->bf", inputs["home_weights"], inputs["home"])
-        away = ops.einsum("bp,bpf->bf", inputs["away_weights"], inputs["away"])
-        margin = ops.matmul(home - away, self.coefficients) + self.intercept
-        return margin, self.scale * margin
+        home_team_profile = ops.einsum("bp,bpf->bf", inputs["home_weights"], inputs["home"])
+        away_team_profile = ops.einsum("bp,bpf->bf", inputs["away_weights"], inputs["away"])
+        predicted_margin = ops.matmul(home_team_profile - away_team_profile, self.coefficients) + self.intercept
+        return predicted_margin, self.scale * predicted_margin
 
 
 def roster_inputs(roster_width):
@@ -109,11 +111,11 @@ def roster_inputs(roster_width):
 def build_ridge(roster_width, coefficients, intercept, scale):
     """Build the standalone ridge model using the fitted training values."""
     inputs = roster_inputs(roster_width)
-    layer = FrozenRidge(name="frozen_ridge")
-    margin, logit = layer(inputs)
-    layer.set_weights([
+    ridge_scorer = FrozenRidge(name="frozen_ridge")
+    predicted_margin, home_win_logit = ridge_scorer(inputs)
+    ridge_scorer.set_weights([
         np.asarray(coefficients, dtype=np.float64).reshape(FEATURE_COUNT, 1),
         np.asarray(intercept, dtype=np.float64),
         np.asarray(scale, dtype=np.float64),
     ])
-    return keras.Model(inputs, {"margin": margin, "logit": logit}, name="ridge")
+    return keras.Model(inputs, {"margin": predicted_margin, "logit": home_win_logit}, name="ridge")

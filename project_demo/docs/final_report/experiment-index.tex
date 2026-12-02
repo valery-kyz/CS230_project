@@ -1,0 +1,32 @@
+\subsection{Experiments}
+\label{app:experiments}
+
+\subsubsection*{Model architecture}
+
+\textbf{Ridge and attention.} On six-season shuffled tests with final-season profiles, ridge picked 70.90\% of winners and standalone co-play attention picked 73.16\%. On the later same-season tests, Ridge plus a five-fit attention correction had .4901 log loss versus .5143 for a standalone ensemble, supporting the hybrid.
+
+\textbf{Pair playing time.} On matched shuffled games with season-end profiles, adding actual co-play minutes raised attention accuracy from 69.38\% to 73.16\%. I retained the teammate and opponent co-play matrices.
+
+\textbf{Teammate and opponent blocks.} On matched shuffled tests, teammate attention followed by opponent attention gave .5136 log loss versus .5790 for parallel blocks. I kept the sequential order so opponent attention could use the updated teammate information.
+
+\pagebreak
+
+\textbf{Frozen Ridge.} On 589 chronological games with final-season profiles, frozen Ridge gave .4123 log loss versus .4215 when trained jointly with attention. I kept Ridge fixed because the joint fit did not improve this test.
+
+\textbf{Player identity.} Adding player IDs to standalone attention changed chronological test loss by $-0.0004$, with a confidence interval including zero. I retained player profiles without a separate ID parameter for each player.
+
+\textbf{Assist supervision.} An extra loss trained one head to identify assist recipients. On historical tests, its top-choice rate rose from 12.74\% to 21.18\%, but winner log loss increased from .5074 to .5392; I kept the winner-only objective.
+
+\subsubsection*{Attention and training choices}
+
+\textbf{Wider heads.} Four 32-dimensional heads picked two more winners than four 8-dimensional heads on 286 opening games, with nearly identical loss (.5821 versus .5819). The wider heads did not provide a clear improvement, so I kept the smaller model.
+
+\textbf{Deeper projections and tanh.} I tested two-layer query, key and value projections with ReLU and tanh. The query-plus-tanh model picked 197 winners versus 185 for the original on the 2026--27 opening, but had higher loss (.5925 versus .5830) and higher mean loss across three earlier openings (.5584 versus .5418). I kept the original for its lower loss.
+
+\textbf{Normalizing queries and keys.} Normalization reduced the mean largest teammate weight from 99.84\% to 46.12\% on shuffled tests, but increased log loss from .5136 to .5306. I kept the original projections because the more balanced weights did not improve prediction.
+
+\textbf{Blending and regularization.} Giving 10\% of attention to shared time reduced concentration but raised shuffled test loss from .5074 to .5147. A two-layer ReLU key with mild query/key L2 reduced the largest teammate weight from 98.75\% to 88.55\% on the 2026--27 opening, but raised loss from .5830 to .6720; neither was selected.
+
+\textbf{Batch size and dropout.} Batch sizes 32 and 128 and scorer dropout of 10\% did not consistently improve opening log loss over batch 64 and dropout 25\%. Those tests did not establish better settings for the original model.
+
+\textbf{Averaging fits.} On the 2026--27 opening, averaging five original fits improved loss from .5830 for seed 42 to .5579 and picked 192 winners versus 185. I selected the five-fit ensemble to reduce dependence on a single initialization.

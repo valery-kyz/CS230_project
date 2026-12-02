@@ -104,6 +104,75 @@ class RidgeTest(unittest.TestCase):
 
 
 class CoplayTest(unittest.TestCase):
+    def test_teammate_probability_penalty_counts_only_rows_with_multiple_keys(self):
+        inputs = game_inputs()
+        ridge = build_ridge(7, np.zeros(507), intercept=0, scale=1)
+        fit, model = build_ridge_coplay_attention(7, ridge, teammate_row_l2=.05)
+        inputs["away_coplay"] *= np.eye(7, dtype=np.float32)
+        training = {**inputs, "ridge_offset": np.zeros((2, 1), dtype=np.float64)}
+        fit(training, training=True)
+        self.assertEqual(len(fit.losses), 1)
+        penalty = float(fit.losses[0])
+        home = inspect_attention(model, inputs)["home_teammate"]
+        weights = np.asarray(home["attention_weights"]).transpose(0, 2, 1, 3)
+        eligible = np.asarray(home["pair_mask"]).sum(axis=-1) >= 2
+        expected = .05 * np.square(weights[eligible]).sum(axis=-1).mean()
+        self.assertAlmostEqual(penalty, expected, places=6)
+
+        inputs["home_coplay"] *= np.eye(7, dtype=np.float32)
+        fit(training, training=True)
+        self.assertEqual(float(fit.losses[0]), 0.)
+
+    def test_teammate_overlap_blend_matches_masked_time_shares(self):
+        inputs = game_inputs()
+        ridge = build_ridge(7, np.ones(507), intercept=0, scale=1)
+        _, model = build_ridge_coplay_attention(7, ridge, teammate_overlap_fraction=.10)
+        backbone = model.get_layer("coplay_backbone")
+        self.assertEqual(backbone.opponent.overlap_weight_fraction, 0.)
+        self.assertEqual(backbone.get_config()["teammate_overlap_fraction"], .10)
+        outputs = inspect_attention(model, inputs)
+        for side in ("home", "away"):
+            detail = outputs[f"{side}_teammate"]
+            mask = np.asarray(detail["pair_mask"])[:, None]
+            prior = np.asarray(detail["log_overlap_prior"])[:, None]
+            logits = np.asarray(detail["scaled_dot_products"]) + prior
+            soft = np.where(mask, np.exp(logits - logits.max(axis=-1, keepdims=True)), 0.)
+            sums = soft.sum(axis=-1, keepdims=True)
+            soft /= np.where(sums > 0, sums, 1.)
+            seconds = inputs[f"{side}_coplay"]
+            totals = seconds.sum(axis=-1, keepdims=True)
+            share = seconds / np.where(totals > 0, totals, 1.)
+            np.testing.assert_allclose(detail["attention_weights"], .9 * soft + .1 * share[:, None],
+                                       rtol=1e-5, atol=1e-7)
+
+    def test_pre_norm_only_changes_teammate_score_inputs(self):
+        inputs = game_inputs()
+        ridge = build_ridge(7, np.ones(507), intercept=0, scale=1)
+        blocks = []
+        for normalize in (False, True):
+            keras.utils.set_random_seed(42)
+            _, export = build_ridge_coplay_attention(7, ridge, normalize_teammate_score_inputs=normalize)
+            backbone = export.get_layer("coplay_backbone")
+            self.assertIsNone(backbone.opponent.score_input_norm)
+            blocks.append(backbone.teammate)
+        original, normalized = blocks
+        self.assertIsNone(original.score_input_norm)
+        states = backbone.projection(inputs["home"])
+        active = inputs["home_weights"] > 0
+        overlap = inputs["home_coplay"]
+        _, details = normalized((states, states, overlap, active, active))
+        z = normalized.score_input_norm(states)
+        q = np.asarray(original.query_projection(z)).reshape(2, 7, 4, 8)
+        k = np.asarray(original.key_projection(z)).reshape(2, 7, 4, 8)
+        expected = np.einsum("bqhd,bkhd->bhqk", q, k) / np.sqrt(8)
+        np.testing.assert_allclose(details["scaled_dot_products"], expected, rtol=1e-5, atol=1e-6)
+
+        # With a single eligible key, the two blocks must read the same values
+        # and apply the same residual and feed-forward layers.
+        self_only = overlap * np.eye(7, dtype=np.float32)
+        args = (states, states, self_only, active, active)
+        np.testing.assert_array_equal(normalized(args)[0], original(args)[0])
+
     def test_attention_block_zeroes_padded_query_states(self):
         block = CoplayAttentionBlock()
         states = np.ones((1, 2, 32), dtype=np.float32)

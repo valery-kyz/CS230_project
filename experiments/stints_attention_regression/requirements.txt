@@ -1,6 +1,0 @@
-keras>=3.10,<4
-tensorflow>=2.20,<2.22
-numpy>=2.0,<3
-pandas>=2.2,<3
-pyarrow>=17,<24
-matplotlib>=3.9,<4

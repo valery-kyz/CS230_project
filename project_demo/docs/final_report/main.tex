@@ -1,0 +1,303 @@
+\documentclass{article}
+% CS230 final report. Build from this directory with latexmk -pdf main.tex.
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[final]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,amsmath,amsfonts,microtype}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,tabularx,array,float}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{url}
+\definecolor{linkblue}{HTML}{17576B}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+  pdftitle={Learning NBA Player Synergy and Matchups with
+Attention-Based Neural Networks},pdfauthor={Valery Kuzmenka}}
+\newcommand{\lead}[1]{\textbf{#1}}
+\title{Learning NBA Player Synergy and Matchups with
+Attention-Based Neural Networks}
+\author{Valery Kuzmenka \\ \texttt{stid1861@stanford.edu}}
+
+\begin{document}
+\maketitle
+\raggedbottom
+\begin{abstract}
+
+In this work I wanted to test whether attention architecture can explain NBA roster synergy,
+and go beyond correlation of individual player metrics and game outcome. The project investigates whether attention architecture can capture these relationships to predict NBA lineup
+effectiveness. Given two team lineups and individual player statistics, the model will predict
+probability of the win and investigate players synergy patterns.
+
+\end{abstract}
+
+\section{Introduction}
+This project tests whether attention can learn which player profiles complement each other and improve winner prediction beyond baseline (ridge). The data span nine NBA seasons of player profiles, whole game box scores, and five-on-five stints between substitutions. 
+
+Originnaly goal was using 5-5 stints short game intervals collected from NBA stats as main source of modeling but then I switch to whole game vectors as training data.
+The median stint lasts 74 seconds. About 41\% of stints last a minute or less, and 20.67\% end tied.
+Among stints lasting at most 20 seconds, nearly every tie is scoreless. A short interval often reveals
+very little about how well two lineups play against each other. This is the reason information from stints was aggregated and passed as temmates/opponents co-play matrixes into whole game vector so the data vector will look like this.
+
+{\centering\ttfamily
+[padded\_home\_team\_vector, padded\_away\_team\_vector,\\
+teammates\_coplay\_matrix, opponents\_coplay\_matrix]\par}
+
+The final model trains on whole games using both rosters' profiles, individual minutes, and teammate and opponent co-play matrices. The final score gives the margin and winner used as training targets.
+
+The model includes Ridge block with frozen weights and following self-attention, cross-attention blocks that corrects Ridge mistakes (this setup showed the best performance among different Dense layers combinations).
+
+Ridge scores each game from prior-season profiles and individual minutes, with its coefficients fixed during attention training. 
+Teammate self-attention updates player vectors by temmates impact before opponent cross-attention compares them across teams. Both blocks use shared minutes as weights. 
+A shared scorer evaluates both team scores. Its score difference plus a learned home-court bias corrects the ridge score. 
+A sigmoid converts the total to a win probability.
+
+On three late-season tests with same-season validation, the five-fit hybrid raised ridge's accuracy from 71.70\% to 74.48\% and cut log loss by 13.2\%. It also had lower log loss than the standalone attention ensemble. On next-season openings, it reached 66.78--70.25\% accuracy, gaining 2.7--4.8 percentage points with 9--14\% lower log loss. 
+These tests use observed rotations. 
+
+The model trained with season-end profiles showed even higher results but this approach better supports reterospective analysis than outcome prediction.
+
+\section{Related work}
+NBA2Vec averaged player embeddings separately for offense and defense to predict play outcomes, reporting a mean KL divergence of 0.301 for recurring playoff matchups \cite{guan2023}. Zhao et al.\ paired a graph convolutional network over team matchups and consecutive games with random-forest feature selection, reaching 71.54\% average winner accuracy on random within-season splits \cite{zhao2023}.
+
+Nguyen and Santamaria used self-attention over six player profiles per team and reduced smooth L1 test loss on team scores from 11.62 for a fully connected network to 9.22 \cite{nguyen2020}. 
+
+The curren approach was inspired by Set Transformer combined self-attention and attention pooling from unordered sets paper \cite{lee2019}.
+
+The key difference from the similar models above is that, besides players' features and game statistics, the model uses actual co-play minutes to train attention blocks (calculated from short time intervals - stints) when players played together or against each other.
+
+The model uses the actual minutes each pair of players shared the court to weight teammate self-attention and adding opponent cross-attention block to see imapct of opposite team players on this particular roster. 
+
+Those blocks learn a correction to a frozen ridge baseline that uses player profiles and individual minutes.
+
+Ridge is chosen as the baseline due to simplicty and it ensures quite high performance (71\% accuracy on same season data) close to Zhao’s graph model on simialar data sets.
+
+\section{Dataset}
+I collected and cleaned player profiles, play-by-play, rotations and box scores from NBA Stats \cite{nbastats,nbaapi}. The nine seasons from 2017--18 through 2025--26 contain 346,506 five-on-five stints (short game intervals that includes both teams' rosters and points diff) in 11,439 games (10,688 regular-season and 751 playoff games).
+
+\textbf{Why use whole games + co-play matrixes instead of stints only?} In the three-season study (3,930 games), nearly half of stints lasting at most 20 seconds ended 0--0 with little scoring. The table below describes stints data noisiness.
+
+{\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Duration $t$ (seconds) & $t\leq20$ & $20<t\leq60$ & $60<t\leq120$ & $120<t\leq240$ & $t>240$ \\
+\midrule
+Stints (120,086 total) & 15,265 & 34,023 & 38,561 & 24,089 & 8,148 \\
+Ended tied (\%) & 49.76 & 25.89 & 14.37 & 9.64 & 6.74 \\
+Ended 0--0 (\%) & 48.59 & 15.23 & 1.71 & 0.05 & 0.00 \\
+\bottomrule
+\end{tabular}\par}
+
+So eventually information from stints data was aggregated into co-play matrixes and used for training along with players data, players minutes, whole game data and outcomes.
+
+\textbf{Player profiles.} Each player has 507 features, including shooting, assists, rebounds, tracking and physical measurements. Preseason inputs come from the previous regular season. That profile was missing for 1,124 of 5,011 player-season records. I used older statistics or training averages and updated minutes and scoring from earlier games only. In the 2026--27 opening, 67 players needed this fallback across 718 appearances. Retrospective experiments used season-end profiles for the same competition (regular season or playoffs), so those inputs could include later games.
+
+\textbf{Evaluation splits.} The \emph{same-season test} asks how well the model predicts later games after seeing teams play that season. I trained on earlier seasons plus the first third of the target regular season, selected the checkpoint on the middle third, and tested it on the final third. The \emph{next-season test} asks whether that model still predicts winners after an offseason, when rosters and rotations can change. I tested the same checkpoint on the following season's opening games without retraining. Both splits kept all games on a date together. Table~\ref{tab:folds} also shows a second training cutoff for the 2026--27 opening.
+
+{\setlength{\intextsep}{4pt}
+\begin{table}[H]
+\centering\small
+\caption{Chronological splits in games. The 2026--27 opening ran from Oct 20 to Nov 28.}
+\label{tab:folds}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Last training date & Train & Validation & Same-season test & Next-season opening \\
+\midrule
+Dec 21, 2023 & 7,927 & 405 & 408 (2023--24) & 401 (2024--25) \\
+Dec 20, 2024 & 9,226 & 419 & 405 (2024--25) & 400 (2025--26) \\
+Dec 19, 2025 & 10,539 & 406 & 410 (2025--26) & 286 (2026--27) \\
+Jan 22, 2026 & 10,790 & 325 & --- & 286 (2026--27) \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\section{Methods}
+Ridge estimates the home team's advantage from who played and for how long. The attention model learns how to adjust that estimate using who shared the court (Figure~\ref{fig:architecture}).
+
+{\setlength{\intextsep}{5pt}
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1pt,y=1pt,>=stealth,
+  box/.style={draw=black!55,rounded corners=2pt,minimum height=25pt,
+              align=center,inner sep=3pt,font=\footnotesize},
+  learned/.style={box,draw=linkblue,fill=linkblue!6},
+  flow/.style={->,draw=black!75,semithick}]
+  \node[box] (profiles) at (42,41) {Both rosters'\\player profiles};
+  \node[box,fill=black!4] (ridge) at (150,41) {\textbf{Frozen Ridge}\\Minute-weighted profiles};
+  \node[learned] (team) at (42,0) {\textbf{Teammate self-attention}\\Teammate co-play};
+  \node[learned] (opp) at (150,0) {\textbf{Opponent cross-attention}\\Opponent co-play};
+  \node[learned] (score) at (244,0) {Pool by minutes\\\textbf{Shared scorer}};
+  \node[circle,draw=black!65,inner sep=1.5pt] (add) at (305,21) {$+$};
+  \node[box] (win) at (358,21) {\textbf{Sigmoid}\\Home win probability};
+  \draw[flow] (profiles) -- (ridge);
+  \draw[flow] (profiles) -- (team);
+  \draw[flow] (team) -- (opp);
+  \draw[flow] (opp) -- (score);
+  \draw[flow] (ridge.east) -| node[pos=.26,above,font=\footnotesize]{Baseline log-odds} (add.north);
+  \draw[flow] (score.east) -| (add.south);
+  \draw[flow] (add) -- (win);
+\end{tikzpicture}}
+\caption{One Ridge + co-play fit. The ensemble averages five home-win probabilities.}
+\label{fig:architecture}
+\end{figure}}
+
+\textbf{Frozen Ridge baseline.} Given $\bar x_H$ and $\bar x_A$, the home and away teams' player profiles averaged by minutes played, Ridge predicts the final point margin as $\widehat m=\beta_0+\beta^\top(\bar x_H-\bar x_A)$, minimizing mean squared margin error plus $0.1\|\beta\|_2^2$. Ridge converts the predicted margin to a win score $z_{\mathrm{Ridge}}$ and applies a sigmoid to get the home-win probability.
+
+\textbf{Co-play attention.} A linear layer maps each player's 507 features to 32. Four self-attention heads update each player using their own team's profiles. Four cross-attention heads then compare the updated players with opponents. The entry $C_{ij}$ sums the seconds from every stint in that game in which both players were on court. Self-attention uses one matrix per team. Cross-attention uses the home-by-away matrix.
+
+Each head learns eight-dimensional queries $q_i$, keys $k_j$ and values $v_j$ \cite{lee2019}. Before softmax, the model masks padded roster slots and pairs that shared zero seconds. It adds the log of each eligible pair's share of row overlap to the scaled query--key dot product. The row total cancels, so softmax distributes the attention weight among eligible players as follows.
+\[
+  \alpha_{ij}=\frac{C_{ij}\exp(q_i^\top k_j/\sqrt{8})}
+  {\sum_{\ell:\,C_{i\ell}>0} C_{i\ell}\exp(q_i^\top k_\ell/\sqrt{8})},
+  \qquad h_i=\sum_j\alpha_{ij}v_j .
+\]
+With equal match scores, twice the shared time gives twice the weight. Each attention block adds the information it gathers from teammates or opponents to the player's current vector through a skip connection.
+
+\textbf{Prediction and training.} Averaging the updated players by minutes gives team vectors $u_H$ and $u_A$. The prediction is invariant to the order of players. The same network $g$ (two ReLU layers of 64 and 32 units) scores the matchup in both orders. Subtracting the away-first score from the home-first score makes the matchup term reverse sign when the teams are swapped. The model adds the learned home-court bias $b$ separately. A sigmoid converts the corrected Ridge score to a win probability.
+\[
+ p=P(\text{home win})=\sigma\!\left(z_{\mathrm{Ridge}}+
+       \underbrace{g(u_H,u_A)-g(u_A,u_H)+b}_{\text{learned matchup correction}}\right).
+\]
+The co-play correction starts at zero, so the hybrid initially makes the same prediction as Ridge. Training learns the correction while Ridge stays fixed. I trained the correction with Adam (learning rate $0.001$, batch size 64) and kept the epoch with the lowest validation loss for each fit.
+
+\section{Experiments and Results}
+\subsection{Experiments that shaped the model}
+\textbf{Why attention instead of a co-play MLP block?} I replaced teammate or opponent attention with a time-weighted pair MLP, keeping Ridge, the data, and the evaluation splits fixed. For player pair $i,j$, it computed $m_{ij}=W_2\operatorname{ReLU}(W_qh_i+W_kh_j+b_1)+b_2$ and $\tilde h_i=\sum_j[C_{ij}/\sum_k C_{ik}]m_{ij}$. Thus it learned a message for each pair but weighted messages by shared time $C_{ij}$ rather than a learned pair weight. The original model's same-season/next-season log loss was .4901/.5431; replacing teammate attention gave .5009/.5525, opponent cross-attention .5494/.6104, and both .5459/.6131. Validation log loss favored attention over every pair-MLP replacement in all four splits; test loss especially favored opponent cross-attention. These results support predictive value, not a causal measure of synergy.
+
+\textbf{From stints to games.} I first tried predicting which lineup would win a five-on-five stint. On held-out stints, linear, neural, and matchup models were all correct about 55\% of the time when the stint had a winner. I switched to predicting the game winner and used stints to measure how long each player pair shared the court.
+
+\textbf{Learning a correction to Ridge.} Adding co-play as a Ridge correction lowered log loss from .513 to .486 compared with standalone attention on the six-season shuffled tests. On a separate chronological split with season-end profiles, freezing Ridge gave the lowest validation loss. Test log loss on 589 games was .4123 with Ridge frozen and .4215 with joint training. I kept Ridge fixed.
+
+\textbf{Choosing the attention block.} I tested wider heads, deeper projections, tanh weights softenning, regularization, and assist supervision. A two-layer tanh query spread attention more evenly and picked more winners on the 2026--27 opening (68.88\% versus 64.69\%). I kept the original block because it had lower mean validation log loss across four single-fit openings (.546 versus .560).
+
+\textbf{Five-fit ensemble.} With only 10,000 training games per split, I tested whether averaging predictions across random seeds would reduce sensitivity to any single fit. Each run used the same frozen Ridge baseline, and I averaged the models' win probabilities. I kept five fits because mean validation log loss fell from .537 with one fit to .522 with two and .511 with five; late-season test loss followed the same pattern (.521, .503, .490).
+
+\subsection{Training and validation}
+I trained the models on win/loss labels using binary cross-entropy, Adam with learning rate .001, batches of 64, 10\% attention dropout and 25\% dropout in the scorer. I used 5 seeds and kept the checkpoint with the lowest validation loss for each fit. For the 2026--27 opening, the five fits reached their minimum at epochs 12--32 (Figure~\ref{fig:loss}).
+
+{\setlength{\intextsep}{4pt}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.84\linewidth]{loss-curves.pdf}
+\caption{Ridge + co-play, five fits. Dots mark the epochs with lowest validation log loss.}
+\label{fig:loss}
+\end{figure}}
+
+\subsection{Chronological results and final choice}
+I used winner accuracy and win log loss as the two main metrics. Accuracy counts correct picks at a 50\% threshold. Log loss penalizes low probabilities assigned to the actual winners. I also report a five-point \emph{near} score. It gives credit for a correct pick or a wrong pick whose signed margin is within five points of the result. For example, predicting home by two when away wins by three qualifies. I fitted the conversion from win score to point margin on prior validation games.
+
+{\setlength{\intextsep}{4pt}
+\begin{table}[H]
+\centering\small
+\caption{Winner accuracy (\%), five-point near accuracy (\%) and log loss. Late-season results weight seasons equally. The opening uses the January training cutoff in Table~\ref{tab:folds}.}
+\label{tab:main}
+\begin{tabular}{@{}lrrr@{\hspace{13pt}}rrr@{}}
+\toprule
+& \multicolumn{3}{c}{Late season (1,223 games)} & \multicolumn{3}{c}{2026--27 opening (286 games)} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Model & Strict & Near & Loss & Strict & Near & Loss \\
+\midrule
+Profile ridge & 71.70 & 74.48 & .5647 & 62.59 & 65.73 & .6114 \\
+\textbf{Ridge + co-play, five fits} & \textbf{74.48} & \textbf{77.18} & \textbf{.4901} & \textbf{67.13} & \textbf{71.33} & \textbf{.5579} \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+{\setlength{\intextsep}{4pt}
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Next-season opening tests using the preceding season's checkpoints (Table~\ref{tab:folds}). Transfers and rookies entering without NBA profiles change the test distribution. Accuracy is in percent.}
+\label{tab:next-season}
+\begin{tabular}{@{}lrrr@{\hspace{9pt}}rrr@{\hspace{9pt}}rrr@{}}
+\toprule
+& \multicolumn{3}{c}{2024--25 (401)} & \multicolumn{3}{c}{2025--26 (400)} & \multicolumn{3}{c}{2026--27 (286)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Model & Strict & Near & Loss & Strict & Near & Loss & Strict & Near & Loss \\
+\midrule
+Profile ridge & 67.08 & 70.07 & .6075 & 65.50 & 68.25 & .6307 & 63.29 & 67.13 & .6101 \\
+\textbf{Ridge + co-play, five fits} & \textbf{69.83} & \textbf{73.32} & \textbf{.5294} & \textbf{70.25} & \textbf{76.00} & \textbf{.5435} & \textbf{66.78} & \textbf{69.58} & \textbf{.5565} \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\textbf{Comparison with ridge.} On the late-season tests, the hybrid gained 2.78 points in winner accuracy and 2.69 points in near accuracy. Its log loss also beat the two-fit standalone model (.4901 versus .5143). On the 2026--27 opening in Table~\ref{tab:main}, it picked 13 more winners than ridge and gained 5.59 points in near accuracy.
+
+Accuracy fell on the next-season tests (Table~\ref{tab:next-season}). The 2025--26 decline was smaller for attention than ridge (2.59 versus 5.61 points). In 2026--27 both dropped about 13 points, and attention picked 10 more winners. It had lower log loss on all three openings.
+
+\textbf{Comparison with standard player ratings.} The hybrid beat regularized adjusted plus-minus (RAPM)~\cite{sill2010} by 3.51 accuracy points on the late-season tests. On the 2026--27 opening it picked one more winner (192 versus 191) with lower log loss (.5579 versus .6225).
+
+\textbf{Profile timing and pregame use.} On the 2023--24 through 2025--26 openings, season-end features raised mean accuracy. Features such as plus-minus include the test games and later results, making them better suited to retrospective synergy analysis.
+
+\subsection{What the attention heads learned}
+I aligned heads from five fits by cosine similarity on validation games. Across four openings (1,143 games), Table~\ref{tab:role-repeat} compares attention with shared playing time for three roles. For example centers received about 10--23 percentage points more attention than their share of playing time with teammates; this still does not establish distinct basketball roles but rather displays tendency.
+
+{\setlength{\intextsep}{5pt}
+\begin{table}[H]
+\centering\small
+\caption{Extra attention by role across four openings, 2023--24 through 2026--27.}
+\label{tab:role-repeat}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Teammate role & Extra weight (percentage points) & Fits favoring role \\
+\midrule
+Centers & +9.9 to +23.3 & 19/20 \\
+Playmakers & +6.0 to +16.6 & 18/20 \\
+Frequent three-point shooters & +1.5 to +9.6 & 17/20 \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+In nine later games, one head group gave Victor Wembanyama 60\% of Stephon Castle's attention versus 18\% by shared time. He finished 34 of Castle's 68 assists (19 expected from shared time and prior scoring rates). See Appendix Figure~\ref{fig:head} and Table~\ref{tab:repeated-pairs} for the matrix and three other pairs.
+
+\section{Conclusion, Future Work and Code}
+The model picked up signs of synergy, though it did not do so consistently. I would add other outcome metrics for teammate pairs alongside the co-play matrix and returned to stint modeling and find ways to reduce noise in scoring margins. Another approach would be to model stints sequentially, carrying the game context from one stint to the next.
+Despite decent performance of around 74–69\% across different datasets, the main challenge is forecasting co-play minutes before each game to turn the model into a strong predictive tool not just synergy modeling. \href{https://github.com/valery-kyz/CS230_project}{Project code and experiments.}
+\section{Contributions}
+Valery Kuzmenka developed the research question, collected and processed the NBA data, built the stint and whole-game models, and ran the comparisons and rotation demo.
+
+\section{AI Disclosure}
+I used OpenAI Codex to check metrics against saved predictions, calculate paired intervals and head comparisons, and implement the matched adjusted plus-minus benchmark. I also used it extensively to run experiments in parallel with different hyperparameters, architectures and dense-layer combinations, and to collect, clean, and transform datasets.
+
+\section*{References}
+\renewcommand{\bibsection}{}
+{\small\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\appendix
+\section{Appendix}
+\subsection{Teammate roles and repeated player pairs}
+\label{app:roles}
+For Table~\ref{tab:role-repeat}, I used prior-season player statistics to identify centers, playmakers, and frequent three-point shooters. I compared each group's attention with its share of playing time alongside teammates across four season openings.
+
+Figure~\ref{fig:head} compares shared time, attention, and assists over nine later games. Read Castle's row across to Wembanyama's column. Three of five fits ranked Wembanyama first in all nine games.
+
+{\setlength{\intextsep}{5pt}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{head-matrix.pdf}
+\caption{San Antonio's teammate matrices over nine games on Nov.\ 9--27, 2026. Column numbers correspond to the players listed at left. The boxed cells show Castle's connection to Wembanyama. Each row distributes weight or assists among the player's teammates.}
+\label{fig:head}
+\end{figure}}
+
+\begin{table}[H]
+\centering\small
+\caption{Repeated first choices among teammates. Each fraction counts games in which at least three of five fits ranked the named teammate first, out of games with at least 12 shared minutes. Spring 2026 includes the playoffs. Arrows follow attention.}
+\label{tab:repeated-pairs}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}rr>{\raggedright\arraybackslash}p{.52\linewidth}@{}}
+\toprule
+Player $\to$ teammate & Spring & Fall & Recorded connection in fall 2026 \\
+\midrule
+Donovan Mitchell $\to$ Jarrett Allen & 22/22 & 15/15 & Mitchell assisted Allen 16 times (14 expected). \\[3pt]
+Duncan Robinson $\to$ Cade Cunningham & 18/18 & 12/12 & Cunningham set up 20 of Robinson's 45 assisted threes (19 expected). \\[3pt]
+Jake LaRavia $\to$ Luka Don\v{c}i\'c & 5/5 & 13/13 & Don\v{c}i\'c set up 17 of LaRavia's 33 assisted baskets (11 expected). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These pairs have been found in earlier validation games and checked in later games. The expected number estimates how many assists each pair would have based on shared playing time and the players' previous scoring or passing rates. Head group 2 gave Allen high attention from Mitchell. Head group 4 gave Cunningham and Don\v{c}i\'c high attention from the teammates whose shots they assisted.
+
+\input{experiment-index}
+\end{document}
