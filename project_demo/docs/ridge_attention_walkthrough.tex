@@ -1,0 +1,301 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.83in,top=0.78in,bottom=0.78in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,inconsolata,microtype,amsmath,amssymb,booktabs,tabularx,array,listings,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How Ridge and co-play attention predict an NBA winner},pdfsubject={A walkthrough of the CS230 project implementation}}
+\definecolor{ink}{HTML}{173748}
+\definecolor{accent}{HTML}{006B64}
+\definecolor{shade}{HTML}{F1F5F5}
+\definecolor{muted}{HTML}{486170}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}CS230 \enspace / \enspace NBA player synergy}
+\fancyhead[R]{\small\sffamily\color{muted}Implementation walkthrough}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Ridge + co-play attention}
+\fancyfoot[R]{\footnotesize\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\color{accent}\sffamily\large\bfseries #1\par}\nobreak}
+\newcommand{\filelabel}[1]{\par\addvspace{4pt}{\small\sffamily\color{muted}\detokenize{#1}\par}\nobreak}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\small,keywordstyle=\bfseries\color{ink},
+  commentstyle=\color{muted},stringstyle=\color{accent},backgroundcolor=\color{shade},
+  frame=single,framerule=0pt,framesep=5pt,xleftmargin=6pt,xrightmargin=6pt,
+  showstringspaces=false,columns=fullflexible,keepspaces=true,breaklines=true,
+  aboveskip=4pt,belowskip=5pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.2}
+\begin{document}
+\titleline{How Ridge and co-play attention\\predict an NBA winner}
+For Boston at Detroit on October 20, 2026, Ridge gave Detroit a 52.83\% chance of winning. After accounting for which players shared the court, the five trained fits gave Detroit an average of 51.51\%. The pick stayed the same, but the ensemble saw a closer matchup.
+
+\sub{What one fit computes}
+Ridge estimates the home team's scoring margin from the players and their minutes. The neural network learns how the specific teammate and opponent combinations change the home's win probability. They meet in \emph{log-odds}, a scale on which zero means an even game.
+\[
+  \underbrace{p_k}_{\text{home win}} =
+  \sigma\!\left(\underbrace{z_R}_{\text{frozen Ridge}}
+    +\underbrace{\delta_k}_{\text{learned matchup adjustment}}\right),
+  \qquad \sigma(z)=\frac{1}{1+e^{-z}} .
+\]
+A positive adjustment increases the probability. Each of the five fits learns its own adjustment from the same games. The demo returns their average probability.
+
+\sub{What goes into one game}
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}\toprule
+\textbf{Input keys} & \textbf{Shape each} & \textbf{Meaning}\\ \midrule
+\code{home}, \code{away} & $15\times507$ & One normalized profile per player. Unused roster slots are padded with zeros.\\
+\code{home_weights}, \code{away_weights} & $15$ & Each player's share of the team's total player-minutes. The shares sum to one per team.\\
+\code{home_coplay}, \code{away_coplay} & $15\times15$ & Seconds that two teammates shared the court, summed over five-on-five stints.\\
+\code{cross_coplay} & $15\times15$ & Seconds a home player (row) faced an away player (column).\\ \bottomrule
+\end{tabularx}
+The 2026--27 examples use prior-season profiles with an earlier-game fallback when a profile is missing. The minutes and co-play matrices describe the completed game. A pregame forecast would require estimates of both.
+
+\sub{Run the example}
+From \code{project_demo/} with an active Python environment, run
+\begin{lstlisting}[language={}]
+python -m pip install -r requirements.txt
+python -m nba_lineup_demo.report_replay --game-id 0022600001
+\end{lstlisting}
+Choose another ID from \code{reproduction/examples/answers.csv}. The script reads the matching vector file and prints JSON. Page 7 traces this game's output through all five fits. Code excerpts use the implementation's variable names and have been rewrapped to fit the page.
+
+\newpage
+\titleline{Fit Ridge on scoring margins}
+Let $x_{Hi}$ be a home player's 507 features and $w_{Hi}$ their minute share. For each game, Ridge takes a single row $d$ of 507 differences. Its target $m$ is the final home score minus the away score.
+\[
+ d=\sum_i w_{Hi} x_{Hi}-\sum_j w_{Aj} x_{Aj},\qquad
+ \widehat m=b+d^\top\beta .
+\]
+\filelabel{models/ridge.py | roster_difference, lines 14-18}
+\begin{lstlisting}
+home_team_profile = np.einsum("bp,bpf->bf", inputs["home_weights"],
+                              inputs["home"], dtype=np.float64)
+away_team_profile = np.einsum("bp,bpf->bf", inputs["away_weights"],
+                              inputs["away"], dtype=np.float64)
+return home_team_profile - away_team_profile
+\end{lstlisting}
+In \code{einsum}, \code{b} means game, \code{p} player, and \code{f} feature. The output keeps \code{b} and \code{f}. Summing over \code{p} multiplies each feature by its player's minute share before combining the roster.
+
+\sub{Two fitted quantities have different jobs}
+\textbf{Margin coefficients.} The code centers the inputs and margins, then uses \code{np.linalg.solve} to solve the linear system for $\beta$. It recovers the unpenalized intercept $b$ from the means. The objective for $n$ games is
+\[
+ \frac{1}{n}\sum_g(m_g-b-d_g^\top\beta)^2+0.1\|\beta\|_2^2 .
+\]
+\filelabel{models/ridge.py | fit_ridge, lines 30-33}
+\begin{lstlisting}
+coefficients = np.linalg.solve(
+    feature_gram + penalty * np.eye(roster_differences.shape[1]),
+    feature_margin_covariance)
+return coefficients, float(mean_game_margin - mean_roster_difference @ coefficients)
+\end{lstlisting}
+\textbf{Probability scale.} A separate function fits a positive slope $s$ on margins predicted for later games with known winners. It uses bisection to minimize binary log loss for $\sigma(s\widehat m)$. The exported fit has $s=0.122536$. A predicted lead of one point therefore corresponds to about 53.06\% home-win probability.
+
+\sub{How the training offsets stay chronological}
+The 2017--18 warm-up supplies the first margin and calibration fits. The code then divides subsequent training games into five blocks, keeping each date together. Before scoring a block, it fits preprocessing and Ridge coefficients on earlier games and calibrates the slope using earlier forward predictions. The resulting $z_R$ for each of 9,484 games is saved as its \code{ridge_offset} for attention training.
+\filelabel{Local archive / opening_forward_ridge.py | fit, lines 92-95}
+\begin{lstlisting}
+for number, (fit_end, score_end) in enumerate(windows):
+    design = features.design(fit_end, score_end)
+    coefficients, intercept = ridge.fit_ridge(design[:fit_end], margins[:fit_end])
+    output = design[fit_end:score_end] @ coefficients + intercept
+\end{lstlisting}
+For validation and deployment, Ridge is fitted on all 10,790 training games through January 22, 2026. \code{FrozenRidge.set_weights} installs the fitted coefficients, intercept and scale. Its Keras weights have \code{trainable=False}.
+
+\newpage
+\titleline{How shared time changes attention}
+A shared dense layer maps each roster from $15\times507$ to $15\times32$. The teammate block updates each player from their own roster. The opponent block then reads the other team's updated roster. For the away-side pass it transposes the home-by-away co-play matrix so each row refers to the player being updated.
+
+\sub{Where the four heads come from}
+\filelabel{models/attention.py | CoplayAttentionBlock.call, lines 144-152}
+\begin{lstlisting}
+queries = self._split_heads(self.query_projection(query_inputs))
+keys = self._split_heads(self.key_projection(key_inputs))
+values = self._split_heads(self.value_projection(players_to_read))
+
+player_pair_scores = ops.einsum("bqhd,bkhd->bhqk", queries, keys) / sqrt(HEAD_WIDTH)
+attention_weights = _masked_softmax(
+    player_pair_scores + ops.expand_dims(log_overlap_prior, axis=1), eligible_pairs
+)
+\end{lstlisting}
+Each projection is a \code{Dense(32)} applied to every player. Each output coordinate can use all 32 input coordinates. \code{_split_heads} then reshapes those outputs into four heads of width eight. In the second \code{einsum}, $q$ and $k$ index players. It sums over the eight feature coordinates $d$ to produce one score per game, head and pair.
+
+\sub{What a row means}
+For player $i$ in one head, the learned dot product scores a match with player $j$. The code adds the log of $j$'s share of the eligible overlap before softmax. Writing $C_{ij}$ for their seconds together, the result on eligible pairs is
+\[
+ \alpha_{ij} =
+ \frac{C_{ij}\exp(q_i^\top k_j/\sqrt{8})}
+ {\sum_{\ell:C_{i\ell}>0}C_{i\ell}\exp(q_i^\top k_\ell/\sqrt{8})},
+ \qquad h_i=\sum_j\alpha_{ij}v_j .
+\]
+If two eligible teammates have identical learned match scores but shared 600 and 300 seconds with $i$, they receive weights in a $2:1$ ratio. The common row total cancels in softmax and the pair-specific seconds remain. \code{expand_dims(..., axis=1)} lets all four heads use the same time matrix with their own match scores.
+
+\textbf{Padding and empty rows.} Eligibility requires active players on both sides and positive overlap. The masked softmax gives excluded pairs zero weight. \code{ops.divide_no_nan} returns zeros for a row with no eligible players.
+
+\textbf{From players to teams.} Each block concatenates the four head outputs, projects them back to 32 features, and uses residual additions, layer normalization and a feed-forward network. After opponent attention, a minute-weighted sum gives one 32-dimensional vector per team. The scorer uses those two vectors to produce $\delta_k$.
+\filelabel{models/coplay.py | CoplayBackbone.call, lines 147-148}
+\begin{lstlisting}
+home_team_summary = ops.sum(
+    home_matchup_vectors * ops.expand_dims(home_minute_shares, -1), axis=1)
+away_team_summary = ops.sum(
+    away_matchup_vectors * ops.expand_dims(away_minute_shares, -1), axis=1)
+\end{lstlisting}
+The extra final dimension broadcasts each player's single minute share across all 32 features. Summing on axis 1 collapses the player dimension.
+
+\newpage
+\titleline{Where Ridge and attention meet in Keras}
+The model builder constructs two Keras graphs around the same attention correction tensor. A \code{keras.Input} specifies the shape of a future batch. Calling a layer on that symbolic input describes a computation. \code{keras.Model(inputs, outputs)} makes that computation callable.
+
+\sub{Training takes a supplied Ridge score}
+\filelabel{models/coplay.py | build_ridge_coplay_attention, lines 213-222}
+\begin{lstlisting}
+supplied_ridge_logit = keras.Input((1,), name="ridge_offset", dtype="float64")
+training_home_win_logit = keras.layers.Add(name="fit_total_logit", dtype="float64")(
+    [supplied_ridge_logit, attention_correction_logit]
+)
+training_model = keras.Model(
+    {**inputs, "ridge_offset": supplied_ridge_logit}, training_home_win_logit,
+    name="fit_ridge_coplay_attention",
+)
+\end{lstlisting}
+\code{(1,)} means one scalar per game. Keras supplies the batch dimension. Python's \code{**inputs} expands the seven game tensors into a dictionary. The eighth entry holds an earlier-game Ridge logit for training or a frozen Ridge logit for validation. \code{Add} sums it with the correction, so the loss gradient reaches the attention network.
+
+\sub{The saved graph computes the Ridge score itself}
+\filelabel{models/coplay.py | same builder, lines 224-237}
+\begin{lstlisting}
+ridge_home_win_logit = ridge_model({name: inputs[name] for name in CORE_INPUTS})["logit"]
+home_win_logit = keras.layers.Add(name="total_logit", dtype="float64")(
+    [ridge_home_win_logit, attention_correction_logit]
+)
+inference_model = keras.Model(
+    inputs, {"base_logit": ridge_home_win_logit,
+             "correction_logit": attention_correction_logit,
+             "total_logit": home_win_logit},
+    name="ridge_coplay_attention",
+)
+\end{lstlisting}
+Calling \code{ridge_model(...)} nests the final frozen Ridge inside each hybrid. The dictionary selects its four roster and minute inputs. Both graphs refer to the same trainable layer objects, so fitting the training graph also updates the correction used by the inference graph.
+
+\sub{Why the initial prediction equals Ridge}
+The same scorer $g$ evaluates the home-first and away-first matchup orders. Its input concatenates the two team vectors, their difference, and their elementwise product. Two ReLU layers of 64 and 32 units lead to a scalar output.
+\[
+ \delta_k=g(u_H,u_A)-g(u_A,u_H)+b_{\mathrm{home}} .
+\]
+The final scoring layer starts with zero weights and bias, and $b_{\mathrm{home}}$ starts at zero. The initial total logit is exactly $z_R$. Training can subsequently raise or lower it.
+
+\newpage
+\titleline{Compile, fit and select a checkpoint}
+\filelabel{train.py | _fit_attention, lines 54, 59-64 and 89-92 (excerpts)}
+\begin{lstlisting}
+metrics = [keras.metrics.BinaryAccuracy(name="accuracy", threshold=0.0)]
+model.compile(
+    optimizer=keras.optimizers.Adam(learning_rate=learning_rate),
+    loss=keras.losses.BinaryCrossentropy(from_logits=True),
+    metrics=metrics, run_eagerly=debug,
+)
+
+history = model.fit(
+    train_inputs, train_wins, validation_data=(validation_inputs, val_wins),
+    epochs=epochs, batch_size=batch_size, validation_batch_size=batch_size,
+    callbacks=callbacks, verbose=2,
+).history
+\end{lstlisting}
+\textbf{\code{compile} configures learning.} \code{from_logits=True} tells Keras that the scalar output is $z=z_R+\delta_k$. It evaluates binary cross-entropy directly from that score. \code{threshold=0.0} reports the accuracy of the same decision as a 50\% probability threshold. The optimizer updates weights using the loss, while the metric reports correct picks.
+
+For a home-win label $y\in\{0,1\}$, one game's loss and its derivative with respect to the correction are
+\[
+  L=\log(1+e^z)-yz,\qquad
+  \frac{\partial L}{\partial\delta_k}=\sigma(z)-y .
+\]
+If the home team won and the model gave it 30\%, the derivative is $-0.70$. A gradient step favors a higher logit for that game. This is how the model learns to correct Ridge using win labels.
+
+\textbf{\code{fit} updates the neural weights.} Adam uses learning rate 0.001 and batches of 64 games. Keras shuffles these training arrays between epochs. The chronological train and validation membership and the Ridge offsets are already fixed. Dropout is 10\% in the attention blocks and 25\% in the scorer during training. After each epoch the model scores the 325 validation games with dropout disabled. \code{.history} holds the recorded losses and metrics.
+
+\textbf{Three operations determine which weights are exported.}
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item Before fitting, \code{model.evaluate(..., return_dict=True)} measures the initial validation loss, and \code{save_weights} preserves the Ridge-only starting prediction.
+\item \code{ModelCheckpoint} saves weights whenever \code{val_loss} reaches a new minimum, including the initial loss as the value to beat. \code{EarlyStopping} ends training after 20 epochs without an improvement of at least about 0.0001, up to a cap of 150 epochs.
+\item \code{model.load_weights(weights)} restores the best checkpoint. Seed 42 ran for 47 epochs and the exported weights came from epoch 27. Each seed selects its own epoch.
+\end{enumerate}
+Each training epoch takes 149 optimizer steps over the 9,484 games. Setting the seed before building each network controls its initialization and random training operations. The five runs share game IDs and Ridge inputs while learning different adjustments.
+
+\newpage
+\titleline{Evaluate the trained ensemble}
+The January-cutoff experiment used validation games from January 23 through March 12, 2026 to select checkpoints. It then scored the 286 games from October 20 through November 28 with those checkpoints fixed. Each fit outputs a logit for every game. Scoring runs with \code{training=False}.
+
+\filelabel{Local archive / opening_original_ensemble_report.py | compare, lines 40-44}
+\begin{lstlisting}
+mean_probability = np.mean([probabilities[seed] for seed in members], axis=0)
+log_true = np.stack([-results[seed][:, 1] for seed in members])
+ensemble_loss = np.log(len(members)) - np.logaddexp.reduce(log_true, axis=0)
+results[name] = np.column_stack(((mean_probability > 0.5) == labels, ensemble_loss))
+\end{lstlisting}
+\code{axis=0} averages across fits for the \emph{same game}. A pick is home when $\bar p>0.5$. Each entry in \code{log_true} is the log probability one fit assigned to the actual winner. \code{logaddexp.reduce} adds these probabilities in log space. This computes
+\[
+ \bar p=\tfrac15\sum_{k=1}^5\sigma(z_R+\delta_k),\qquad
+ L_{\mathrm{ensemble}}=-y\log\bar p-(1-y)\log(1-\bar p).
+\]
+Thus a correct 90\% pick gets a smaller loss than a correct 51\% pick. Both earn the same winner accuracy.
+
+\sub{What the report measured on those 286 games}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+\textbf{Model} & \textbf{Correct winner} & \textbf{Five-point near} & \textbf{Log loss}\\ \midrule
+Frozen Ridge & 179/286 (62.59\%) & 188/286 (65.73\%) & .6114\\
+Ridge + co-play, five fits & 192/286 (67.13\%) & 204/286 (71.33\%) & .5579\\ \bottomrule
+\end{tabularx}
+The ensemble picked 13 more winners. For the near score, a correct winner earns credit. A wrong pick also earns credit if its signed predicted margin lies within five points of the actual margin. The project estimates a positive score-to-points multiplier on validation games, then applies it to the test games. For the ensemble, the score used here is the logit of $\bar p$.
+
+\sub{Where the different stages live}
+The package code lives in \code{project_demo/nba_lineup_demo/}. The final experiment driver lives in the local archive under \code{experiments/whole_game_capacity/}. There, \code{opening_forward_fit.py} supplies the chronological offsets and \code{midseason_fit.py} saves the selected inference graph. The earlier demo training command uses a separate shuffled Ridge protocol.
+\filelabel{Local archive / midseason_fit.py | fit_hybrid, lines 52-55}
+\begin{lstlisting}
+export.save(work / "model.keras")
+saved = keras.saving.load_model(work / "model.keras", compile=False)
+prediction_file = work / "predictions-validation.parquet"
+metrics = evaluate(saved, validation, prediction_file, inputs)
+\end{lstlisting}
+Here \code{evaluate} is the project's helper. It runs the reloaded graph in batches, records a prediction per game and recomputes the validation metrics. The training script checks that its log loss matches the selected epoch within $2\times10^{-6}$.
+
+The packaged TA runner contains 100 examples from this opening and scores one game per invocation. The table uses the full 286-game holdout.
+
+\newpage
+\titleline{Load the five fits and run one game}
+After checkpoint selection, the training code calls \code{export.save(work / "model.keras")}. Here \code{export} is the inference graph on page 4. The packaging script verifies the selected checkpoints against the archived data and Ridge identifiers, then copies one complete \code{.keras} file for each seed to \code{project_demo/reproduction/models/}.
+
+\filelabel{report_replay.py | predict, lines 46-53}
+\begin{lstlisting}
+probabilities = []
+for name in manifest["members"]:
+    model = keras.saving.load_model(bundle / name, compile=False, safe_mode=True)
+    logit = float(np.asarray(model(inputs, training=False)["total_logit"]).reshape(-1)[0])
+    probabilities.append(float(np.exp(-np.logaddexp(0.0, -logit))))
+probability = float(np.mean(probabilities))
+\end{lstlisting}
+\code{load_model} restores the graph and learned weights. Importing \code{models.coplay} registers the project's custom layers with Keras so it can reconstruct them by name. \code{compile=False} skips training setup. \code{safe_mode=True} keeps Keras's safe deserialization checks enabled.
+
+For a single example, \code{values[None, ...]} adds the leading batch dimension that Keras expects. \code{model(inputs, training=False)} runs a forward pass with dropout disabled and returns the three named outputs. The runner reads the scalar \code{total_logit}. \code{exp(-logaddexp(0, -logit))} evaluates the sigmoid stably.
+
+\sub{Boston at Detroit \hfill October 20, 2026}
+The same frozen Ridge in each fit predicts Detroit by $0.925615$ points. Coupled with the fitted slope of $0.122536$, that gives $z_R=+0.113421$. Loading the five saved fits for game \code{0022600001} gives these values, rounded for display.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+\textbf{Seed} & \textbf{Correction $\delta_k$} & \textbf{Total logit} & \textbf{Detroit win probability}\\ \midrule
+42  & $+0.05233$ & $+0.16575$ & 54.13\%\\
+142 & $+0.07270$ & $+0.18613$ & 54.64\%\\
+242 & $-0.14886$ & $-0.03544$ & 49.11\%\\
+342 & $+0.04045$ & $+0.15387$ & 53.84\%\\
+442 & $-0.28073$ & $-0.16731$ & 45.83\%\\ \bottomrule
+\end{tabular}
+\end{center}
+The unrounded probabilities average to \textbf{0.5151085084}. The console reports \code{"predicted_winner": "home"}, which means Detroit. Detroit won 121--113. The game ID selects the input file, and the score is stored separately from its seven model inputs.
+
+\filelabel{From project_demo/ with the project environment active}
+\begin{lstlisting}[language={}]
+python -m nba_lineup_demo.report_replay --game-id 0022600001
+\end{lstlisting}
+To rebuild the demo bundle from the original local experiment archive, run the following command from the same directory.
+\begin{lstlisting}[language={}]
+python -m nba_lineup_demo.report_export --source-repo .. --output artifacts/model_demo
+\end{lstlisting}
+\end{document}

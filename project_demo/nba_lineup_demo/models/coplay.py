@@ -94,7 +94,9 @@ class CoplayBackbone(keras.layers.Layer):
             axis=-1,
         )
 
-    def call(self, inputs, training=False, include_diagnostics=False):
+    def call(self, inputs, training=False, include_diagnostics=False, attention_overrides=None):
+        options = {direction: {"attention_override": weights}
+                   for direction, weights in (attention_overrides or {}).items()}
         home_minute_shares = inputs["home_weights"]
         away_minute_shares = inputs["away_weights"]
         
@@ -115,13 +117,13 @@ class CoplayBackbone(keras.layers.Layer):
         home_players_with_teammate_context, home_teammate_diagnostics = self.teammate(
             (home_profile_embeddings, home_profile_embeddings, home_teammate_seconds,
              home_active_mask, home_active_mask),
-            training=training,
+            training=training, **options.get("home_teammate", {}),
         )
         
         away_players_with_teammate_context, away_teammate_diagnostics = self.teammate(
             (away_profile_embeddings, away_profile_embeddings, away_teammate_seconds,
              away_active_mask, away_active_mask),
-            training=training,
+            training=training, **options.get("away_teammate", {}),
         )
         
         if self.teammate_row_l2:
@@ -135,13 +137,13 @@ class CoplayBackbone(keras.layers.Layer):
         home_matchup_vectors, home_opponent_diagnostics = self.opponent(
             (home_players_with_teammate_context, away_players_with_teammate_context,
              home_vs_away_seconds, home_active_mask, away_active_mask),
-            training=training,
+            training=training, **options.get("home_opponent", {}),
         )
         
         away_matchup_vectors, away_opponent_diagnostics = self.opponent(
             (away_players_with_teammate_context, home_players_with_teammate_context,
              away_vs_home_seconds, away_active_mask, home_active_mask),
-            training=training,
+            training=training, **options.get("away_opponent", {}),
         )
         
         home_team_summary = ops.sum(home_matchup_vectors * ops.expand_dims(home_minute_shares, -1), axis=1)

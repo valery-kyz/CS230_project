@@ -108,7 +108,7 @@ class CoplayAttentionBlock(keras.layers.Layer):
         batch_size, player_count, _ = ops.shape(projected_player_vectors)
         return ops.reshape(projected_player_vectors, (batch_size, player_count, HEADS, HEAD_WIDTH))
 
-    def call(self, inputs, training=False):
+    def call(self, inputs, training=False, attention_override=None):
         """ players_to_update [B, Q, 32] features of each query player
             players_to_read [B, K, 32] teammate or opponent vectors, the keys and values
             shared_court_seconds [B, Q, K] time each pair played together/against each other
@@ -157,6 +157,9 @@ class CoplayAttentionBlock(keras.layers.Layer):
                 (1.0 - self.overlap_weight_fraction) * attention_weights
                 + self.overlap_weight_fraction * ops.expand_dims(overlap_share, axis=1)
             )
+        if attention_override is not None:
+            # Inference interventions supply a normalized, masked distribution for this call.
+            attention_weights = ops.cast(attention_override, attention_weights.dtype)
 
         attention_weights_after_dropout = self.weight_dropout(attention_weights, training=training)
 
