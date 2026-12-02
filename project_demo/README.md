@@ -1,8 +1,8 @@
 # NBA Lineup Demo
 
 A standalone Keras demo for completed NBA games. The `reproduction/` bundle
-contains the frozen Ridge baselines, five-fit attention ensembles, and prepared
-holdouts used in the final report.
+contains the five saved fits of the final Ridge + co-play model and 100 prepared
+game inputs.
 
 ## Quick start
 
@@ -14,52 +14,28 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Reproduce the final report
+## Run the final model
 
-The saved checkpoints and prepared holdouts in `reproduction/` replay Tables 2
-and 3 of the [final report](docs/final_report/main.pdf). This runs inference and
-calculates the metrics; it does not retrain the models or download NBA data.
-
-```bash
-python -m nba_lineup_demo.report_replay evaluate
-```
-
-`late_season_mean` and `january_opening` reproduce Table 2; `next_season_openings`
-reproduces Table 3. The ensemble's strict accuracy and log loss are 74.48%/.4901
-for late seasons, 67.13%/.5579 for the January fold, and 69.83%/.5294,
-70.25%/.5435, and 66.78%/.5565 for the three next-season openings.
-
-Find a date, matchup, and game ID in
-[`reproduction/examples/answers.csv`](reproduction/examples/answers.csv). To
-score that held-out game, run:
+Choose a game ID from
+[`reproduction/examples/answers.csv`](reproduction/examples/answers.csv), then run:
 
 ```bash
-python -m nba_lineup_demo.report_replay predict --game-id 0022600001
+python -m nba_lineup_demo.report_replay --game-id 0022600001
 ```
 
-For a new game, use `--input path/to/game.npz` instead of `--game-id`. The file
-must contain `home`, `away`,
-`home_weights`, `away_weights`, `home_coplay`, `away_coplay`, and `cross_coplay`.
-Player arrays are normalized `(15, 507)` feature vectors; weights are 15
-minute shares per team; co-play arrays are `(15, 15)` projected shared seconds.
-Use a saved example as the input template. A game that has not yet been played
-needs projected minutes and shared time. The 100 supplied examples instead use
-recorded rotations from completed games; their outcomes are in
-`reproduction/examples/answers.csv`, separate from the input files.
+The command loads five saved Ridge + co-play fits and averages their win
+probabilities. For a new game, use `--input path/to/game.npz` instead. The file
+must contain normalized `home` and `away` player arrays `(15, 507)`, two
+minute-share arrays `(15,)`, and `home_coplay`, `away_coplay`, and
+`cross_coplay` arrays `(15, 15)` in seconds. A future game needs projected
+minutes and co-play time. The 100 supplied inputs use recorded rotations from
+completed games; outcomes appear only in the separate CSV index.
 
-To regenerate the portable model and evaluation bundle from the original local
-experiment archive, run this from `project_demo/`:
+To export the saved model and examples again from the original local archive:
 
 ```bash
-python -m nba_lineup_demo.report_export --source-repo .. \
-  --output artifacts/reproduction_copy
+python -m nba_lineup_demo.report_export --source-repo .. --output artifacts/model_demo
 ```
-
-The exporter copies the selected checkpoints and prepared evaluation vectors;
-it does not train. Each `reproduction/folds/<season>/` directory already has a
-Ridge `.keras` model, five attention `.keras` models, and their fit histories for
-inspection. The final report uses chronological splits, forward-only
-Ridge training offsets, and five fits whose probabilities are averaged.
 
 The synthetic fixture runs preparation, training, evaluation, inspection, and
 single-game inference without NBA data. It fits ridge and runs two training

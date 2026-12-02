@@ -1,8 +1,8 @@
 # Package overview
 
-The final report has two small commands: `python -m nba_lineup_demo.report_replay`
-scores the portable saved models, and `python -m nba_lineup_demo.report_export`
-rebuilds that bundle from the local experiment archive. Run
+The final model has two small commands: `python -m nba_lineup_demo.report_replay`
+scores one prepared game, and `python -m nba_lineup_demo.report_export`
+rebuilds the model bundle from the local experiment archive. Run
 `python -m nba_lineup_demo --help` for the earlier shuffled comparison and
 individual preparation and training stages.
 
@@ -19,5 +19,5 @@ individual preparation and training stages.
 | [`evaluate.py`](evaluate.py) | Scores saved models on the same games and reports metrics. |
 | [`inspect.py`](inspect.py) | Shows one game's roster, overlap, and model diagnostics. |
 | [`inference.py`](inference.py) | Loads a bundle and scores raw or prepared game inputs. |
-| [`report_export.py`](report_export.py) | Copies the report checkpoints and prepared holdouts into a portable bundle. |
-| [`report_replay.py`](report_replay.py) | Replays report metrics and scores new prepared vectors with five fits. |
+| [`report_export.py`](report_export.py) | Copies the five saved fits and 100 example inputs into a portable bundle. |
+| [`report_replay.py`](report_replay.py) | Scores one prepared game with the five-fit ensemble. |
