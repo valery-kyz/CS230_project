@@ -21,7 +21,7 @@ and 3 of the [final report](docs/final_report/main.pdf). This runs inference and
 calculates the metrics; it does not retrain the models or download NBA data.
 
 ```bash
-python -m nba_lineup_demo.report_replay evaluate --bundle reproduction
+python -m nba_lineup_demo.report_replay evaluate
 ```
 
 `late_season_mean` and `january_opening` reproduce Table 2; `next_season_openings`
@@ -34,8 +34,7 @@ Find a date, matchup, and game ID in
 score that held-out game, run:
 
 ```bash
-python -m nba_lineup_demo.report_replay predict \
-  --bundle reproduction --game-id 0022600001
+python -m nba_lineup_demo.report_replay predict --game-id 0022600001
 ```
 
 For a new game, use `--input path/to/game.npz` instead of `--game-id`. The file

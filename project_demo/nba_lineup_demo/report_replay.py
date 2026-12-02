@@ -154,7 +154,8 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("predict", "evaluate"):
         command = commands.add_parser(name)
-        command.add_argument("--bundle", type=Path, required=True)
+        command.add_argument("--bundle", type=Path, default=Path("reproduction"),
+                             help="Model bundle directory (default: reproduction)")
         if name == "predict":
             command.add_argument("--fold", help="Checkpoint fold (defaults to the examples fold)")
             source = command.add_mutually_exclusive_group(required=True)
