@@ -1,0 +1,26 @@
+{
+  "model": "original",
+  "training_seed": 42,
+  "epochs": 150,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "data_manifest_sha256": "7bc5eeb12e3c0ed933038a7cb112ac22b48b103dc3432b6305f32b0b182e7511",
+  "protocol": {
+    "ridge_offsets": "forward",
+    "season": "2025-26",
+    "warmup_season": "2017-18",
+    "ridge_train_games": 10539,
+    "attention_train_games": 9233,
+    "attention_first_date": "2018-10-16",
+    "attention_last_date": "2025-12-19",
+    "attention_game_ids_sha256": "c505b0599c47f48fba4b172d3ab3325a5a9de9eed3ccdb2a5517b73b0e6a8b50",
+    "forward_offsets_sha256": "6e7897d829b86de3a6b801aeb2c889bf02a7ed261b9c7f288c934da5c12c8f80",
+    "forward_model_sha256": "861be8f9067ee10a4741c71861f423db70e9bda11423874e2c344aaf50076664"
+  },
+  "selected_epoch": 47,
+  "validation": {
+    "winner_accuracy": 0.6995073891625616,
+    "win_log_loss": 0.5604939069687418
+  },
+  "trainable_parameters": 43714
+}

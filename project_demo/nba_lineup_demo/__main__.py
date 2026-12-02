@@ -40,7 +40,7 @@ def _parser():
     train.add_argument("--debug", action="store_true")
     train.add_argument("--profile-batch", nargs=2, type=int, metavar=("START", "END"))
 
-    compare = commands.add_parser("compare", help="Run the main nine-season Keras comparison.")
+    compare = commands.add_parser("compare", help="Run the earlier shuffled nine-season comparison.")
     compare.add_argument("--raw-dir", type=Path, default=RAW_DIR)
     compare.add_argument("--profile-dir", type=Path, action="append", default=[],
                          help="Directory with supplementary profiles.parquet and feature_manifest.json. Repeat as needed.")

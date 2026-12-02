@@ -1,7 +1,8 @@
 # NBA Lineup Demo
 
-A standalone Keras demo for completed NBA games. It shows ridge as the baseline,
-standalone co-play attention, and ridge with an attention correction.
+A standalone Keras demo for completed NBA games. The `reproduction/` bundle
+contains the frozen Ridge baselines, five-fit attention ensembles, and prepared
+holdouts used in the final report.
 
 ## Quick start
 
@@ -12,6 +13,51 @@ python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+
+## Reproduce the final report
+
+The saved checkpoints and prepared holdouts in `reproduction/` replay Tables 2
+and 3 of the [final report](docs/final_report/main.pdf). This runs inference and
+calculates the metrics; it does not retrain the models or download NBA data.
+
+```bash
+python -m nba_lineup_demo.report_replay evaluate --bundle reproduction
+```
+
+`late_season_mean` and `january_opening` reproduce Table 2; `next_season_openings`
+reproduces Table 3. The ensemble's strict accuracy and log loss are 74.48%/.4901
+for late seasons, 67.13%/.5579 for the January fold, and 69.83%/.5294,
+70.25%/.5435, and 66.78%/.5565 for the three next-season openings.
+
+To inspect one of 100 held-out 2026–27 games, run:
+
+```bash
+python -m nba_lineup_demo.report_replay predict \
+  --bundle reproduction --fold 2026-27 --input reproduction/examples/001.npz
+```
+
+The same `predict` command accepts a new `.npz` file containing `home`, `away`,
+`home_weights`, `away_weights`, `home_coplay`, `away_coplay`, and `cross_coplay`.
+Player arrays are normalized `(15, 507)` feature vectors; weights are 15
+minute shares per team; co-play arrays are `(15, 15)` projected shared seconds.
+Use a saved example as the input template. A game that has not yet been played
+needs projected minutes and shared time. The 100 supplied examples instead use
+recorded rotations from completed games; their outcomes are in
+`reproduction/examples/answers.csv`, separate from the input files.
+
+To regenerate the portable model and evaluation bundle from the original local
+experiment archive, run this from `project_demo/`:
+
+```bash
+python -m nba_lineup_demo.report_export --source-repo .. \
+  --output artifacts/reproduction_copy
+```
+
+The exporter copies the selected checkpoints and prepared evaluation vectors;
+it does not train. Each `reproduction/folds/<season>/` directory already has a
+Ridge `.keras` model, five attention `.keras` models, and their fit histories for
+inspection. The final report uses chronological splits, forward-only
+Ridge training offsets, and five fits whose probabilities are averaged.
 
 The synthetic fixture runs preparation, training, evaluation, inspection, and
 single-game inference without NBA data. It fits ridge and runs two training
@@ -32,7 +78,7 @@ Use a separate, unused output directory for each preparation or training run.
 An empty directory is fine. Run `python -m unittest discover -s tests` for the
 test suite.
 
-## Main experiment
+## Earlier shuffled experiment
 
 Use nine seasons of completed games from 2017–18 through 2025–26. Look up each
 player's 507-feature opening profile from the preceding regular season. When that
@@ -42,7 +88,7 @@ and opponent overlap from stints. These inputs describe games that have been pla
 
 ### Get the experiment data
 
-The reported results use three collected snapshots. With the original workspace
+This earlier comparison uses three collected snapshots. With the original workspace
 available, point directly to these directories from `project_demo/`.
 
 ```bash
@@ -84,7 +130,7 @@ cp "$source_recent/profiles.parquet" "$source_recent/feature_manifest.json" "$re
 
 The [download guide](nba_lineup_demo/download/README.md) covers collecting a
 fresh primary snapshot. The opening-profile fallback also needs the two
-supplemental snapshots above. Use the archived inputs to reproduce the reported
+supplemental snapshots above. Use the archived inputs to reproduce this earlier
 comparison.
 
 ### Run the comparison
@@ -104,7 +150,7 @@ The demo sets TensorFlow to four CPU threads per operation for training and
 scoring. Each new training run records the setting as
 `tensorflow_intra_op_threads` in `run.json`.
 
-The main run uses seeds 42–44, batch size 64, and Adam at `0.001`. For each seed,
+This run uses seeds 42–44, batch size 64, and Adam at `0.001`. For each seed,
 whole games from the latest three seasons are shuffled into 2,745 training,
 582 validation, and 590 test games. Older games enter training only, bringing it
 to 10,267 games. The pipeline fits normalization on the shared recent training

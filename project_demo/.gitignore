@@ -20,6 +20,9 @@ dist/
 *.weights.h5
 events.out.tfevents.*
 
+# Portable final-report checkpoints and prepared evaluation examples.
+!/reproduction/**
+
 # LaTeX build intermediates.
 *.aux
 *.fdb_latexmk

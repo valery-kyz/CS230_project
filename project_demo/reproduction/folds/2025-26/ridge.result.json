@@ -1,0 +1,145 @@
+{
+  "season": "2025-26",
+  "method": "expanding margin fits with earlier forward-margin calibration",
+  "warmup_season": "2017-18",
+  "inner_blocks": 5,
+  "penalty": 0.1,
+  "data_manifest_sha256": "7bc5eeb12e3c0ed933038a7cb112ac22b48b103dc3432b6305f32b0b182e7511",
+  "blocks": [
+    {
+      "block": 0,
+      "margin_training": {
+        "count": 657,
+        "first_date": "2017-10-17",
+        "last_date": "2018-01-17"
+      },
+      "scored": {
+        "count": 649,
+        "first_date": "2018-01-18",
+        "last_date": "2018-06-08"
+      },
+      "prefix_scaler_sha256": "d61f866b26a9ed454b4733a44f2bcf40b512f0facb59f599bd0c5749c019079a",
+      "prefix_training_profiles": 373
+    },
+    {
+      "block": 1,
+      "margin_training": {
+        "count": 1306,
+        "first_date": "2017-10-17",
+        "last_date": "2018-06-08"
+      },
+      "scored": {
+        "count": 1852,
+        "first_date": "2018-10-16",
+        "last_date": "2020-01-07"
+      },
+      "prefix_scaler_sha256": "6ecd5894530b886518072535ab8a942410bcc26fc2445184f57dff9a09cfad47",
+      "prefix_training_profiles": 393,
+      "calibration": {
+        "count": 649,
+        "first_date": "2018-01-18",
+        "last_date": "2018-06-08"
+      },
+      "scale": 0.16181364808441207
+    },
+    {
+      "block": 2,
+      "margin_training": {
+        "count": 3158,
+        "first_date": "2017-10-17",
+        "last_date": "2020-01-07"
+      },
+      "scored": {
+        "count": 1845,
+        "first_date": "2020-01-08",
+        "last_date": "2021-11-01"
+      },
+      "prefix_scaler_sha256": "28ba431e9245f91f141ae2d3e9c6318e8fa5376f3f9b12cb2edb1c7caab465ac",
+      "prefix_training_profiles": 1183,
+      "calibration": {
+        "count": 2501,
+        "first_date": "2018-01-18",
+        "last_date": "2020-01-07"
+      },
+      "scale": 0.13703191377186236
+    },
+    {
+      "block": 3,
+      "margin_training": {
+        "count": 5003,
+        "first_date": "2017-10-17",
+        "last_date": "2021-11-01"
+      },
+      "scored": {
+        "count": 1847,
+        "first_date": "2021-11-02",
+        "last_date": "2023-01-13"
+      },
+      "prefix_scaler_sha256": "4da8168739c7ec66cddd5b4c702db6f4bd056ff1448b4dcb5a2ef34a8f284060",
+      "prefix_training_profiles": 2006,
+      "calibration": {
+        "count": 4346,
+        "first_date": "2018-01-18",
+        "last_date": "2021-11-01"
+      },
+      "scale": 0.12031861961742385
+    },
+    {
+      "block": 4,
+      "margin_training": {
+        "count": 6850,
+        "first_date": "2017-10-17",
+        "last_date": "2023-01-13"
+      },
+      "scored": {
+        "count": 1847,
+        "first_date": "2023-01-14",
+        "last_date": "2024-04-09"
+      },
+      "prefix_scaler_sha256": "ae3c5ada18219a1a4ddaed434fa000f84e8abae5a3a662fc6cc40272bbe8169e",
+      "prefix_training_profiles": 2500,
+      "calibration": {
+        "count": 6193,
+        "first_date": "2018-01-18",
+        "last_date": "2023-01-13"
+      },
+      "scale": 0.11963764772275318
+    },
+    {
+      "block": 5,
+      "margin_training": {
+        "count": 8697,
+        "first_date": "2017-10-17",
+        "last_date": "2024-04-09"
+      },
+      "scored": {
+        "count": 1842,
+        "first_date": "2024-04-10",
+        "last_date": "2025-12-19"
+      },
+      "prefix_scaler_sha256": "6a36f7593b1ddad777e0c9611075bbc579abba7af36bc9e6cf7109d91e9f113f",
+      "prefix_training_profiles": 2976,
+      "calibration": {
+        "count": 8040,
+        "first_date": "2018-01-18",
+        "last_date": "2024-04-09"
+      },
+      "scale": 0.1251686188588258
+    }
+  ],
+  "final_fit": {
+    "margin_training": {
+      "count": 10539,
+      "first_date": "2017-10-17",
+      "last_date": "2025-12-19"
+    },
+    "calibration": {
+      "count": 9882,
+      "first_date": "2018-01-18",
+      "last_date": "2025-12-19"
+    },
+    "scale": 0.12420516271825516,
+    "prefix_scaler_sha256": "94dbcfd668cf530a197976eb6bd4f902c4f9064c8f5b531463262e852fdf6ccd"
+  },
+  "hybrid_training_games": 9233
+}
