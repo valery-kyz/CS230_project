@@ -1,0 +1,9 @@
+tensorflow==2.21.0
+keras==3.15.1
+tensorboard==2.21.0
+numpy==2.5.2
+pandas==2.3.3
+pyarrow==23.0.1
+nba_api==1.11.4
+requests==2.34.2
+matplotlib==3.11.2

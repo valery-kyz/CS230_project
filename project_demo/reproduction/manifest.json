@@ -1,0 +1,47 @@
+{
+  "input_shapes": {
+    "home": [
+      15,
+      507
+    ],
+    "away": [
+      15,
+      507
+    ],
+    "home_weights": [
+      15
+    ],
+    "away_weights": [
+      15
+    ],
+    "home_coplay": [
+      15,
+      15
+    ],
+    "away_coplay": [
+      15,
+      15
+    ],
+    "cross_coplay": [
+      15,
+      15
+    ]
+  },
+  "ridge": "models/ridge.keras",
+  "members": [
+    "models/fit_42.keras",
+    "models/fit_142.keras",
+    "models/fit_242.keras",
+    "models/fit_342.keras",
+    "models/fit_442.keras"
+  ],
+  "mlp_members": [
+    "models/mlp_fit_42.keras",
+    "models/mlp_fit_142.keras",
+    "models/mlp_fit_242.keras",
+    "models/mlp_fit_342.keras",
+    "models/mlp_fit_442.keras"
+  ],
+  "examples": "examples",
+  "answers": "examples/answers.csv"
+}

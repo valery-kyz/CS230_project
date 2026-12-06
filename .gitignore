@@ -1,0 +1,28 @@
+# Keep only the milestone project and its root setup files.
+/*
+!/.gitignore
+!/README.md
+!/project_demo
+*/project_requirements
+project_demo/docs
+project_demo/tests
+project_demo/output
+
+# Keep local experiment runs and source out of version control.
+/experiments/
+
+# Generated data artifacts, at any directory depth.
+*.parquet
+*.csv
+/project/data/raw_*/
+
+# Local workflow logs and locks.
+*.log
+/project/data/integrity/six_seasons/workflow.lock
+
+# Cached raw API responses, at any directory depth.
+raw_api_cache/
+
+# Python runtime caches.
+__pycache__/
+*.py[cod]

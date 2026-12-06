@@ -1,4 +1,0 @@
-nba_api==1.11.4
-pandas>=2.2,<3
-numpy>=2.0,<3
-pyarrow>=17,<24
